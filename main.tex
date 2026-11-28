@@ -796,7 +796,9 @@ localization monitoring of \S\ref{ssec:1d-boundary} does not apply.
 A completed run leaves behind the log-scale history $\ln U_k, \ln L_k$ and the
 clock history $\ln \tau_k$. From these we recover the exponents $\beta_X$ of
 the ansatz \eqref{eq:fw-powerlaw} and the rate $c_\tau$ at which the clock
-grows, the constants that the budgets of \S\ref{sec:budgets} take from a run.
+grows: the mean rates about which the instantaneous rates of the budgets of
+\S\ref{sec:budgets} fluctuate, and the constants of their approximation with
+the rates pulled out of the averages.
 This is the offline, global counterpart of \textsc{EstimateBeta}
 (\S\ref{ssec:alg-beta-estimation}), which fits an effective exponent one
 step at a time with $\ln A_X = 0$; here the whole settled record is used at
@@ -897,10 +899,13 @@ physical time, the offset nor the prefactors enter, and $\beta_X$, a ratio of
 rates, is free of the relative bias $\ln A_X / \ln X_k$ of the effective
 exponent of \textsc{EstimateBeta} (\S\ref{ssec:fw-powerlaw}). The prefactors
 and the offset are not recovered: the budgets of \S\ref{sec:budgets} need
-only the rates, which they take as \eqref{eq:ns-pp-rates} with $c_\tau$ and
-$\beta_X$ from \eqref{eq:pp-ctau-beta}. In an ensemble
-(\S\ref{ssec:stat-ensemble}) each run is fitted on its own record, and its
-budgets use its own constants.
+only the rates. They take each sample's own rate inside the averages
+(\S\ref{sssec:ns-pp-rates}), and $c_\tau$ and $\beta_X$ from
+\eqref{eq:pp-ctau-beta} only for the approximation
+\eqref{eq:ns-pp-budget-fitted} in which the rates are the constants
+\eqref{eq:ns-pp-rates}. In an ensemble (\S\ref{ssec:stat-ensemble}) each
+run is fitted on its own record, and that approximation uses its own
+constants.
 
 The clock is a fixed linear combination of the log-scales,
 $\ln \tau_k = \mathcal{L}_k - \mathcal{U}_k$ \eqref{eq:ns-ln-clock} or
@@ -1748,10 +1753,12 @@ $L$ cannot be pulled out of the average to give
 \begin{equation}
   \overline{Q^*} = U^{m_U} L^{m_L}\, \overline{Q}.
 \end{equation}
-Thus, to reduce $X^\prime$ so that the velocity and length scale factors can
-be pulled out of ensemble averages, we introduce scale relaxation, which lets
+Thus, to reduce $X^\prime$, we introduce scale relaxation, which lets
 the moments fluctuate in return for reduced fluctuations in the velocity and
-length scales.
+length scales. It reduces them but does not remove them, and what remains is
+correlated with the flow; the budgets of \S\ref{sec:budgets} therefore keep
+the scales inside the averages, where they enter through their rates
+(\S\ref{sssec:ns-pp-rates}).
 \par
 Throughout this subsection $\mathcal{X} = \ln X$ for $X \in \{U, L\}$, as in
 \eqref{eq:pp-logs}, and a statement made for $\mathcal{X}$ holds for
@@ -2012,24 +2019,41 @@ Let $Q^*$ be a pointwise quantity that nondimensionalizes as
 \begin{equation}\label{eq:ns-pp-generic}
   Q^*(L\mathbf{x}, t^*) = U^{m_U} L^{m_L}\, Q(\mathbf{x}, t),
 \end{equation}
-with $U$ and $L$ given by the power-law ansatz \eqref{eq:fw-powerlaw}. The
-origin is the only point fixed in both frames ($n = N/2$ for even $N$);
+with $U$ and $L$ the scales of the member of the ensemble that $Q$ belongs to.
+The origin is the only point fixed in both frames ($n = N/2$ for even $N$);
 elsewhere \eqref{eq:ns-pp-generic} relates the two fields along the ray
 $\mathbf{x}^* \propto L$, not at a fixed physical position.
 \par
 Let $\overline{\,\cdot\,}$ denote the average over an ensemble of initial
-conditions. We assume that
+conditions of a self-similar quantity, each member taken in its own frame, at
+fixed $\mathbf{x}$ and $t$. We assume that
 \begin{enumerate}
-  \item $U(t^*)$ and $L(t^*)$, i.e.\ $A_X$, $\alpha_X$, $\beta_X$, are the
-  same for every member of the ensemble;
+  \item each member has its own scales $U(t^*)$, $L(t^*)$, which follow the
+  power-law ansatz \eqref{eq:fw-powerlaw} only on average: their $A_X$,
+  $\alpha_X$, $\beta_X$ fluctuate about constants, without a systematic
+  dependence on time, and the fluctuations are correlated with those of the
+  flow (\S\ref{ssec:ns-scale-relaxation});
   \item in the self-similar frame the statistics are stationary and isotropic
   about the origin, so that $\overline{Q}$ depends only on $r = |\mathbf{x}|$;
   \item the flow is ergodic in the self-similar frame.
 \end{enumerate}
-By the first two,
+Because the scales fluctuate with the flow, the average of a physical
+quantity does not factor,
+\begin{equation*}
+  \overline{Q^*}(r^*, t^*) = \overline{U^{m_U} L^{m_L}\, Q(r^*/L, t)}
+  \neq U^{m_U} L^{m_L}\, \overline{Q}(r^*/L) :
+\end{equation*}
+the scales are correlated with $Q$, and at a fixed $r^*$ the members sample $Q$
+at different $r$. Only if the scales were the same for every member, with
+$A_X$, $\alpha_X$, $\beta_X$ fixed, would the scales come out of the average,
 \begin{equation}\label{eq:ns-pp-ensemble-radial}
   \overline{Q^*}(r^*, t^*) = U^{m_U} L^{m_L}\, \overline{Q}(r^*/L) .
 \end{equation}
+We therefore average self-similar quantities only. Each budget of this section
+is formed for a single member in its own frame, in which the scales enter only
+through their rates (\S\ref{sssec:ns-pp-rates}), and is averaged only then
+(\S\ref{sssec:ns-pp-budgets}).
+\par
 By isotropy every point on the sphere $|\mathbf{x}| = r$ samples the same
 statistic, so within a snapshot we average over that sphere,
 \begin{equation}\label{eq:ns-pp-sphere-mean}
@@ -2108,22 +2132,40 @@ $1/Re = 0$ only the subgrid part remains, and by
 \end{equation}
 
 \subsubsection{Scaling rates in the stationary state}\label{sssec:ns-pp-rates}
-Take $\beta_L - \beta_U = 1$ and a shared offset $\alpha_U = \alpha_L = \alpha$
-in \eqref{eq:fw-powerlaw}. The clock \eqref{eq:ns-clock} is then
+In a single member the rates \eqref{eq:fw-rates} are functions of $t$ alone,
+uniform in space. Take $\beta_L - \beta_U = 1$ and a shared offset
+$\alpha_U = \alpha_L = \alpha$ in \eqref{eq:fw-powerlaw}. With $A_X$,
+$\alpha$ and $\beta_X$ fixed, the clock \eqref{eq:ns-clock} is
 $\tau = L/U = c_\tau (t^* + \alpha)$ with $c_\tau = A_L/A_U$, and by
-\eqref{eq:pp-rate-chain} the rates \eqref{eq:fw-rates} are constant,
+\eqref{eq:pp-rate-chain} the rates are constant,
 \begin{equation}\label{eq:ns-pp-rates}
   \sigma_X = \beta_X \frac{\tau}{t^* + \alpha} = c_\tau \beta_X ,
   \qquad
   \sigma_L - \sigma_U = c_\tau .
 \end{equation}
 By \eqref{eq:ns-ln-clock}, $c_\tau$ is the rate at which $\ln \tau$ grows in
-$t$. In the budgets below we take the rates constant, with $c_\tau$ and
-$\beta_X$ from the straight-line fit of \S\ref{ssec:pp-lines}. This is exact
-when the scales are prescribed by the power law; under the scale relaxation of
-\S\ref{ssec:ns-scale-relaxation} the instantaneous clock rate
-$\sigma_{L,k} - \sigma_{U,k}$ \eqref{eq:pp-rate-fd} fluctuates about
-$c_\tau$, and the relaxation keeps it slowly varying.
+$t$. Under the scale relaxation of \S\ref{ssec:ns-scale-relaxation} the
+constants fluctuate (first assumption of \S\ref{sssec:ns-pp-scaling}), and the
+instantaneous rates fluctuate about \eqref{eq:ns-pp-rates},
+\begin{equation}\label{eq:ns-pp-rate-fluct}
+  \sigma_X(t) = c_\tau \beta_X + \sigma_X^\prime(t) ,
+\end{equation}
+with $c_\tau$ and $\beta_X$ from the straight-line fit of
+\S\ref{ssec:pp-lines}, whose slopes are the mean rates. The relaxation keeps
+$\sigma_X^\prime$ small and slowly varying, but not zero, and $\sigma_X^\prime$
+is correlated with the flow, since it is the moments of the flow that set the
+scales. A rate multiplying a statistic $Q$ therefore averages to
+\begin{equation}\label{eq:ns-pp-rate-covariance}
+  \overline{\sigma_X Q} = c_\tau \beta_X\, \overline{Q}
+  + \overline{\sigma_X^\prime Q^\prime} ,
+\end{equation}
+$Q^\prime = Q - \overline{Q}$, and the budgets below keep the rates inside the
+averages. Pulling them out, $\sigma_X \to c_\tau \beta_X$, drops the
+covariance $\overline{\sigma_X^\prime Q^\prime}$; we form that approximation
+too, to show its size. In the evaluated budgets each profile sample $k$ takes
+its own rates, the central difference
+$\sigma_{X,k} = (\mathcal{X}_{k+1} - \mathcal{X}_{k-1})/(2\Delta t)$ of the
+stored log-scales about it.
 
 \subsubsection{Budgets in the self-similar frame}\label{sssec:ns-pp-budgets}
 \paragraph{Notation and assumptions.}
@@ -2168,23 +2210,50 @@ dissipation rate is
 \paragraph{Transformation to the self-similar frame.}
 Each budget has the form
 $\partial \overline{Q^*}/\partial t^* = \sum_n S_n^*$ for a mean statistic
-scaling as \eqref{eq:ns-pp-generic}. With the substitutions
+scaling as \eqref{eq:ns-pp-generic}. We write the dimensional budgets in this
+customary form, with $\nu_{\mathrm{t}}^*$, $U$ and $L$ outside the averages,
+which is exact for an ensemble whose members share their scales. What we use is
+the pointwise identity under the average,
+$\partial Q^*/\partial t^* = \sum_n s_n^*$ with $S_n^* = \overline{s_n^*}$,
+which holds member by member whatever its scales; we transform it to the
+member's own frame first and average only then. With the substitutions
 $u_i^* = U u_i$, $x_j^* = L x_j$, $p^* = \rho U^2 p$, and
 $\nu_{\mathrm{t}}^* = UL\, \nu_{\mathrm{t}}$, each source term becomes
-$S_n^* = (U^{m_U} L^{m_L}/\tau)\, S_n$, where $S_n$ is the same expression
+$s_n^* = (U^{m_U} L^{m_L}/\tau)\, s_n$, where $s_n$ is the same expression
 without stars and with $\rho = 1$, and $\tau = L/U$ is the clock
 \eqref{eq:ns-clock}. The chain rule \eqref{eq:fw-lhs-chain}, with the
 amplitude $U^{m_U} L^{m_L}$ (rate $m_U \sigma_U + m_L \sigma_L$) in place of
-$U$, gives the same factor on the left, so
+$U$, gives the same factor on the left, so for one member
+\begin{equation}\label{eq:ns-pp-budget-member}
+  \frac{\partial Q}{\partial t}
+  = \sigma_L\, x_j \frac{\partial Q}{\partial x_j}
+  - \left( m_U \sigma_U + m_L \sigma_L \right) Q
+  + \sum_n s_n ,
+\end{equation}
+with that member's instantaneous rates. The first term advects $Q$ radially as
+the frame dilates; the second is the rescaling of its amplitude. The rates are
+uniform in space, so they commute with $x_j \partial/\partial x_j$, and the
+average over the ensemble in the frame is
 \begin{equation}\label{eq:ns-pp-budget-nondim}
   \frac{\partial \overline{Q}}{\partial t}
-  = \sigma_L\, x_j \frac{\partial \overline{Q}}{\partial x_j}
-  - \left( m_U \sigma_U + m_L \sigma_L \right) \overline{Q}
-  + \sum_n S_n .
+  = x_j \frac{\partial \overline{\sigma_L Q}}{\partial x_j}
+  - \overline{\left( m_U \sigma_U + m_L \sigma_L \right) Q}
+  + \sum_n S_n ,
 \end{equation}
-The first term advects $\overline{Q}$ radially as the frame dilates; the second
-is the rescaling of its amplitude. In the stationary state the left-hand side
-vanishes and the rates are the constants \eqref{eq:ns-pp-rates}.
+with $S_n = \overline{s_n}$; in the stationary state the left-hand side
+vanishes. The rates stay inside the averages. Pulling them out,
+$\sigma_X \to c_\tau \beta_X$, drops the covariances
+\eqref{eq:ns-pp-rate-covariance} and leaves the stationary budget
+\begin{equation}\label{eq:ns-pp-budget-fitted}
+  0 = \sigma_L\, x_j \frac{\partial \overline{Q}}{\partial x_j}
+  - \left( m_U \sigma_U + m_L \sigma_L \right) \overline{Q}
+  + \sum_n S_n ,
+  \qquad
+  \sigma_X = c_\tau \beta_X ,
+\end{equation}
+which is exact when the scales follow the power law exactly, and which we
+evaluate alongside \eqref{eq:ns-pp-budget-nondim} to show the size of the
+covariances.
 
 \paragraph{Radial form.}
 Under isotropy a mean scalar $f$ depends only on $r$, and a mean vector is
@@ -2246,8 +2315,8 @@ by \eqref{eq:ns-kinetic-energy-nondim} and \eqref{eq:ns-pp-eps-def}, so with
 $m_U = 2$, $m_L = 0$, \eqref{eq:ns-pp-budget-nondim} gives
 \begin{equation}\label{eq:ns-pp-k-rate-nondim}
   \frac{\partial \overline{k}}{\partial t}
-  = \sigma_L\, x_j \frac{\partial \overline{k}}{\partial x_j}
-  - 2\sigma_U\, \overline{k}
+  = x_j \frac{\partial \overline{\sigma_L k}}{\partial x_j}
+  - 2\, \overline{\sigma_U k}
   + T_k + \Pi_k + D_k - \overline{\epsilon} ,
 \end{equation}
 with $T_k$, $\Pi_k$, $D_k$ of the form \eqref{eq:ns-pp-k-terms} without stars
@@ -2265,15 +2334,26 @@ The fluxes $\overline{u_j k}$ and $\overline{u_j p}$ are radial, so by
 \end{equation}
 and in the stationary state \eqref{eq:ns-pp-k-rate-nondim} becomes
 \begin{equation}\label{eq:ns-pp-k-radial}
-  0 = \sigma_L\, r \frac{\mathrm{d} \overline{k}}{\mathrm{d} r}
-  - 2 \sigma_U\, \overline{k}
+  0 = r \frac{\mathrm{d} \overline{\sigma_L k}}{\mathrm{d} r}
+  - 2\, \overline{\sigma_U k}
   + T_k + \Pi_k + D_k - \overline{\epsilon} .
 \end{equation}
-Of its terms only the transport $T_k + \Pi_k$ is unclosed: the viscous
+With the rates pulled out \eqref{eq:ns-pp-budget-fitted} it is
+\begin{equation}\label{eq:ns-pp-k-radial-fitted}
+  0 = \sigma_L\, r \frac{\mathrm{d} \overline{k}}{\mathrm{d} r}
+  - 2 \sigma_U\, \overline{k}
+  + T_k + \Pi_k + D_k - \overline{\epsilon} ,
+  \qquad
+  \sigma_X = c_\tau \beta_X ,
+\end{equation}
+the two differing by the covariances
+$r\, \mathrm{d}\overline{\sigma_L^\prime k^\prime}/\mathrm{d}r
+- 2\, \overline{\sigma_U^\prime k^\prime}$.
+Of the terms only the transport $T_k + \Pi_k$ is unclosed: the viscous
 diffusion is closed, with $\nu_{\mathrm{t}}$ uniform, and the dissipation is
 the variable of the $\epsilon$ equation. We do not model the transport but keep
-it as measured. At the origin \eqref{eq:ns-pp-k-radial} fixes $\sigma_U$
-in terms of the profiles (\S\ref{ssec:puff-origin}).
+it as measured. At the origin \eqref{eq:ns-pp-k-radial-fitted} fixes
+$\sigma_U$ in terms of the profiles (\S\ref{ssec:puff-origin}).
 
 \subsection{\texorpdfstring{$\epsilon$}{epsilon} budget}\label{ssec:ns-pp-eps-budget}
 In the stationary state the budget of $\overline{\epsilon}$ reduces to a
@@ -2329,13 +2409,14 @@ $\mathrm{d}t^*/\mathrm{d}t = \tau$,
   \frac{1}{\nu_{\mathrm{t}}^*}\frac{\mathrm{d}\nu_{\mathrm{t}}^*}{\mathrm{d}t^*}
   = \frac{\sigma_U + \sigma_L}{\tau} ,
 \end{equation}
-so it contributes $(U^4/L^2)(\sigma_U + \sigma_L)\, \overline{\epsilon}$.
-By \eqref{eq:ns-pp-budget-nondim},
+so in one member it contributes $(U^4/L^2)(\sigma_U + \sigma_L)\, \epsilon$
+to the pointwise identity, with the member's own rates. By
+\eqref{eq:ns-pp-budget-member} and \eqref{eq:ns-pp-budget-nondim},
 \begin{equation}\label{eq:ns-pp-eps-rate-constant}
   \frac{\partial \overline{\epsilon}}{\partial t}
-  = \sigma_L\, x_j \frac{\partial \overline{\epsilon}}{\partial x_j}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
-  + \left( \sigma_U + \sigma_L \right) \overline{\epsilon}
+  = x_j \frac{\partial \overline{\sigma_L \epsilon}}{\partial x_j}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
+  + \overline{\left( \sigma_U + \sigma_L \right) \epsilon}
   + P_\epsilon + T_\epsilon + \Pi_\epsilon + D_\epsilon - \Upsilon ,
 \end{equation}
 with
@@ -2357,15 +2438,29 @@ from the time dependence of the scales, as for any statistic; the third
 arises from the time dependence of the viscosity and vanishes for a viscosity
 constant in physical space. We keep them separate, since the model of
 \S\ref{sssec:ns-pp-eps-model} treats them differently; together they are
-$-2(\sigma_U - \sigma_L)\, \overline{\epsilon} = 2 c_\tau\, \overline{\epsilon}$
-by \eqref{eq:ns-pp-rates}. In the stationary state the profiles satisfy
+$2\, \overline{(\sigma_L - \sigma_U)\, \epsilon}$, twice the clock rate times
+the dissipation. In the stationary state the profiles satisfy
 \begin{equation}\label{eq:ns-pp-eps-radial}
+  0 = r \frac{\mathrm{d} \overline{\sigma_L \epsilon}}{\mathrm{d} r}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
+  + \overline{\left( \sigma_U + \sigma_L \right) \epsilon}
+  + P_\epsilon + T_\epsilon + \Pi_\epsilon + D_\epsilon - \Upsilon ,
+\end{equation}
+each term a function of $r$ alone. With the rates pulled out
+\eqref{eq:ns-pp-budget-fitted},
+\begin{equation}\label{eq:ns-pp-eps-radial-fitted}
   0 = \sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
   - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
   + \left( \sigma_U + \sigma_L \right) \overline{\epsilon}
   + P_\epsilon + T_\epsilon + \Pi_\epsilon + D_\epsilon - \Upsilon ,
+  \qquad
+  \sigma_X = c_\tau \beta_X ,
 \end{equation}
-each term a function of $r$ alone.
+in which the second and third terms together are
+$-2(\sigma_U - \sigma_L)\, \overline{\epsilon} = 2 c_\tau\, \overline{\epsilon}$
+by \eqref{eq:ns-pp-rates}. The two forms differ by the covariances
+\eqref{eq:ns-pp-rate-covariance} of the rates with $\epsilon$; the terms
+without a rate are the same in both.
 
 \subsubsection{Modeling terms}\label{sssec:ns-pp-eps-model}
 The production and dissipation terms of \eqref{eq:ns-pp-eps-rate} are
@@ -2398,11 +2493,13 @@ outside the derivatives, so \eqref{eq:ns-pp-eps-rate} becomes
 The first term on the right of \eqref{eq:ns-pp-eps-model-dim} is closed, but
 it is an artifact of the eddy viscosity scaling with $UL$: a flow with a
 viscosity constant in physical space has no such term. In the self-similar
-frame it is the term $(\sigma_U + \sigma_L)\, \overline{\epsilon}$ of
-\eqref{eq:ns-pp-eps-rate-constant}, and the stationary kinetic energy budget
-expresses it through $\overline{k}$ and $\overline{\epsilon}$. Setting the
-left-hand side of \eqref{eq:ns-pp-k-rate-nondim} to zero and solving for
-$\sigma_U$ at each point,
+frame it is the term $\overline{(\sigma_U + \sigma_L)\, \epsilon}$ of
+\eqref{eq:ns-pp-eps-rate-constant}. With the rates pulled out
+\eqref{eq:ns-pp-budget-fitted} it is $(\sigma_U + \sigma_L)\, \overline{\epsilon}$,
+and the stationary kinetic energy budget expresses it through $\overline{k}$
+and $\overline{\epsilon}$. Solving that budget,
+\eqref{eq:ns-pp-budget-fitted} with $Q = k$, for the constant $\sigma_U$ at
+each point,
 \begin{equation*}
   \sigma_U
   = -\frac{\overline{\epsilon}}{2\overline{k}}
@@ -2417,9 +2514,14 @@ Adding $\sigma_L$ and multiplying by $\overline{\epsilon}$ gives the identity
   + T_k + \Pi_k + D_k \right)
   + \sigma_L\, \overline{\epsilon} .
 \end{equation}
-In homogeneous turbulence, $\sigma_L = 0$ and the transport and diffusion
-vanish, so only the first term survives, and the eddy-viscosity change is
-exactly $-\tfrac12$ times the closure term $\overline{\epsilon}^{\,2}/\overline{k}$.
+With the rates inside the averages the kinetic energy budget
+\eqref{eq:ns-pp-k-rate-nondim} fixes $\overline{\sigma_U k}$ rather than
+$\sigma_U$, and \eqref{eq:ns-pp-eps-nut-k} holds only up to the covariances
+\eqref{eq:ns-pp-rate-covariance} of the rates with $\overline{k}$ and
+$\overline{\epsilon}$. In homogeneous turbulence, $\sigma_L = 0$ and the
+transport and diffusion vanish, so only the first term survives, and the
+eddy-viscosity change is exactly $-\tfrac12$ times the closure term
+$\overline{\epsilon}^{\,2}/\overline{k}$.
 In the puff the others, which arise from the dilation of the frame and from
 the transport and diffusion of $\overline{k}$, do not vanish. We nevertheless
 model the eddy-viscosity change with the closure form,
@@ -2432,9 +2534,11 @@ coefficient $C_{\epsilon\nu}$ that, like $C_{\epsilon 2}$, may depend on
 position. Both sides of \eqref{eq:ns-pp-eps-model-nut} carry the factor
 $U^4/L^2$ (see \eqref{eq:ns-pp-eps-nut-rate} and
 \eqref{eq:ns-pp-eps-model-scales} below), so in the self-similar frame it reads
-$(\sigma_U + \sigma_L)\, \overline{\epsilon} = -C_{\epsilon\nu}\,
-\overline{\epsilon}^{\,2}/\overline{k}$. Dividing \eqref{eq:ns-pp-eps-nut-k}
-by $-\overline{\epsilon}^{\,2}/\overline{k}$ then gives
+$\overline{(\sigma_U + \sigma_L)\, \epsilon} = -C_{\epsilon\nu}\,
+\overline{\epsilon}^{\,2}/\overline{k}$, and
+$C_{\epsilon\nu} = -\overline{(\sigma_U + \sigma_L)\, \epsilon}\;
+\overline{k}/\overline{\epsilon}^{\,2}$. With the rates pulled out, dividing
+\eqref{eq:ns-pp-eps-nut-k} by $-\overline{\epsilon}^{\,2}/\overline{k}$ gives
 \begin{equation}\label{eq:ns-pp-eps-Cnu-local}
   C_{\epsilon\nu}
   = -\left( \sigma_U + \sigma_L \right) \frac{\overline{k}}{\overline{\epsilon}}
@@ -2478,19 +2582,23 @@ ratios of self-similar quantities,
 \begin{equation}\label{eq:ns-pp-eps-coeffs}
   C_{\epsilon 2} = -\left( P_\epsilon - \Upsilon \right) \frac{\overline{k}}{\overline{\epsilon}^{\,2}} ,
   \qquad
-  C_{\epsilon\nu} = -\left( \sigma_U + \sigma_L \right) \frac{\overline{k}}{\overline{\epsilon}} ,
+  C_{\epsilon\nu} = -\overline{\left( \sigma_U + \sigma_L \right) \epsilon}\;
+  \frac{\overline{k}}{\overline{\epsilon}^{\,2}} ,
 \end{equation}
-which in the stationary state are functions of $r$ alone. Taken pointwise
+which in the stationary state are functions of $r$ alone. With the rates
+pulled out $C_{\epsilon\nu} = -(\sigma_U + \sigma_L)\,
+\overline{k}/\overline{\epsilon}$, the first form of
+\eqref{eq:ns-pp-eps-Cnu-local}. Taken pointwise
 with these coefficients, the closures \eqref{eq:ns-pp-eps-model-PY} and
 \eqref{eq:ns-pp-eps-model-nut} are exact; their content lies in how far the
 coefficients are constant. In homogeneous turbulence they are uniform; in the
 puff they are functions of $r$ (\S\ref{sec:puff}). By
 \eqref{eq:ns-pp-budget-nondim}, now without the eddy-viscosity term
-$(\sigma_U + \sigma_L)\, \overline{\epsilon}$,
+$\overline{(\sigma_U + \sigma_L)\, \epsilon}$,
 \begin{equation}\label{eq:ns-pp-eps-model-nondim}
   \frac{\partial \overline{\epsilon}}{\partial t}
-  = \sigma_L\, x_j \frac{\partial \overline{\epsilon}}{\partial x_j}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
+  = x_j \frac{\partial \overline{\sigma_L \epsilon}}{\partial x_j}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
   + T_\epsilon + \Pi_\epsilon
   + \nu_{\mathrm{t}} \frac{\partial^2 \overline{\epsilon}}{\partial x_j \partial x_j}
   - \left( C_{\epsilon 2} + C_{\epsilon\nu} \right) \frac{\overline{\epsilon}^{\,2}}{\overline{k}} ,
@@ -2500,8 +2608,8 @@ with $\nu_{\mathrm{t}} = C_\nu \Delta^{4/3}$.
 \paragraph{Isotropic form.}
 In the stationary state \eqref{eq:ns-pp-eps-model-nondim} becomes
 \begin{equation}\label{eq:ns-pp-eps-model-stationary}
-  0 = \sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
+  0 = r \frac{\mathrm{d} \overline{\sigma_L \epsilon}}{\mathrm{d} r}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
   + T_\epsilon + \Pi_\epsilon
   + \nu_{\mathrm{t}}\, \nabla_r^2 \overline{\epsilon}
   - \left( C_{\epsilon 2} + C_{\epsilon\nu} \right) \frac{\overline{\epsilon}^{\,2}}{\overline{k}} ,
@@ -2745,7 +2853,8 @@ $\Gamma_\epsilon^*$ is $U^4/L^2$ times the same expression without stars and
 with $\rho = 1$, in which $\nu_{\mathrm{t}} = (C_s\Delta)^2 |S|$ and
 $h_i = 2 S_{ik}\, \partial \nu_{\mathrm{t}} / \partial x_k$. The filter-width
 growth is $(2/L)(\mathrm{d}L/\mathrm{d}t^*) = 2\sigma_L / \tau$ by
-\eqref{eq:fw-rates}, so it contributes $(U^4/L^2)\, 2\sigma_L\, \overline{\epsilon}$.
+\eqref{eq:fw-rates}, so in one member it contributes
+$(U^4/L^2)\, 2\sigma_L\, \epsilon$ to the pointwise identity.
 For $\Lambda_\epsilon^*$ we need the material derivative in the frame. A
 fluid particle at $x_j^* = L x_j$ moves at
 $\mathrm{d}x_j / \mathrm{d}t = u_j - \sigma_L x_j$ in the frame, since the
@@ -2761,11 +2870,12 @@ With $|S^*| = (U/L)\, |S|$, where $U/L$ depends on time alone,
   \frac{D \ln |S^*|}{D t^*}
   = \frac{1}{\tau}\left( \sigma_U - \sigma_L + \frac{\mathcal{D} \ln |S|}{\mathcal{D} t} \right) ,
 \end{equation*}
-and therefore $\Lambda_\epsilon^* = (U^4/L^2)\, \Lambda_\epsilon$ with
+and therefore, member by member and then averaged in the frame,
+$\Lambda_\epsilon^* = (U^4/L^2)\, \Lambda_\epsilon$ with
 \begin{equation}\label{eq:ns-pp-smag-Lambda}
   \Lambda_\epsilon
   = \overline{\epsilon\, \frac{\mathcal{D} \ln |S|}{\mathcal{D} t}}
-  + \left( \sigma_U - \sigma_L \right) \overline{\epsilon} .
+  + \overline{\left( \sigma_U - \sigma_L \right) \epsilon} .
 \end{equation}
 The first part is the change of the strain following the fluid in the
 stationary frame; the second is the systematic decay of the dimensional
@@ -2799,31 +2909,34 @@ defines it without reference to the frame. By
 \eqref{eq:ns-pp-budget-nondim},
 \begin{equation}\label{eq:ns-pp-smag-eps-rate-nondim}
   \frac{\partial \overline{\epsilon}}{\partial t}
-  = \sigma_L\, x_j \frac{\partial \overline{\epsilon}}{\partial x_j}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
-  + 2 \sigma_L\, \overline{\epsilon}
+  = x_j \frac{\partial \overline{\sigma_L \epsilon}}{\partial x_j}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
+  + 2\, \overline{\sigma_L \epsilon}
   + \Lambda_\epsilon
   + P_\epsilon + T_\epsilon + \Pi_\epsilon + D_\epsilon - \Upsilon
   + \Gamma_\epsilon .
 \end{equation}
 By \eqref{eq:ns-pp-smag-Lambda} the third and fourth terms sum to
-$(\sigma_U + \sigma_L)\, \overline{\epsilon}
+$\overline{(\sigma_U + \sigma_L)\, \epsilon}
 + \overline{\epsilon\, \mathcal{D} \ln |S| / \mathcal{D} t}$: the
 eddy-viscosity change of the uniform case
 \eqref{eq:ns-pp-eps-rate-constant}, plus the change of the strain along a
 particle path. We keep the split \eqref{eq:ns-pp-smag-eps-rate-nondim},
 which shows where each part comes from. In the stationary state the profiles satisfy
 \begin{equation}\label{eq:ns-pp-smag-eps-radial}
-  0 = \underbrace{\sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}}_{\text{time-dependent scales}}
-  + \underbrace{2 \sigma_L\, \overline{\epsilon}
+  0 = \underbrace{r \frac{\mathrm{d} \overline{\sigma_L \epsilon}}{\mathrm{d} r}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}}_{\text{time-dependent scales}}
+  + \underbrace{2\, \overline{\sigma_L \epsilon}
   + \Lambda_\epsilon}_{\text{time-dependent viscosity}}
   + P_\epsilon + T_\epsilon + \Pi_\epsilon + D_\epsilon - \Upsilon
   + \Gamma_\epsilon ,
 \end{equation}
 each term a function of $r$ alone. The first brace holds the terms every
 statistic acquires from the time dependence of $U$ and $L$; the second holds
-the two parts of the eddy-viscosity change.
+the two parts of the eddy-viscosity change. With the rates pulled out
+\eqref{eq:ns-pp-budget-fitted}, $\sigma_X = c_\tau \beta_X$ comes out of each
+average that carries it, and the evaluated form \eqref{eq:ns-pp-smag-Lambda-phys}
+of $\Lambda_\epsilon$, which carries none, is unchanged.
 
 \paragraph{Isotropic form.}
 $P_\epsilon$, $\Upsilon$, $\Lambda_\epsilon$ and $\Gamma_\epsilon$ are mean
@@ -2914,7 +3027,7 @@ quantities,
 \begin{equation}\label{eq:ns-pp-smag-coeffs}
   C_{\epsilon 2} = -\left( P_\epsilon - \Upsilon \right) \frac{\overline{k}}{\overline{\epsilon}^{\,2}} ,
   \qquad
-  C_{\epsilon\nu} = -\left( 2\sigma_L\, \overline{\epsilon} + \Lambda_\epsilon \right) \frac{\overline{k}}{\overline{\epsilon}^{\,2}} ,
+  C_{\epsilon\nu} = -\left( 2\, \overline{\sigma_L \epsilon} + \Lambda_\epsilon \right) \frac{\overline{k}}{\overline{\epsilon}^{\,2}} ,
 \end{equation}
 functions of $r$ alone in the stationary state. Taken pointwise with these
 coefficients the closures are exact, and as in
@@ -2926,8 +3039,8 @@ Substituting the closures into the evaluated budget
 \eqref{eq:ns-pp-smag-eps-radial}, with its residual $R_\epsilon$
 (\S\ref{sssec:ns-pp-eps-smag-pp}),
 \begin{equation}\label{eq:ns-pp-smag-model-stationary}
-  0 = \sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
+  0 = r \frac{\mathrm{d} \overline{\sigma_L \epsilon}}{\mathrm{d} r}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
   + T_\epsilon + \Pi_\epsilon + D_\epsilon + \Gamma_\epsilon
   - \left( C_{\epsilon 2} + C_{\epsilon\nu} \right) \frac{\overline{\epsilon}^{\,2}}{\overline{k}}
   + R_\epsilon ,
@@ -2937,8 +3050,8 @@ with the transport and diffusion terms the measured divergences
 $R_\epsilon = 0$, it gives the budget evaluation
 \begin{equation}\label{eq:ns-pp-smag-Ceps2-budget}
   C_{\epsilon 2,\mathrm{b}}
-  = \left[ \sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
-  - \left( 3\sigma_U - \sigma_L \right) \overline{\epsilon}
+  = \left[ r \frac{\mathrm{d} \overline{\sigma_L \epsilon}}{\mathrm{d} r}
+  - \overline{\left( 3\sigma_U - \sigma_L \right) \epsilon}
   + T_\epsilon + \Pi_\epsilon + D_\epsilon + \Gamma_\epsilon \right]
   \frac{\overline{k}}{\overline{\epsilon}^{\,2}}
   - C_{\epsilon\nu} ,
@@ -3461,9 +3574,16 @@ these expressions take their simplest form, is treated in
 \paragraph{Notation and assumptions.}
 The fields, budgets and assumptions are those of
 \S\ref{sssec:ns-pp-budgets}, in the stationary state of
-\S\ref{sssec:ns-pp-rates}, so the rates are the constants
+\S\ref{sssec:ns-pp-rates}. This section works with the rates pulled out of the
+averages, in the budgets \eqref{eq:ns-pp-k-radial-fitted} and
+\eqref{eq:ns-pp-eps-radial-fitted}, so the rates are the constants
 $\sigma_X = c_\tau \beta_X$ \eqref{eq:ns-pp-rates} with
-$\beta_U = \beta_L - 1$. A subscript $0$ denotes the value at the origin,
+$\beta_U = \beta_L - 1$; in that approximation the constants take closed
+forms in the decay exponents and the transport. The constants we evaluate are
+formed from the budgets with the rates inside the averages,
+\eqref{eq:ns-pp-eps-coeffs}, and differ from the expressions below by the
+covariances \eqref{eq:ns-pp-rate-covariance} of the rates with the profiles;
+the two evaluated budgets show how large these are. A subscript $0$ denotes the value at the origin,
 $k_0 = \overline{k}(0)$ and $\epsilon_0 = \overline{\epsilon}(0)$, and we
 write
 \begin{equation}\label{eq:puff-n0}
@@ -3541,7 +3661,7 @@ the dilating frame and the rescaling. By \eqref{eq:puff-rates},
 \subsection{Budgets at radius \texorpdfstring{$r$}{r}}\label{ssec:puff-budgets}
 \paragraph{Kinetic energy.}
 By \eqref{eq:puff-rescaling-nm} the stationary budget
-\eqref{eq:ns-pp-k-radial} is
+\eqref{eq:ns-pp-k-radial-fitted} is
 \begin{equation}\label{eq:puff-k-r}
   0 = n(r)\, c_\tau\, \overline{k} + T_k + \Pi_k + D_k - \overline{\epsilon} .
 \end{equation}
@@ -3584,7 +3704,7 @@ with $\sigma_U = -c_\tau$.
 \paragraph{Dissipation.}
 By \eqref{eq:puff-rescaling-nm} and
 $\sigma_U + \sigma_L = -(n_0 - 1)\, c_\tau$ \eqref{eq:puff-rates}, the three
-rate terms of \eqref{eq:ns-pp-eps-radial}, the advection, the rescaling and
+rate terms of \eqref{eq:ns-pp-eps-radial-fitted}, the advection, the rescaling and
 the eddy-viscosity change, combine into
 \begin{equation*}
   \sigma_L\, r \frac{\mathrm{d} \overline{\epsilon}}{\mathrm{d} r}
@@ -3602,7 +3722,7 @@ compare directly with the constants:
 \begin{equation}\label{eq:puff-teps}
   t_\epsilon(r) = \left( T_\epsilon + \Pi_\epsilon + D_\epsilon \right) \frac{\overline{k}}{\overline{\epsilon}^{\,2}} .
 \end{equation}
-The stationary dissipation budget \eqref{eq:ns-pp-eps-radial} is then
+The stationary dissipation budget \eqref{eq:ns-pp-eps-radial-fitted} is then
 \begin{equation}\label{eq:puff-eps-r}
   0 = \left( 2 + \beta_L\, \gamma_\epsilon \right) c_\tau\, \overline{\epsilon}
   + P_\epsilon - \Upsilon
@@ -3611,8 +3731,9 @@ The stationary dissipation budget \eqref{eq:ns-pp-eps-radial} is then
 
 \subsection{The simulated constants}\label{ssec:puff-constants}
 The second coefficient of \eqref{eq:ns-pp-eps-coeffs} involves the rates and
-the profiles alone. With $\sigma_U + \sigma_L = -(n_0 - 1)\, c_\tau$
-\eqref{eq:puff-rates},
+the profiles alone. With the rates pulled out it is the first form of
+\eqref{eq:ns-pp-eps-Cnu-local}, and with
+$\sigma_U + \sigma_L = -(n_0 - 1)\, c_\tau$ \eqref{eq:puff-rates},
 \begin{equation*}
   C_{\epsilon\nu}(r) = \left( n_0 - 1 \right) c_\tau\, \frac{\overline{k}}{\overline{\epsilon}} .
 \end{equation*}
@@ -3917,14 +4038,16 @@ whole.
 With $m_U = 2$, $m_L = 0$, \eqref{eq:ns-pp-budget-nondim} gives
 \begin{equation}\label{eq:ns-pp-rs-rate-nondim}
   \frac{\partial R_{ij}}{\partial t}
-  = \sigma_L\, x_k \frac{\partial R_{ij}}{\partial x_k}
-  - 2\sigma_U\, R_{ij}
+  = x_k \frac{\partial \overline{\sigma_L u_i u_j}}{\partial x_k}
+  - 2\, \overline{\sigma_U u_i u_j}
   + T_{ij} + \Pi_{ij} + D_{ij} - \epsilon_{ij} ,
 \end{equation}
 with $T_{ij}$, $\Pi_{ij}$, $D_{ij}$, $\epsilon_{ij}$ of the form
 \eqref{eq:ns-pp-rs-terms} without stars and with $\rho = 1$. The rescaling
-$-2\sigma_U R_{ij}$ is twice the velocity rescaling $-\sigma_U u_i$ of
+$-2\sigma_U u_i u_j$ is twice the velocity rescaling $-\sigma_U u_i$ of
 \eqref{eq:ns-nondim-momentum}, since the stress is quadratic in the velocity.
+With the rates pulled out \eqref{eq:ns-pp-budget-fitted} the two rate terms
+are $\sigma_L x_k\, \partial R_{ij}/\partial x_k - 2\sigma_U R_{ij}$.
 
 \paragraph{Isotropic form.}
 A symmetric second-rank tensor field invariant under rotations about the
@@ -3944,7 +4067,10 @@ term $X_{ij}$ we define its radial and tangential components
 evaluated as spherical means \eqref{eq:ns-pp-sphere-mean} of the projected
 pointwise integrands; the trace is $X_{ii} = X_r + 2 X_\perp$. Since $n_i$ is
 constant along rays, $x_k\, \partial_k n_i = 0$, so the advection term
-projects to $r\, \mathrm{d}R_r/\mathrm{d}r$ and $r\, \mathrm{d}R_\perp/\mathrm{d}r$.
+projects to $r\, \mathrm{d}\overline{\sigma_L u_r u_r}/\mathrm{d}r$ and
+likewise for the tangential component; we write $\overline{\sigma_X R_r}$ and
+$\overline{\sigma_X R_\perp}$ for the averages of the rate times the projected
+products, $\overline{\sigma_X u_r u_r}$ and the like.
 For the diffusion, the cross term
 $2\, \partial_k (R_r - R_\perp)\, \partial_k (n_i n_j)$ vanishes for the same
 reason, and $\nabla^2 (n_i n_j) = (2\delta_{ij} - 6 n_i n_j)/r^2$, so
@@ -3958,15 +4084,16 @@ the spheres and cancel in the trace. In the stationary state,
 \eqref{eq:ns-pp-rs-rate-nondim} projects to
 \begin{equation}\label{eq:ns-pp-rs-radial}
 \begin{aligned}
-  0 &= \sigma_L\, r \frac{\mathrm{d} R_r}{\mathrm{d} r}
-  - 2 \sigma_U\, R_r
+  0 &= r \frac{\mathrm{d} \overline{\sigma_L R_r}}{\mathrm{d} r}
+  - 2\, \overline{\sigma_U R_r}
   + T_r + \Pi_r + D_r - \epsilon_r , \\
-  0 &= \sigma_L\, r \frac{\mathrm{d} R_\perp}{\mathrm{d} r}
-  - 2 \sigma_U\, R_\perp
+  0 &= r \frac{\mathrm{d} \overline{\sigma_L R_\perp}}{\mathrm{d} r}
+  - 2\, \overline{\sigma_U R_\perp}
   + T_\perp + \Pi_\perp + D_\perp - \epsilon_\perp ,
 \end{aligned}
 \end{equation}
-each term a function of $r$ alone. Regularity at the origin, where the stress
+each term a function of $r$ alone; with the rates pulled out the rate terms
+are $\sigma_L r\, \mathrm{d}R/\mathrm{d}r - 2\sigma_U R$ for either component. Regularity at the origin, where the stress
 is isotropic, requires $R_r(0) = R_\perp(0)$ and
 $R_r'(0) = R_\perp'(0) = 0$.
 \par
