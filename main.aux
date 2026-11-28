@@ -67,517 +67,526 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Initialization}{6}{subsection.2.2}\protected@file@percent }
 \newlabel{ssec:alg-init}{{2.2}{6}{Initialization}{subsection.2.2}{}}
 \newlabel{eq:alg-targets}{{44}{6}{Initialization}{equation.44}{}}
+\newlabel{eq:alg-relax-start}{{45}{6}{Initialization}{equation.45}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Time step}{6}{subsection.2.3}\protected@file@percent }
 \newlabel{ssec:alg-timestep}{{2.3}{6}{Time step}{subsection.2.3}{}}
-\newlabel{eq:alg-realized-cfl}{{45}{6}{Time step}{equation.45}{}}
-\@writefile{toc}{\contentsline {paragraph}{The end of the run.}{6}{section*.4}\protected@file@percent }
+\newlabel{eq:alg-realized-cfl}{{46}{6}{Time step}{equation.46}{}}
+\@writefile{toc}{\contentsline {paragraph}{The end of the run.}{7}{section*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Top-level integrator}{7}{subsection.2.4}\protected@file@percent }
 \newlabel{ssec:alg-top-level}{{2.4}{7}{Top-level integrator}{subsection.2.4}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Top-level integrator}}{7}{algorithm.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Substeps}{7}{subsection.2.5}\protected@file@percent }
-\newlabel{ssec:alg-substeps}{{2.5}{7}{Substeps}{subsection.2.5}{}}
-\@writefile{toc}{\contentsline {paragraph}{\textsc  {Evolve}$(u, \Delta t_k)$.}{7}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Substeps}{8}{subsection.2.5}\protected@file@percent }
+\newlabel{ssec:alg-substeps}{{2.5}{8}{Substeps}{subsection.2.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{\textsc  {Evolve}$(u, \Delta t_k)$.}{8}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{\textsc  {Scale}$(u, \ln \lambda _U, \ln \lambda _L)$.}{8}{section*.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{\textsc  {ConstrainedScale}$(u, \ln U, \ln L, C, \ln \lambda ^{\mathrm  {pred}} = (0, 0))$.}{8}{section*.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{\textsc  {PredictScale}$(i, \ln U_k, \ln L_k, \ln \tau _{k-2:k}, \Delta t, \beta _U, \beta _L)$.}{8}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{\textsc  {ApplyBC}$(u)$.}{8}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}\textsc  {LieTrotter}: Lie--Trotter splitting}{8}{subsection.2.6}\protected@file@percent }
-\newlabel{ssec:alg-lie-trotter}{{2.6}{8}{\textsc {LieTrotter}: Lie--Trotter splitting}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{\textsc  {ApplyBC}$(u)$.}{9}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}\textsc  {LieTrotter}: Lie--Trotter splitting}{9}{subsection.2.6}\protected@file@percent }
+\newlabel{ssec:alg-lie-trotter}{{2.6}{9}{\textsc {LieTrotter}: Lie--Trotter splitting}{subsection.2.6}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Lie--Trotter step}}{9}{algorithm.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.7}\textsc  {Strang}: Strang splitting}{9}{subsection.2.7}\protected@file@percent }
 \newlabel{ssec:alg-strang}{{2.7}{9}{\textsc {Strang}: Strang splitting}{subsection.2.7}{}}
-\newlabel{eq:alg-strang-composition}{{46}{9}{\textsc {Strang}: Strang splitting}{equation.46}{}}
+\newlabel{eq:alg-strang-composition}{{47}{9}{\textsc {Strang}: Strang splitting}{equation.47}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Strang step}}{9}{algorithm.3}\protected@file@percent }
-\newlabel{eq:alg-strang-predict}{{47}{9}{\textsc {Strang}: Strang splitting}{equation.47}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}\textsc  {EstimateBeta}: estimating $\beta _U$ and $\beta _L$}{9}{subsection.2.8}\protected@file@percent }
-\newlabel{ssec:alg-beta-estimation}{{2.8}{9}{\textsc {EstimateBeta}: estimating \texorpdfstring {$\beta _U$}{beta\_U} and \texorpdfstring {$\beta _L$}{beta\_L}}{subsection.2.8}{}}
-\newlabel{eq:alg-beta-rootfind}{{48}{9}{\textsc {EstimateBeta}: estimating \texorpdfstring {$\beta _U$}{beta\_U} and \texorpdfstring {$\beta _L$}{beta\_L}}{equation.48}{}}
+\newlabel{eq:alg-strang-predict}{{48}{9}{\textsc {Strang}: Strang splitting}{equation.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}\textsc  {EstimateBeta}: estimating $\beta _U$ and $\beta _L$}{10}{subsection.2.8}\protected@file@percent }
+\newlabel{ssec:alg-beta-estimation}{{2.8}{10}{\textsc {EstimateBeta}: estimating \texorpdfstring {$\beta _U$}{beta\_U} and \texorpdfstring {$\beta _L$}{beta\_L}}{subsection.2.8}{}}
+\newlabel{eq:alg-beta-rootfind}{{49}{10}{\textsc {EstimateBeta}: estimating \texorpdfstring {$\beta _U$}{beta\_U} and \texorpdfstring {$\beta _L$}{beta\_L}}{equation.49}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.9}Holding the length scale fixed}{10}{subsection.2.9}\protected@file@percent }
 \newlabel{ssec:alg-fixed-L}{{2.9}{10}{Holding the length scale fixed}{subsection.2.9}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Post-processing}{10}{section.3}\protected@file@percent }
 \newlabel{sec:postproc}{{3}{10}{Post-processing}{section.3}{}}
-\newlabel{eq:pp-logs}{{49}{10}{Post-processing}{equation.49}{}}
-\newlabel{eq:pp-cumsum}{{50}{10}{Post-processing}{equation.50}{}}
-\@writefile{toc}{\contentsline {paragraph}{The fitted range.}{10}{section*.10}\protected@file@percent }
+\newlabel{eq:pp-logs}{{50}{10}{Post-processing}{equation.50}{}}
+\newlabel{eq:pp-cumsum}{{51}{11}{Post-processing}{equation.51}{}}
+\@writefile{toc}{\contentsline {paragraph}{The fitted range.}{11}{section*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The scaling rates under the ansatz}{11}{subsection.3.1}\protected@file@percent }
 \newlabel{ssec:pp-rates}{{3.1}{11}{The scaling rates under the ansatz}{subsection.3.1}{}}
-\newlabel{eq:pp-rate-chain}{{51}{11}{The scaling rates under the ansatz}{equation.51}{}}
-\newlabel{eq:pp-rate-fd}{{52}{11}{The scaling rates under the ansatz}{equation.52}{}}
+\newlabel{eq:pp-rate-chain}{{52}{11}{The scaling rates under the ansatz}{equation.52}{}}
+\newlabel{eq:pp-rate-fd}{{53}{11}{The scaling rates under the ansatz}{equation.53}{}}
 \@writefile{toc}{\contentsline {paragraph}{Constant rates.}{11}{section*.11}\protected@file@percent }
-\newlabel{eq:pp-clock-linear}{{53}{11}{Constant rates}{equation.53}{}}
-\newlabel{eq:pp-rates-const}{{54}{11}{Constant rates}{equation.54}{}}
+\newlabel{eq:pp-clock-linear}{{54}{11}{Constant rates}{equation.54}{}}
+\newlabel{eq:pp-rates-const}{{55}{11}{Constant rates}{equation.55}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Recovering $c_\tau $ and $\beta _X$}{11}{subsection.3.2}\protected@file@percent }
 \newlabel{ssec:pp-lines}{{3.2}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{subsection.3.2}{}}
-\newlabel{eq:pp-lines}{{55}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.55}{}}
-\newlabel{eq:pp-slope}{{56}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.56}{}}
-\newlabel{eq:pp-ctau-beta}{{57}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.57}{}}
-\newlabel{eq:pp-line-resid}{{58}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.58}{}}
+\newlabel{eq:pp-lines}{{56}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.56}{}}
+\newlabel{eq:pp-slope}{{57}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.57}{}}
+\newlabel{eq:pp-ctau-beta}{{58}{11}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.58}{}}
+\newlabel{eq:pp-line-resid}{{59}{12}{Recovering \texorpdfstring {$c_\tau $ and $\beta _X$}{c\_tau and beta\_X}}{equation.59}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}The 1D diffusion equation}{12}{section.4}\protected@file@percent }
 \newlabel{sec:1d}{{4}{12}{The 1D diffusion equation}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Governing equation and clock}{12}{subsection.4.1}\protected@file@percent }
 \newlabel{ssec:1d-clock}{{4.1}{12}{Governing equation and clock}{subsection.4.1}{}}
-\newlabel{eq:1d-dimensional}{{59}{12}{Governing equation and clock}{equation.59}{}}
-\newlabel{eq:1d-rhs}{{60}{12}{Governing equation and clock}{equation.60}{}}
-\newlabel{eq:1d-rhs-rescaled}{{61}{12}{Governing equation and clock}{equation.61}{}}
-\newlabel{eq:1d-clock}{{62}{12}{Governing equation and clock}{equation.62}{}}
-\newlabel{eq:1d-ln-clock}{{63}{12}{Governing equation and clock}{equation.63}{}}
-\newlabel{eq:1d-transformed}{{64}{12}{Governing equation and clock}{equation.64}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The physics step}{12}{subsection.4.2}\protected@file@percent }
-\newlabel{ssec:1d-physics-step}{{4.2}{12}{The physics step}{subsection.4.2}{}}
-\newlabel{eq:1d-physics-flow}{{65}{12}{The physics step}{equation.65}{}}
-\newlabel{eq:1d-propagator}{{66}{12}{The physics step}{equation.66}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Moment constraints}{12}{subsection.4.3}\protected@file@percent }
-\newlabel{ssec:1d-moments}{{4.3}{12}{Moment constraints}{subsection.4.3}{}}
-\newlabel{eq:1d-functionals}{{67}{12}{Moment constraints}{equation.67}{}}
-\newlabel{eq:1d-m0-homogeneity}{{68}{13}{Moment constraints}{equation.68}{}}
-\newlabel{eq:1d-m2-homogeneity}{{69}{13}{Moment constraints}{equation.69}{}}
-\newlabel{eq:1d-exponents}{{70}{13}{Moment constraints}{equation.70}{}}
-\newlabel{eq:1d-length-ratio}{{71}{13}{Moment constraints}{equation.71}{}}
-\newlabel{eq:1d-velocity-ratio}{{72}{13}{Moment constraints}{equation.72}{}}
+\newlabel{eq:1d-dimensional}{{60}{12}{Governing equation and clock}{equation.60}{}}
+\newlabel{eq:1d-rhs}{{61}{12}{Governing equation and clock}{equation.61}{}}
+\newlabel{eq:1d-rhs-rescaled}{{62}{12}{Governing equation and clock}{equation.62}{}}
+\newlabel{eq:1d-clock}{{63}{12}{Governing equation and clock}{equation.63}{}}
+\newlabel{eq:1d-ln-clock}{{64}{12}{Governing equation and clock}{equation.64}{}}
+\newlabel{eq:1d-transformed}{{65}{12}{Governing equation and clock}{equation.65}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The physics step}{13}{subsection.4.2}\protected@file@percent }
+\newlabel{ssec:1d-physics-step}{{4.2}{13}{The physics step}{subsection.4.2}{}}
+\newlabel{eq:1d-physics-flow}{{66}{13}{The physics step}{equation.66}{}}
+\newlabel{eq:1d-propagator}{{67}{13}{The physics step}{equation.67}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Moment constraints}{13}{subsection.4.3}\protected@file@percent }
+\newlabel{ssec:1d-moments}{{4.3}{13}{Moment constraints}{subsection.4.3}{}}
+\newlabel{eq:1d-functionals}{{68}{13}{Moment constraints}{equation.68}{}}
+\newlabel{eq:1d-m0-homogeneity}{{69}{13}{Moment constraints}{equation.69}{}}
+\newlabel{eq:1d-m2-homogeneity}{{70}{13}{Moment constraints}{equation.70}{}}
+\newlabel{eq:1d-exponents}{{71}{13}{Moment constraints}{equation.71}{}}
+\newlabel{eq:1d-length-ratio}{{72}{13}{Moment constraints}{equation.72}{}}
+\newlabel{eq:1d-velocity-ratio}{{73}{13}{Moment constraints}{equation.73}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Spectral interpolation on the real transform}{13}{subsection.4.4}\protected@file@percent }
 \newlabel{ssec:1d-interpolation}{{4.4}{13}{Spectral interpolation on the real transform}{subsection.4.4}{}}
-\newlabel{eq:1d-interp}{{73}{13}{Spectral interpolation on the real transform}{equation.73}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Boundary treatment}{13}{subsection.4.5}\protected@file@percent }
-\newlabel{ssec:1d-boundary}{{4.5}{13}{Boundary treatment}{subsection.4.5}{}}
-\newlabel{eq:1d-clamp}{{74}{13}{Boundary treatment}{equation.74}{}}
+\newlabel{eq:1d-interp}{{74}{13}{Spectral interpolation on the real transform}{equation.74}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Boundary treatment}{14}{subsection.4.5}\protected@file@percent }
+\newlabel{ssec:1d-boundary}{{4.5}{14}{Boundary treatment}{subsection.4.5}{}}
+\newlabel{eq:1d-clamp}{{75}{14}{Boundary treatment}{equation.75}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}The Navier--Stokes equations}{14}{section.5}\protected@file@percent }
 \newlabel{sec:ns}{{5}{14}{The Navier--Stokes equations}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Governing equations and clock}{14}{subsection.5.1}\protected@file@percent }
 \newlabel{ssec:ns-clock}{{5.1}{14}{Governing equations and clock}{subsection.5.1}{}}
-\newlabel{eq:ns-sgs-def}{{75}{14}{Governing equations and clock}{equation.75}{}}
-\newlabel{eq:ns-momentum}{{76}{14}{Governing equations and clock}{equation.76}{}}
-\newlabel{eq:ns-continuity}{{77}{14}{Governing equations and clock}{equation.77}{}}
-\newlabel{eq:ns-rhs}{{78}{14}{Governing equations and clock}{equation.78}{}}
-\newlabel{eq:ns-pressure-nondim}{{79}{14}{Governing equations and clock}{equation.79}{}}
-\newlabel{eq:ns-sgs-nondim}{{80}{14}{Governing equations and clock}{equation.80}{}}
-\newlabel{eq:ns-convection}{{81}{14}{Governing equations and clock}{equation.81}{}}
-\newlabel{eq:ns-viscous}{{82}{15}{Governing equations and clock}{equation.82}{}}
-\newlabel{eq:ns-clock}{{83}{15}{Governing equations and clock}{equation.83}{}}
-\newlabel{eq:ns-ln-clock}{{84}{15}{Governing equations and clock}{equation.84}{}}
-\newlabel{eq:ns-reynolds}{{85}{15}{Governing equations and clock}{equation.85}{}}
-\newlabel{eq:ns-nondim-momentum-base}{{86}{15}{Governing equations and clock}{equation.86}{}}
-\newlabel{eq:ns-nondim-continuity}{{87}{15}{Governing equations and clock}{equation.87}{}}
-\newlabel{eq:ns-rates}{{88}{15}{Governing equations and clock}{equation.88}{}}
-\newlabel{eq:ns-rates-powerlaw}{{89}{15}{Governing equations and clock}{equation.89}{}}
-\newlabel{eq:ns-rates-powerlaw-beta}{{90}{15}{Governing equations and clock}{equation.90}{}}
-\newlabel{eq:ns-rates-powerlaw-const}{{91}{15}{Governing equations and clock}{equation.91}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Subgrid stress model}{15}{subsection.5.2}\protected@file@percent }
-\newlabel{ssec:ns-viscosity}{{5.2}{15}{Subgrid stress model}{subsection.5.2}{}}
-\newlabel{eq:ns-eddy-closure}{{92}{15}{Subgrid stress model}{equation.92}{}}
-\newlabel{eq:ns-eddy-closure-nondim}{{93}{15}{Subgrid stress model}{equation.93}{}}
+\newlabel{eq:ns-sgs-def}{{76}{14}{Governing equations and clock}{equation.76}{}}
+\newlabel{eq:ns-momentum}{{77}{14}{Governing equations and clock}{equation.77}{}}
+\newlabel{eq:ns-continuity}{{78}{15}{Governing equations and clock}{equation.78}{}}
+\newlabel{eq:ns-rhs}{{79}{15}{Governing equations and clock}{equation.79}{}}
+\newlabel{eq:ns-pressure-nondim}{{80}{15}{Governing equations and clock}{equation.80}{}}
+\newlabel{eq:ns-sgs-nondim}{{81}{15}{Governing equations and clock}{equation.81}{}}
+\newlabel{eq:ns-convection}{{82}{15}{Governing equations and clock}{equation.82}{}}
+\newlabel{eq:ns-viscous}{{83}{15}{Governing equations and clock}{equation.83}{}}
+\newlabel{eq:ns-clock}{{84}{15}{Governing equations and clock}{equation.84}{}}
+\newlabel{eq:ns-ln-clock}{{85}{15}{Governing equations and clock}{equation.85}{}}
+\newlabel{eq:ns-reynolds}{{86}{15}{Governing equations and clock}{equation.86}{}}
+\newlabel{eq:ns-nondim-momentum-base}{{87}{15}{Governing equations and clock}{equation.87}{}}
+\newlabel{eq:ns-nondim-continuity}{{88}{15}{Governing equations and clock}{equation.88}{}}
+\newlabel{eq:ns-rates}{{89}{15}{Governing equations and clock}{equation.89}{}}
+\newlabel{eq:ns-rates-powerlaw}{{90}{15}{Governing equations and clock}{equation.90}{}}
+\newlabel{eq:ns-rates-powerlaw-beta}{{91}{16}{Governing equations and clock}{equation.91}{}}
+\newlabel{eq:ns-rates-powerlaw-const}{{92}{16}{Governing equations and clock}{equation.92}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Subgrid stress model}{16}{subsection.5.2}\protected@file@percent }
+\newlabel{ssec:ns-viscosity}{{5.2}{16}{Subgrid stress model}{subsection.5.2}{}}
+\newlabel{eq:ns-eddy-closure}{{93}{16}{Subgrid stress model}{equation.93}{}}
+\newlabel{eq:ns-eddy-closure-nondim}{{94}{16}{Subgrid stress model}{equation.94}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}Smagorinsky model}{16}{subsubsection.5.2.1}\protected@file@percent }
 \newlabel{sssec:ns-sgs-smagorinsky}{{5.2.1}{16}{Smagorinsky model}{subsubsection.5.2.1}{}}
-\newlabel{eq:ns-eddy-viscosity}{{94}{16}{Smagorinsky model}{equation.94}{}}
-\newlabel{eq:ns-eddy-viscosity-nondim}{{95}{16}{Smagorinsky model}{equation.95}{}}
+\newlabel{eq:ns-eddy-viscosity}{{95}{16}{Smagorinsky model}{equation.95}{}}
+\newlabel{eq:ns-eddy-viscosity-nondim}{{96}{16}{Smagorinsky model}{equation.96}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}Self-similar constant eddy viscosity}{16}{subsubsection.5.2.2}\protected@file@percent }
 \newlabel{sssec:ns-sgs-constant}{{5.2.2}{16}{Self-similar constant eddy viscosity}{subsubsection.5.2.2}{}}
-\newlabel{eq:ns-kolmogorov-scale}{{96}{16}{Self-similar constant eddy viscosity}{equation.96}{}}
-\newlabel{eq:ns-kolmogorov-mesh}{{97}{16}{Self-similar constant eddy viscosity}{equation.97}{}}
-\newlabel{eq:ns-eps-estimate}{{98}{16}{Self-similar constant eddy viscosity}{equation.98}{}}
-\newlabel{eq:ns-constant-viscosity}{{100}{16}{Self-similar constant eddy viscosity}{equation.100}{}}
-\newlabel{eq:ns-constant-viscosity-coeff}{{101}{16}{Self-similar constant eddy viscosity}{equation.101}{}}
-\newlabel{eq:ns-constant-viscosity-laplacian}{{102}{16}{Self-similar constant eddy viscosity}{equation.102}{}}
+\newlabel{eq:ns-kolmogorov-scale}{{97}{16}{Self-similar constant eddy viscosity}{equation.97}{}}
+\newlabel{eq:ns-kolmogorov-mesh}{{98}{16}{Self-similar constant eddy viscosity}{equation.98}{}}
+\newlabel{eq:ns-eps-estimate}{{99}{17}{Self-similar constant eddy viscosity}{equation.99}{}}
+\newlabel{eq:ns-constant-viscosity}{{101}{17}{Self-similar constant eddy viscosity}{equation.101}{}}
+\newlabel{eq:ns-constant-viscosity-coeff}{{102}{17}{Self-similar constant eddy viscosity}{equation.102}{}}
+\newlabel{eq:ns-constant-viscosity-laplacian}{{103}{17}{Self-similar constant eddy viscosity}{equation.103}{}}
+\@writefile{toc}{\contentsline {paragraph}{Governing parameters.}{17}{section*.12}\protected@file@percent }
+\newlabel{eq:ns-frame-symmetry}{{104}{17}{Governing parameters}{equation.104}{}}
+\newlabel{eq:ns-char-scales}{{105}{17}{Governing parameters}{equation.105}{}}
+\newlabel{eq:ns-groups}{{106}{17}{Governing parameters}{equation.106}{}}
+\newlabel{eq:ns-re-char}{{107}{17}{Governing parameters}{equation.107}{}}
 \citation{nordstrom1999fringe}
-\newlabel{eq:ns-nondim-momentum}{{103}{17}{The momentum equation}{equation.103}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Sponge forcing}{17}{subsection.5.3}\protected@file@percent }
-\newlabel{ssec:ns-sponge}{{5.3}{17}{Sponge forcing}{subsection.5.3}{}}
-\newlabel{eq:ns-sponge-force}{{104}{17}{Sponge forcing}{equation.104}{}}
-\newlabel{eq:ns-sponge-weight}{{105}{17}{Sponge forcing}{equation.105}{}}
-\newlabel{eq:ns-sponge-step}{{106}{17}{Sponge forcing}{equation.106}{}}
-\newlabel{eq:ns-nondim-momentum-sponge}{{107}{17}{Sponge forcing}{equation.107}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Fourier representation}{17}{subsection.5.4}\protected@file@percent }
-\newlabel{ssec:ns-fourier}{{5.4}{17}{Fourier representation}{subsection.5.4}{}}
-\newlabel{eq:ns-fourier-pressure}{{108}{17}{Fourier representation}{equation.108}{}}
-\newlabel{eq:ns-fourier-convection}{{109}{17}{Fourier representation}{equation.109}{}}
-\newlabel{eq:ns-fourier-sgs-generic}{{110}{17}{Fourier representation}{equation.110}{}}
-\newlabel{eq:ns-fourier-strain}{{111}{17}{Fourier representation}{equation.111}{}}
-\@writefile{toc}{\contentsline {paragraph}{Smagorinsky model.}{18}{section*.13}\protected@file@percent }
-\newlabel{eq:ns-fourier-sgs}{{112}{18}{Smagorinsky model}{equation.112}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar constant eddy viscosity.}{18}{section*.14}\protected@file@percent }
-\newlabel{eq:ns-fourier-sgs-constant}{{113}{18}{Self-similar constant eddy viscosity}{equation.113}{}}
-\@writefile{toc}{\contentsline {paragraph}{Sponge forcing.}{18}{section*.15}\protected@file@percent }
-\newlabel{eq:ns-fourier-sponge}{{114}{18}{Sponge forcing}{equation.114}{}}
-\newlabel{eq:ns-nondim-momentum-fourier}{{115}{18}{Sponge forcing}{equation.115}{}}
-\newlabel{eq:ns-fourier-continuity}{{116}{18}{Sponge forcing}{equation.116}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Pressure and the solenoidal projection}{18}{subsection.5.5}\protected@file@percent }
-\newlabel{ssec:ns-projection}{{5.5}{18}{Pressure and the solenoidal projection}{subsection.5.5}{}}
-\newlabel{eq:ns-pressure-contracted}{{117}{18}{Pressure and the solenoidal projection}{equation.117}{}}
-\newlabel{eq:ns-continuity-dk}{{118}{18}{Pressure and the solenoidal projection}{equation.118}{}}
-\newlabel{eq:ns-fourier-poisson}{{120}{18}{Pressure and the solenoidal projection}{equation.120}{}}
-\newlabel{eq:ns-fourier-pressure-substituted}{{121}{18}{Pressure and the solenoidal projection}{equation.121}{}}
-\newlabel{eq:ns-projection-tensor}{{122}{19}{Pressure and the solenoidal projection}{equation.122}{}}
-\newlabel{eq:ns-fourier-final}{{123}{19}{Pressure and the solenoidal projection}{equation.123}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The physics step}{19}{subsection.5.6}\protected@file@percent }
-\newlabel{ssec:ns-physics-step}{{5.6}{19}{The physics step}{subsection.5.6}{}}
-\newlabel{eq:ns-physics-flow}{{124}{19}{The physics step}{equation.124}{}}
-\newlabel{eq:ns-rk2}{{125}{19}{The physics step}{equation.125}{}}
-\newlabel{eq:ns-rk2-amplification}{{126}{19}{The physics step}{equation.126}{}}
-\newlabel{eq:ns-rk2-imag}{{127}{19}{The physics step}{equation.127}{}}
-\newlabel{eq:ns-courant}{{128}{19}{The physics step}{equation.128}{}}
-\newlabel{eq:ns-sponge-limit}{{129}{19}{The physics step}{equation.129}{}}
+\newlabel{eq:ns-nondim-momentum}{{108}{18}{The momentum equation}{equation.108}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Sponge forcing}{18}{subsection.5.3}\protected@file@percent }
+\newlabel{ssec:ns-sponge}{{5.3}{18}{Sponge forcing}{subsection.5.3}{}}
+\newlabel{eq:ns-sponge-force}{{109}{18}{Sponge forcing}{equation.109}{}}
+\newlabel{eq:ns-sponge-weight}{{110}{18}{Sponge forcing}{equation.110}{}}
+\newlabel{eq:ns-sponge-step}{{111}{18}{Sponge forcing}{equation.111}{}}
+\newlabel{eq:ns-nondim-momentum-sponge}{{112}{18}{Sponge forcing}{equation.112}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Fourier representation}{18}{subsection.5.4}\protected@file@percent }
+\newlabel{ssec:ns-fourier}{{5.4}{18}{Fourier representation}{subsection.5.4}{}}
+\newlabel{eq:ns-fourier-pressure}{{113}{18}{Fourier representation}{equation.113}{}}
+\newlabel{eq:ns-fourier-convection}{{114}{18}{Fourier representation}{equation.114}{}}
+\newlabel{eq:ns-fourier-sgs-generic}{{115}{18}{Fourier representation}{equation.115}{}}
+\newlabel{eq:ns-fourier-strain}{{116}{18}{Fourier representation}{equation.116}{}}
+\@writefile{toc}{\contentsline {paragraph}{Smagorinsky model.}{19}{section*.14}\protected@file@percent }
+\newlabel{eq:ns-fourier-sgs}{{117}{19}{Smagorinsky model}{equation.117}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar constant eddy viscosity.}{19}{section*.15}\protected@file@percent }
+\newlabel{eq:ns-fourier-sgs-constant}{{118}{19}{Self-similar constant eddy viscosity}{equation.118}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sponge forcing.}{19}{section*.16}\protected@file@percent }
+\newlabel{eq:ns-fourier-sponge}{{119}{19}{Sponge forcing}{equation.119}{}}
+\newlabel{eq:ns-nondim-momentum-fourier}{{120}{19}{Sponge forcing}{equation.120}{}}
+\newlabel{eq:ns-fourier-continuity}{{121}{19}{Sponge forcing}{equation.121}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Pressure and the solenoidal projection}{19}{subsection.5.5}\protected@file@percent }
+\newlabel{ssec:ns-projection}{{5.5}{19}{Pressure and the solenoidal projection}{subsection.5.5}{}}
+\newlabel{eq:ns-pressure-contracted}{{122}{19}{Pressure and the solenoidal projection}{equation.122}{}}
+\newlabel{eq:ns-continuity-dk}{{123}{19}{Pressure and the solenoidal projection}{equation.123}{}}
+\newlabel{eq:ns-fourier-poisson}{{125}{19}{Pressure and the solenoidal projection}{equation.125}{}}
+\newlabel{eq:ns-fourier-pressure-substituted}{{126}{19}{Pressure and the solenoidal projection}{equation.126}{}}
+\newlabel{eq:ns-projection-tensor}{{127}{20}{Pressure and the solenoidal projection}{equation.127}{}}
+\newlabel{eq:ns-fourier-final}{{128}{20}{Pressure and the solenoidal projection}{equation.128}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The physics step}{20}{subsection.5.6}\protected@file@percent }
+\newlabel{ssec:ns-physics-step}{{5.6}{20}{The physics step}{subsection.5.6}{}}
+\newlabel{eq:ns-physics-flow}{{129}{20}{The physics step}{equation.129}{}}
+\newlabel{eq:ns-rk2}{{130}{20}{The physics step}{equation.130}{}}
+\newlabel{eq:ns-rk2-amplification}{{131}{20}{The physics step}{equation.131}{}}
+\newlabel{eq:ns-rk2-imag}{{132}{20}{The physics step}{equation.132}{}}
+\newlabel{eq:ns-courant}{{133}{20}{The physics step}{equation.133}{}}
+\newlabel{eq:ns-sponge-limit}{{134}{20}{The physics step}{equation.134}{}}
 \citation{pope2000turbulent}
 \citation{pope2000turbulent}
-\newlabel{eq:ns-diffusive-limit}{{130}{20}{The physics step}{equation.130}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Constraint functionals}{20}{subsection.5.7}\protected@file@percent }
-\newlabel{ssec:ns-constraints}{{5.7}{20}{Constraint functionals}{subsection.5.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{Kinetic energy.}{20}{section*.16}\protected@file@percent }
-\newlabel{eq:ns-kinetic-energy-nondim}{{131}{20}{Kinetic energy}{equation.131}{}}
-\newlabel{eq:ns-kinetic-energy-split}{{132}{20}{Kinetic energy}{equation.132}{}}
-\newlabel{eq:ns-sgs-energy}{{133}{20}{Kinetic energy}{equation.133}{}}
-\@writefile{toc}{\contentsline {paragraph}{The functionals.}{20}{section*.17}\protected@file@percent }
-\newlabel{eq:ns-functionals}{{134}{20}{The functionals}{equation.134}{}}
-\newlabel{eq:ns-e0-homogeneity}{{135}{20}{The functionals}{equation.135}{}}
-\newlabel{eq:ns-e2-homogeneity}{{136}{20}{The functionals}{equation.136}{}}
-\newlabel{eq:ns-exponents}{{137}{21}{The functionals}{equation.137}{}}
-\newlabel{eq:ns-length-ratio}{{138}{21}{The functionals}{equation.138}{}}
-\newlabel{eq:ns-velocity-ratio}{{139}{21}{The functionals}{equation.139}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Relaxation of the scales}{21}{subsection.5.8}\protected@file@percent }
-\newlabel{ssec:ns-scale-relaxation}{{5.8}{21}{Relaxation of the scales}{subsection.5.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{The miss.}{21}{section*.18}\protected@file@percent }
-\newlabel{eq:ns-sr-miss-def}{{143}{21}{The miss}{equation.143}{}}
-\newlabel{eq:ns-sr-moments}{{144}{21}{The miss}{equation.144}{}}
-\newlabel{eq:ns-sr-con}{{145}{21}{The miss}{equation.145}{}}
-\@writefile{toc}{\contentsline {paragraph}{The relaxation.}{22}{section*.19}\protected@file@percent }
-\newlabel{eq:ns-sr-ode}{{146}{22}{The relaxation}{equation.146}{}}
-\newlabel{eq:ns-sr-balance}{{147}{22}{The relaxation}{equation.147}{}}
-\@writefile{toc}{\contentsline {paragraph}{The target.}{22}{section*.20}\protected@file@percent }
-\newlabel{eq:ns-sr-general}{{148}{22}{The target}{equation.148}{}}
-\newlabel{eq:ns-sr-target}{{149}{22}{The target}{equation.149}{}}
-\@writefile{toc}{\contentsline {paragraph}{Dynamics of the miss.}{22}{section*.21}\protected@file@percent }
-\newlabel{eq:ns-sr-miss}{{150}{22}{Dynamics of the miss}{equation.150}{}}
-\newlabel{eq:ns-sr-scale}{{151}{22}{Dynamics of the miss}{equation.151}{}}
-\newlabel{eq:ns-sr-tmu}{{152}{22}{Dynamics of the miss}{equation.152}{}}
-\@writefile{toc}{\contentsline {paragraph}{The update.}{22}{section*.22}\protected@file@percent }
-\newlabel{eq:ns-sr-integral}{{153}{22}{The update}{equation.153}{}}
-\newlabel{eq:ns-sr-update}{{154}{23}{The update}{equation.154}{}}
-\newlabel{eq:ns-sr-ratios}{{155}{23}{The update}{equation.155}{}}
-\@writefile{toc}{\contentsline {paragraph}{Stability of the discrete loop.}{23}{section*.23}\protected@file@percent }
-\newlabel{eq:ns-sr-loop}{{156}{23}{Stability of the discrete loop}{equation.156}{}}
-\newlabel{eq:ns-sr-stable}{{157}{23}{Stability of the discrete loop}{equation.157}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Statistics and budgets in the self-similar frame}{23}{section.6}\protected@file@percent }
-\newlabel{sec:budgets}{{6}{23}{Statistics and budgets in the self-similar frame}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Post-processing}{23}{subsection.6.1}\protected@file@percent }
-\newlabel{ssec:ns-postproc}{{6.1}{23}{Post-processing}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.1}Scaling of point statistics}{23}{subsubsection.6.1.1}\protected@file@percent }
-\newlabel{sssec:ns-pp-scaling}{{6.1.1}{23}{Scaling of point statistics}{subsubsection.6.1.1}{}}
-\newlabel{eq:ns-pp-generic}{{158}{23}{Scaling of point statistics}{equation.158}{}}
+\newlabel{eq:ns-diffusive-limit}{{135}{21}{The physics step}{equation.135}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Constraint functionals}{21}{subsection.5.7}\protected@file@percent }
+\newlabel{ssec:ns-constraints}{{5.7}{21}{Constraint functionals}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Kinetic energy.}{21}{section*.17}\protected@file@percent }
+\newlabel{eq:ns-kinetic-energy-nondim}{{136}{21}{Kinetic energy}{equation.136}{}}
+\newlabel{eq:ns-kinetic-energy-split}{{137}{21}{Kinetic energy}{equation.137}{}}
+\newlabel{eq:ns-sgs-energy}{{138}{21}{Kinetic energy}{equation.138}{}}
+\@writefile{toc}{\contentsline {paragraph}{The functionals.}{21}{section*.18}\protected@file@percent }
+\newlabel{eq:ns-functionals}{{139}{21}{The functionals}{equation.139}{}}
+\newlabel{eq:ns-e0-homogeneity}{{140}{21}{The functionals}{equation.140}{}}
+\newlabel{eq:ns-e2-homogeneity}{{141}{21}{The functionals}{equation.141}{}}
+\newlabel{eq:ns-exponents}{{142}{22}{The functionals}{equation.142}{}}
+\newlabel{eq:ns-length-ratio}{{143}{22}{The functionals}{equation.143}{}}
+\newlabel{eq:ns-velocity-ratio}{{144}{22}{The functionals}{equation.144}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Relaxation of the scales}{22}{subsection.5.8}\protected@file@percent }
+\newlabel{ssec:ns-scale-relaxation}{{5.8}{22}{Relaxation of the scales}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{The miss.}{22}{section*.19}\protected@file@percent }
+\newlabel{eq:ns-sr-miss-def}{{148}{22}{The miss}{equation.148}{}}
+\newlabel{eq:ns-sr-moments}{{149}{22}{The miss}{equation.149}{}}
+\newlabel{eq:ns-sr-con}{{150}{22}{The miss}{equation.150}{}}
+\@writefile{toc}{\contentsline {paragraph}{The relaxation.}{23}{section*.20}\protected@file@percent }
+\newlabel{eq:ns-sr-ode}{{151}{23}{The relaxation}{equation.151}{}}
+\newlabel{eq:ns-sr-balance}{{152}{23}{The relaxation}{equation.152}{}}
+\@writefile{toc}{\contentsline {paragraph}{The target.}{23}{section*.21}\protected@file@percent }
+\newlabel{eq:ns-sr-general}{{153}{23}{The target}{equation.153}{}}
+\newlabel{eq:ns-sr-target}{{154}{23}{The target}{equation.154}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dynamics of the miss.}{23}{section*.22}\protected@file@percent }
+\newlabel{eq:ns-sr-miss}{{155}{23}{Dynamics of the miss}{equation.155}{}}
+\newlabel{eq:ns-sr-scale}{{156}{23}{Dynamics of the miss}{equation.156}{}}
+\newlabel{eq:ns-sr-tmu}{{157}{23}{Dynamics of the miss}{equation.157}{}}
+\@writefile{toc}{\contentsline {paragraph}{The update.}{23}{section*.23}\protected@file@percent }
+\newlabel{eq:ns-sr-integral}{{158}{23}{The update}{equation.158}{}}
+\newlabel{eq:ns-sr-update}{{159}{24}{The update}{equation.159}{}}
+\newlabel{eq:ns-sr-ratios}{{160}{24}{The update}{equation.160}{}}
+\@writefile{toc}{\contentsline {paragraph}{The start.}{24}{section*.24}\protected@file@percent }
+\newlabel{eq:ns-sr-seed}{{161}{24}{The start}{equation.161}{}}
+\newlabel{eq:ns-sr-warmup}{{162}{24}{The start}{equation.162}{}}
+\@writefile{toc}{\contentsline {paragraph}{Stability of the discrete loop.}{24}{section*.25}\protected@file@percent }
+\newlabel{eq:ns-sr-loop}{{163}{24}{Stability of the discrete loop}{equation.163}{}}
 \citation{pope2000turbulent}
-\newlabel{eq:ns-pp-ensemble-radial}{{159}{24}{Scaling of point statistics}{equation.159}{}}
-\newlabel{eq:ns-pp-sphere-mean}{{160}{24}{Scaling of point statistics}{equation.160}{}}
-\newlabel{eq:ns-pp-time-average}{{161}{24}{Scaling of point statistics}{equation.161}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.2}The dissipation rate}{24}{subsubsection.6.1.2}\protected@file@percent }
-\newlabel{sssec:ns-pp-quantities}{{6.1.2}{24}{The dissipation rate}{subsubsection.6.1.2}{}}
-\newlabel{eq:ns-pp-diss-tensor}{{162}{24}{The dissipation rate}{equation.162}{}}
-\newlabel{eq:ns-pp-diss-trace}{{163}{24}{The dissipation rate}{equation.163}{}}
-\newlabel{eq:ns-pp-diss-tensor-les}{{164}{24}{The dissipation rate}{equation.164}{}}
-\newlabel{eq:ns-pp-diss-nondim}{{165}{24}{The dissipation rate}{equation.165}{}}
-\newlabel{eq:ns-pp-diss-models}{{166}{24}{The dissipation rate}{equation.166}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.3}Scaling rates in the stationary state}{25}{subsubsection.6.1.3}\protected@file@percent }
-\newlabel{sssec:ns-pp-rates}{{6.1.3}{25}{Scaling rates in the stationary state}{subsubsection.6.1.3}{}}
-\newlabel{eq:ns-pp-rates}{{167}{25}{Scaling rates in the stationary state}{equation.167}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.4}Budgets in the self-similar frame}{25}{subsubsection.6.1.4}\protected@file@percent }
-\newlabel{sssec:ns-pp-budgets}{{6.1.4}{25}{Budgets in the self-similar frame}{subsubsection.6.1.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{25}{section*.24}\protected@file@percent }
-\newlabel{eq:ns-pp-rs-momentum}{{168}{25}{Notation and assumptions}{equation.168}{}}
-\newlabel{eq:ns-pp-eps-def}{{169}{25}{Notation and assumptions}{equation.169}{}}
-\@writefile{toc}{\contentsline {paragraph}{Transformation to the self-similar frame.}{25}{section*.25}\protected@file@percent }
-\newlabel{eq:ns-pp-budget-nondim}{{170}{25}{Transformation to the self-similar frame}{equation.170}{}}
-\@writefile{toc}{\contentsline {paragraph}{Radial form.}{25}{section*.26}\protected@file@percent }
-\newlabel{eq:ns-pp-radial-ops}{{171}{25}{Radial form}{equation.171}{}}
-\newlabel{eq:ns-pp-origin-limits}{{172}{26}{Radial form}{equation.172}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Kinetic energy budget}{26}{subsection.6.2}\protected@file@percent }
-\newlabel{ssec:ns-pp-k-budget}{{6.2}{26}{Kinetic energy budget}{subsection.6.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.2.1}Exact budget}{26}{subsubsection.6.2.1}\protected@file@percent }
-\newlabel{sssec:ns-pp-k-exact}{{6.2.1}{26}{Exact budget}{subsubsection.6.2.1}{}}
-\newlabel{eq:ns-pp-k-rate}{{173}{26}{Exact budget}{equation.173}{}}
-\newlabel{eq:ns-pp-k-terms}{{174}{26}{Exact budget}{equation.174}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{26}{section*.27}\protected@file@percent }
-\newlabel{eq:ns-pp-k-scales}{{175}{26}{Self-similar frame}{equation.175}{}}
-\newlabel{eq:ns-pp-k-rate-nondim}{{176}{26}{Self-similar frame}{equation.176}{}}
-\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{26}{section*.28}\protected@file@percent }
-\newlabel{eq:ns-pp-k-radial-terms}{{177}{26}{Isotropic form}{equation.177}{}}
-\newlabel{eq:ns-pp-k-radial}{{178}{26}{Isotropic form}{equation.178}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}$\epsilon $ budget}{26}{subsection.6.3}\protected@file@percent }
-\newlabel{ssec:ns-pp-eps-budget}{{6.3}{26}{\texorpdfstring {$\epsilon $}{epsilon} budget}{subsection.6.3}{}}
+\newlabel{eq:ns-sr-stable}{{164}{25}{Stability of the discrete loop}{equation.164}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Statistics and budgets in the self-similar frame}{25}{section.6}\protected@file@percent }
+\newlabel{sec:budgets}{{6}{25}{Statistics and budgets in the self-similar frame}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Post-processing}{25}{subsection.6.1}\protected@file@percent }
+\newlabel{ssec:ns-postproc}{{6.1}{25}{Post-processing}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.1}Scaling of point statistics}{25}{subsubsection.6.1.1}\protected@file@percent }
+\newlabel{sssec:ns-pp-scaling}{{6.1.1}{25}{Scaling of point statistics}{subsubsection.6.1.1}{}}
+\newlabel{eq:ns-pp-generic}{{165}{25}{Scaling of point statistics}{equation.165}{}}
+\newlabel{eq:ns-pp-ensemble-radial}{{166}{25}{Scaling of point statistics}{equation.166}{}}
+\newlabel{eq:ns-pp-sphere-mean}{{167}{25}{Scaling of point statistics}{equation.167}{}}
+\newlabel{eq:ns-pp-time-average}{{168}{25}{Scaling of point statistics}{equation.168}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.2}The dissipation rate}{26}{subsubsection.6.1.2}\protected@file@percent }
+\newlabel{sssec:ns-pp-quantities}{{6.1.2}{26}{The dissipation rate}{subsubsection.6.1.2}{}}
+\newlabel{eq:ns-pp-diss-tensor}{{169}{26}{The dissipation rate}{equation.169}{}}
+\newlabel{eq:ns-pp-diss-trace}{{170}{26}{The dissipation rate}{equation.170}{}}
+\newlabel{eq:ns-pp-diss-tensor-les}{{171}{26}{The dissipation rate}{equation.171}{}}
+\newlabel{eq:ns-pp-diss-nondim}{{172}{26}{The dissipation rate}{equation.172}{}}
+\newlabel{eq:ns-pp-diss-models}{{173}{26}{The dissipation rate}{equation.173}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.3}Scaling rates in the stationary state}{26}{subsubsection.6.1.3}\protected@file@percent }
+\newlabel{sssec:ns-pp-rates}{{6.1.3}{26}{Scaling rates in the stationary state}{subsubsection.6.1.3}{}}
+\newlabel{eq:ns-pp-rates}{{174}{26}{Scaling rates in the stationary state}{equation.174}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.1.4}Budgets in the self-similar frame}{26}{subsubsection.6.1.4}\protected@file@percent }
+\newlabel{sssec:ns-pp-budgets}{{6.1.4}{26}{Budgets in the self-similar frame}{subsubsection.6.1.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{26}{section*.26}\protected@file@percent }
+\newlabel{eq:ns-pp-rs-momentum}{{175}{27}{Notation and assumptions}{equation.175}{}}
+\newlabel{eq:ns-pp-eps-def}{{176}{27}{Notation and assumptions}{equation.176}{}}
+\@writefile{toc}{\contentsline {paragraph}{Transformation to the self-similar frame.}{27}{section*.27}\protected@file@percent }
+\newlabel{eq:ns-pp-budget-nondim}{{177}{27}{Transformation to the self-similar frame}{equation.177}{}}
+\@writefile{toc}{\contentsline {paragraph}{Radial form.}{27}{section*.28}\protected@file@percent }
+\newlabel{eq:ns-pp-radial-ops}{{178}{27}{Radial form}{equation.178}{}}
+\newlabel{eq:ns-pp-origin-limits}{{179}{27}{Radial form}{equation.179}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Kinetic energy budget}{27}{subsection.6.2}\protected@file@percent }
+\newlabel{ssec:ns-pp-k-budget}{{6.2}{27}{Kinetic energy budget}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.2.1}Exact budget}{27}{subsubsection.6.2.1}\protected@file@percent }
+\newlabel{sssec:ns-pp-k-exact}{{6.2.1}{27}{Exact budget}{subsubsection.6.2.1}{}}
+\newlabel{eq:ns-pp-k-rate}{{180}{27}{Exact budget}{equation.180}{}}
 \citation{mansour1987reynolds}
+\newlabel{eq:ns-pp-k-terms}{{181}{28}{Exact budget}{equation.181}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{28}{section*.29}\protected@file@percent }
+\newlabel{eq:ns-pp-k-scales}{{182}{28}{Self-similar frame}{equation.182}{}}
+\newlabel{eq:ns-pp-k-rate-nondim}{{183}{28}{Self-similar frame}{equation.183}{}}
+\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{28}{section*.30}\protected@file@percent }
+\newlabel{eq:ns-pp-k-radial-terms}{{184}{28}{Isotropic form}{equation.184}{}}
+\newlabel{eq:ns-pp-k-radial}{{185}{28}{Isotropic form}{equation.185}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}$\epsilon $ budget}{28}{subsection.6.3}\protected@file@percent }
+\newlabel{ssec:ns-pp-eps-budget}{{6.3}{28}{\texorpdfstring {$\epsilon $}{epsilon} budget}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.3.1}Exact budget}{28}{subsubsection.6.3.1}\protected@file@percent }
+\newlabel{sssec:ns-pp-eps-exact}{{6.3.1}{28}{Exact budget}{subsubsection.6.3.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{28}{section*.31}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-rate}{{186}{28}{Dimensional budget}{equation.186}{}}
 \citation{mansour1987reynolds}
 \citation{pope2000turbulent}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.3.1}Exact budget}{27}{subsubsection.6.3.1}\protected@file@percent }
-\newlabel{sssec:ns-pp-eps-exact}{{6.3.1}{27}{Exact budget}{subsubsection.6.3.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{27}{section*.29}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-rate}{{179}{27}{Dimensional budget}{equation.179}{}}
-\newlabel{eq:ns-pp-eps-terms}{{180}{27}{Dimensional budget}{equation.180}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{27}{section*.30}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-nut-rate}{{181}{27}{Self-similar frame}{equation.181}{}}
-\newlabel{eq:ns-pp-eps-rate-constant}{{182}{27}{Self-similar frame}{equation.182}{}}
-\newlabel{eq:ns-pp-eps-terms-nondim}{{183}{27}{Self-similar frame}{equation.183}{}}
-\newlabel{eq:ns-pp-eps-radial}{{184}{27}{Self-similar frame}{equation.184}{}}
+\newlabel{eq:ns-pp-eps-terms}{{187}{29}{Dimensional budget}{equation.187}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{29}{section*.32}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-nut-rate}{{188}{29}{Self-similar frame}{equation.188}{}}
+\newlabel{eq:ns-pp-eps-rate-constant}{{189}{29}{Self-similar frame}{equation.189}{}}
+\newlabel{eq:ns-pp-eps-terms-nondim}{{190}{29}{Self-similar frame}{equation.190}{}}
+\newlabel{eq:ns-pp-eps-radial}{{191}{29}{Self-similar frame}{equation.191}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.3.2}Modeling terms}{29}{subsubsection.6.3.2}\protected@file@percent }
+\newlabel{sssec:ns-pp-eps-model}{{6.3.2}{29}{Modeling terms}{subsubsection.6.3.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Production and dissipation.}{29}{section*.33}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-model-PY}{{192}{29}{Production and dissipation}{equation.192}{}}
 \citation{pope2000turbulent}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.3.2}Modeling terms}{28}{subsubsection.6.3.2}\protected@file@percent }
-\newlabel{sssec:ns-pp-eps-model}{{6.3.2}{28}{Modeling terms}{subsubsection.6.3.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{Production and dissipation.}{28}{section*.31}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-model-PY}{{185}{28}{Production and dissipation}{equation.185}{}}
-\newlabel{eq:ns-pp-eps-model-dim}{{186}{28}{Production and dissipation}{equation.186}{}}
-\@writefile{toc}{\contentsline {paragraph}{Eddy-viscosity change.}{28}{section*.32}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-nut-k}{{187}{28}{Eddy-viscosity change}{equation.187}{}}
-\newlabel{eq:ns-pp-eps-model-nut}{{188}{28}{Eddy-viscosity change}{equation.188}{}}
-\newlabel{eq:ns-pp-eps-Cnu-local}{{189}{28}{Eddy-viscosity change}{equation.189}{}}
-\newlabel{eq:ns-pp-eps-model-dim-c}{{190}{28}{Eddy-viscosity change}{equation.190}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{29}{section*.33}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-model-scales}{{191}{29}{Self-similar frame}{equation.191}{}}
-\newlabel{eq:ns-pp-eps-coeffs}{{192}{29}{Self-similar frame}{equation.192}{}}
-\newlabel{eq:ns-pp-eps-model-nondim}{{193}{29}{Self-similar frame}{equation.193}{}}
-\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{29}{section*.34}\protected@file@percent }
-\newlabel{eq:ns-pp-eps-model-stationary}{{194}{29}{Isotropic form}{equation.194}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}$\epsilon $ budget under the Smagorinsky model}{29}{subsection.6.4}\protected@file@percent }
-\newlabel{ssec:ns-pp-eps-smag}{{6.4}{29}{\texorpdfstring {$\epsilon $}{epsilon} budget under the Smagorinsky model}{subsection.6.4}{}}
-\newlabel{eq:ns-pp-smag-nut}{{195}{29}{\texorpdfstring {$\epsilon $}{epsilon} budget under the Smagorinsky model}{equation.195}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.1}Exact budget}{29}{subsubsection.6.4.1}\protected@file@percent }
-\newlabel{sssec:ns-pp-eps-smag-exact}{{6.4.1}{29}{Exact budget}{subsubsection.6.4.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{29}{section*.35}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-momentum}{{196}{29}{Notation and assumptions}{equation.196}{}}
-\newlabel{eq:ns-pp-smag-force}{{197}{30}{Notation and assumptions}{equation.197}{}}
-\newlabel{eq:ns-pp-smag-eps-def}{{198}{30}{Notation and assumptions}{equation.198}{}}
-\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{30}{section*.36}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-split}{{199}{30}{Dimensional budget}{equation.199}{}}
-\newlabel{eq:ns-pp-smag-dTheta}{{200}{30}{Dimensional budget}{equation.200}{}}
-\newlabel{eq:ns-pp-smag-eps-rate-raw}{{201}{31}{Dimensional budget}{equation.201}{}}
-\newlabel{eq:ns-pp-smag-eps-terms}{{202}{31}{Dimensional budget}{equation.202}{}}
-\newlabel{eq:ns-pp-smag-Gamma}{{203}{31}{Dimensional budget}{equation.203}{}}
-\newlabel{eq:ns-pp-smag-nut-rate}{{204}{31}{Dimensional budget}{equation.204}{}}
-\newlabel{eq:ns-pp-smag-eps-rate}{{205}{31}{Dimensional budget}{equation.205}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{31}{section*.37}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-frame-material}{{206}{31}{Self-similar frame}{equation.206}{}}
-\newlabel{eq:ns-pp-smag-Lambda}{{207}{32}{Self-similar frame}{equation.207}{}}
-\newlabel{eq:ns-pp-smag-dS-dt}{{208}{32}{Self-similar frame}{equation.208}{}}
-\newlabel{eq:ns-pp-smag-Lambda-phys}{{209}{32}{Self-similar frame}{equation.209}{}}
-\newlabel{eq:ns-pp-smag-eps-rate-nondim}{{210}{32}{Self-similar frame}{equation.210}{}}
-\newlabel{eq:ns-pp-smag-eps-radial}{{211}{32}{Self-similar frame}{equation.211}{}}
-\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{32}{section*.38}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-radial-terms}{{212}{32}{Isotropic form}{equation.212}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.2}Evaluated budget}{32}{subsubsection.6.4.2}\protected@file@percent }
-\newlabel{sssec:ns-pp-eps-smag-pp}{{6.4.2}{32}{Evaluated budget}{subsubsection.6.4.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{The residual.}{33}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.3}Modeling terms}{33}{subsubsection.6.4.3}\protected@file@percent }
-\newlabel{sssec:ns-pp-eps-smag-model}{{6.4.3}{33}{Modeling terms}{subsubsection.6.4.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Production and dissipation.}{33}{section*.40}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-model-PY}{{213}{33}{Production and dissipation}{equation.213}{}}
-\@writefile{toc}{\contentsline {paragraph}{Eddy-viscosity change.}{33}{section*.41}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-model-nut}{{214}{33}{Eddy-viscosity change}{equation.214}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{33}{section*.42}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-coeffs}{{215}{33}{Self-similar frame}{equation.215}{}}
-\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{33}{section*.43}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-model-stationary}{{216}{33}{Isotropic form}{equation.216}{}}
-\newlabel{eq:ns-pp-smag-Ceps2-budget}{{217}{33}{Isotropic form}{equation.217}{}}
+\newlabel{eq:ns-pp-eps-model-dim}{{193}{30}{Production and dissipation}{equation.193}{}}
+\@writefile{toc}{\contentsline {paragraph}{Eddy-viscosity change.}{30}{section*.34}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-nut-k}{{194}{30}{Eddy-viscosity change}{equation.194}{}}
+\newlabel{eq:ns-pp-eps-model-nut}{{195}{30}{Eddy-viscosity change}{equation.195}{}}
+\newlabel{eq:ns-pp-eps-Cnu-local}{{196}{30}{Eddy-viscosity change}{equation.196}{}}
+\newlabel{eq:ns-pp-eps-model-dim-c}{{197}{30}{Eddy-viscosity change}{equation.197}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{30}{section*.35}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-model-scales}{{198}{30}{Self-similar frame}{equation.198}{}}
+\newlabel{eq:ns-pp-eps-coeffs}{{199}{30}{Self-similar frame}{equation.199}{}}
+\newlabel{eq:ns-pp-eps-model-nondim}{{200}{31}{Self-similar frame}{equation.200}{}}
+\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{31}{section*.36}\protected@file@percent }
+\newlabel{eq:ns-pp-eps-model-stationary}{{201}{31}{Isotropic form}{equation.201}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}$\epsilon $ budget under the Smagorinsky model}{31}{subsection.6.4}\protected@file@percent }
+\newlabel{ssec:ns-pp-eps-smag}{{6.4}{31}{\texorpdfstring {$\epsilon $}{epsilon} budget under the Smagorinsky model}{subsection.6.4}{}}
+\newlabel{eq:ns-pp-smag-nut}{{202}{31}{\texorpdfstring {$\epsilon $}{epsilon} budget under the Smagorinsky model}{equation.202}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.1}Exact budget}{31}{subsubsection.6.4.1}\protected@file@percent }
+\newlabel{sssec:ns-pp-eps-smag-exact}{{6.4.1}{31}{Exact budget}{subsubsection.6.4.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{31}{section*.37}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-momentum}{{203}{31}{Notation and assumptions}{equation.203}{}}
+\newlabel{eq:ns-pp-smag-force}{{204}{31}{Notation and assumptions}{equation.204}{}}
+\newlabel{eq:ns-pp-smag-eps-def}{{205}{31}{Notation and assumptions}{equation.205}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{32}{section*.38}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-split}{{206}{32}{Dimensional budget}{equation.206}{}}
+\newlabel{eq:ns-pp-smag-dTheta}{{207}{32}{Dimensional budget}{equation.207}{}}
+\newlabel{eq:ns-pp-smag-eps-rate-raw}{{208}{32}{Dimensional budget}{equation.208}{}}
+\newlabel{eq:ns-pp-smag-eps-terms}{{209}{33}{Dimensional budget}{equation.209}{}}
+\newlabel{eq:ns-pp-smag-Gamma}{{210}{33}{Dimensional budget}{equation.210}{}}
+\newlabel{eq:ns-pp-smag-nut-rate}{{211}{33}{Dimensional budget}{equation.211}{}}
+\newlabel{eq:ns-pp-smag-eps-rate}{{212}{33}{Dimensional budget}{equation.212}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{33}{section*.39}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-frame-material}{{213}{33}{Self-similar frame}{equation.213}{}}
+\newlabel{eq:ns-pp-smag-Lambda}{{214}{34}{Self-similar frame}{equation.214}{}}
+\newlabel{eq:ns-pp-smag-dS-dt}{{215}{34}{Self-similar frame}{equation.215}{}}
+\newlabel{eq:ns-pp-smag-Lambda-phys}{{216}{34}{Self-similar frame}{equation.216}{}}
+\newlabel{eq:ns-pp-smag-eps-rate-nondim}{{217}{34}{Self-similar frame}{equation.217}{}}
+\newlabel{eq:ns-pp-smag-eps-radial}{{218}{34}{Self-similar frame}{equation.218}{}}
+\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{34}{section*.40}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-radial-terms}{{219}{34}{Isotropic form}{equation.219}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.2}Evaluated budget}{34}{subsubsection.6.4.2}\protected@file@percent }
+\newlabel{sssec:ns-pp-eps-smag-pp}{{6.4.2}{34}{Evaluated budget}{subsubsection.6.4.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{The residual.}{35}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {6.4.3}Modeling terms}{35}{subsubsection.6.4.3}\protected@file@percent }
+\newlabel{sssec:ns-pp-eps-smag-model}{{6.4.3}{35}{Modeling terms}{subsubsection.6.4.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Production and dissipation.}{35}{section*.42}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-model-PY}{{220}{35}{Production and dissipation}{equation.220}{}}
+\@writefile{toc}{\contentsline {paragraph}{Eddy-viscosity change.}{35}{section*.43}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-model-nut}{{221}{35}{Eddy-viscosity change}{equation.221}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{35}{section*.44}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-coeffs}{{222}{35}{Self-similar frame}{equation.222}{}}
+\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{35}{section*.45}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-model-stationary}{{223}{35}{Isotropic form}{equation.223}{}}
+\newlabel{eq:ns-pp-smag-Ceps2-budget}{{224}{35}{Isotropic form}{equation.224}{}}
 \citation{pope2000turbulent}
-\@writefile{toc}{\contentsline {paragraph}{The true constant.}{34}{section*.44}\protected@file@percent }
-\newlabel{eq:ns-pp-smag-Cnu}{{218}{34}{The true constant}{equation.218}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Decaying homogeneous turbulence: a post-processing thought experiment}{34}{section.7}\protected@file@percent }
-\newlabel{sec:hit}{{7}{34}{Decaying homogeneous turbulence: a post-processing thought experiment}{section.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{Notation.}{34}{section*.45}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{The simulated and the true flow.}{34}{section*.46}\protected@file@percent }
-\newlabel{eq:hit-nu-true}{{219}{34}{The simulated and the true flow}{equation.219}{}}
-\@writefile{toc}{\contentsline {paragraph}{The decay law.}{34}{section*.47}\protected@file@percent }
-\newlabel{eq:hit-decay-dim}{{220}{34}{The decay law}{equation.220}{}}
-\newlabel{eq:hit-decay-powerlaw}{{221}{34}{The decay law}{equation.221}{}}
+\@writefile{toc}{\contentsline {paragraph}{The true constant.}{36}{section*.46}\protected@file@percent }
+\newlabel{eq:ns-pp-smag-Cnu}{{225}{36}{The true constant}{equation.225}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Decaying homogeneous turbulence: a post-processing thought experiment}{36}{section.7}\protected@file@percent }
+\newlabel{sec:hit}{{7}{36}{Decaying homogeneous turbulence: a post-processing thought experiment}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Notation.}{36}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The simulated and the true flow.}{36}{section*.48}\protected@file@percent }
+\newlabel{eq:hit-nu-true}{{226}{36}{The simulated and the true flow}{equation.226}{}}
+\@writefile{toc}{\contentsline {paragraph}{The decay law.}{36}{section*.49}\protected@file@percent }
+\newlabel{eq:hit-decay-dim}{{227}{36}{The decay law}{equation.227}{}}
+\newlabel{eq:hit-decay-powerlaw}{{228}{36}{The decay law}{equation.228}{}}
 \citation{pope2000turbulent}
-\newlabel{eq:hit-decay-exp}{{222}{35}{The decay law}{equation.222}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Governing equation and the scaling rate}{35}{subsection.7.1}\protected@file@percent }
-\newlabel{ssec:hit-sigma}{{7.1}{35}{Governing equation and the scaling rate}{subsection.7.1}{}}
-\newlabel{eq:hit-momentum}{{226}{35}{Governing equation and the scaling rate}{equation.226}{}}
-\newlabel{eq:hit-sigmaU-tstar}{{227}{35}{Governing equation and the scaling rate}{equation.227}{}}
-\newlabel{eq:hit-tstar-of-t}{{229}{35}{Governing equation and the scaling rate}{equation.229}{}}
-\newlabel{eq:hit-sigmaU-t}{{230}{36}{Governing equation and the scaling rate}{equation.230}{}}
-\newlabel{eq:hit-inv-sigmaU-t}{{231}{36}{Governing equation and the scaling rate}{equation.231}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Time-dependent viscosity}{36}{subsection.7.2}\protected@file@percent }
-\newlabel{ssec:hit-viscosity}{{7.2}{36}{Time-dependent viscosity}{subsection.7.2}{}}
-\newlabel{eq:hit-k-rate-dim}{{232}{36}{Time-dependent viscosity}{equation.232}{}}
-\newlabel{eq:hit-eta}{{233}{36}{Time-dependent viscosity}{equation.233}{}}
-\newlabel{eq:hit-k-split}{{234}{36}{Time-dependent viscosity}{equation.234}{}}
-\newlabel{eq:hit-E-powerlaw}{{235}{36}{Time-dependent viscosity}{equation.235}{}}
-\newlabel{eq:hit-E-integral}{{236}{36}{Time-dependent viscosity}{equation.236}{}}
-\newlabel{eq:hit-kappa-eta}{{238}{36}{Time-dependent viscosity}{equation.238}{}}
-\newlabel{eq:hit-k-split-ss}{{239}{36}{Time-dependent viscosity}{equation.239}{}}
-\newlabel{eq:hit-ka}{{240}{37}{Time-dependent viscosity}{equation.240}{}}
-\newlabel{eq:hit-k-resolved}{{241}{37}{Time-dependent viscosity}{equation.241}{}}
-\newlabel{eq:hit-r-exact}{{242}{37}{Time-dependent viscosity}{equation.242}{}}
-\newlabel{eq:hit-r}{{243}{37}{Time-dependent viscosity}{equation.243}{}}
-\newlabel{eq:hit-true-ratio}{{244}{37}{Time-dependent viscosity}{equation.244}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Computing $C_{\epsilon 2}$}{37}{subsection.7.3}\protected@file@percent }
-\newlabel{ssec:hit-ceps2}{{7.3}{37}{Computing \texorpdfstring {$C_{\epsilon 2}$}{C epsilon 2}}{subsection.7.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{The dissipation budgets.}{37}{section*.48}\protected@file@percent }
-\newlabel{eq:hit-eps-rate-sim-dim}{{245}{37}{The dissipation budgets}{equation.245}{}}
-\newlabel{eq:hit-eps-rate-true}{{246}{37}{The dissipation budgets}{equation.246}{}}
-\newlabel{eq:hit-nut-rate-dim}{{247}{37}{The dissipation budgets}{equation.247}{}}
-\newlabel{eq:hit-eps-dim-U}{{248}{38}{The dissipation budgets}{equation.248}{}}
-\newlabel{eq:hit-nut-change-dim}{{249}{38}{The dissipation budgets}{equation.249}{}}
-\newlabel{eq:hit-eps-rate-sim-closed}{{250}{38}{The dissipation budgets}{equation.250}{}}
-\@writefile{toc}{\contentsline {paragraph}{The true constant.}{38}{section*.49}\protected@file@percent }
-\newlabel{eq:hit-Ceps2-diff}{{252}{38}{The true constant}{equation.252}{}}
-\newlabel{eq:hit-Ceps2-relation}{{253}{38}{The true constant}{equation.253}{}}
-\@writefile{toc}{\contentsline {paragraph}{The simulated constant.}{38}{section*.50}\protected@file@percent }
-\newlabel{eq:hit-k-rate}{{254}{38}{The simulated constant}{equation.254}{}}
-\newlabel{eq:hit-eps-rate}{{255}{38}{The simulated constant}{equation.255}{}}
-\newlabel{eq:hit-eps-rate-model}{{256}{38}{The simulated constant}{equation.256}{}}
+\newlabel{eq:hit-decay-exp}{{229}{37}{The decay law}{equation.229}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Governing equation and the scaling rate}{37}{subsection.7.1}\protected@file@percent }
+\newlabel{ssec:hit-sigma}{{7.1}{37}{Governing equation and the scaling rate}{subsection.7.1}{}}
+\newlabel{eq:hit-momentum}{{233}{37}{Governing equation and the scaling rate}{equation.233}{}}
+\newlabel{eq:hit-sigmaU-tstar}{{234}{37}{Governing equation and the scaling rate}{equation.234}{}}
+\newlabel{eq:hit-tstar-of-t}{{236}{37}{Governing equation and the scaling rate}{equation.236}{}}
+\newlabel{eq:hit-sigmaU-t}{{237}{38}{Governing equation and the scaling rate}{equation.237}{}}
+\newlabel{eq:hit-inv-sigmaU-t}{{238}{38}{Governing equation and the scaling rate}{equation.238}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Time-dependent viscosity}{38}{subsection.7.2}\protected@file@percent }
+\newlabel{ssec:hit-viscosity}{{7.2}{38}{Time-dependent viscosity}{subsection.7.2}{}}
+\newlabel{eq:hit-k-rate-dim}{{239}{38}{Time-dependent viscosity}{equation.239}{}}
+\newlabel{eq:hit-eta}{{240}{38}{Time-dependent viscosity}{equation.240}{}}
+\newlabel{eq:hit-k-split}{{241}{38}{Time-dependent viscosity}{equation.241}{}}
+\newlabel{eq:hit-E-powerlaw}{{242}{38}{Time-dependent viscosity}{equation.242}{}}
+\newlabel{eq:hit-E-integral}{{243}{38}{Time-dependent viscosity}{equation.243}{}}
+\newlabel{eq:hit-kappa-eta}{{245}{38}{Time-dependent viscosity}{equation.245}{}}
+\newlabel{eq:hit-k-split-ss}{{246}{38}{Time-dependent viscosity}{equation.246}{}}
+\newlabel{eq:hit-ka}{{247}{39}{Time-dependent viscosity}{equation.247}{}}
+\newlabel{eq:hit-k-resolved}{{248}{39}{Time-dependent viscosity}{equation.248}{}}
+\newlabel{eq:hit-r-exact}{{249}{39}{Time-dependent viscosity}{equation.249}{}}
+\newlabel{eq:hit-r}{{250}{39}{Time-dependent viscosity}{equation.250}{}}
+\newlabel{eq:hit-true-ratio}{{251}{39}{Time-dependent viscosity}{equation.251}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Computing $C_{\epsilon 2}$}{39}{subsection.7.3}\protected@file@percent }
+\newlabel{ssec:hit-ceps2}{{7.3}{39}{Computing \texorpdfstring {$C_{\epsilon 2}$}{C epsilon 2}}{subsection.7.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{The dissipation budgets.}{39}{section*.50}\protected@file@percent }
+\newlabel{eq:hit-eps-rate-sim-dim}{{252}{39}{The dissipation budgets}{equation.252}{}}
+\newlabel{eq:hit-eps-rate-true}{{253}{39}{The dissipation budgets}{equation.253}{}}
+\newlabel{eq:hit-nut-rate-dim}{{254}{39}{The dissipation budgets}{equation.254}{}}
+\newlabel{eq:hit-eps-dim-U}{{255}{40}{The dissipation budgets}{equation.255}{}}
+\newlabel{eq:hit-nut-change-dim}{{256}{40}{The dissipation budgets}{equation.256}{}}
+\newlabel{eq:hit-eps-rate-sim-closed}{{257}{40}{The dissipation budgets}{equation.257}{}}
+\@writefile{toc}{\contentsline {paragraph}{The true constant.}{40}{section*.51}\protected@file@percent }
+\newlabel{eq:hit-Ceps2-diff}{{259}{40}{The true constant}{equation.259}{}}
+\newlabel{eq:hit-Ceps2-relation}{{260}{40}{The true constant}{equation.260}{}}
+\@writefile{toc}{\contentsline {paragraph}{The simulated constant.}{40}{section*.52}\protected@file@percent }
+\newlabel{eq:hit-k-rate}{{261}{40}{The simulated constant}{equation.261}{}}
+\newlabel{eq:hit-eps-rate}{{262}{40}{The simulated constant}{equation.262}{}}
+\newlabel{eq:hit-eps-rate-model}{{263}{40}{The simulated constant}{equation.263}{}}
 \citation{pope2000turbulent}
-\newlabel{eq:hit-eps-sigmaU}{{257}{39}{The simulated constant}{equation.257}{}}
-\newlabel{eq:hit-sigmaU-ode}{{258}{39}{The simulated constant}{equation.258}{}}
-\newlabel{eq:hit-Ceps2-local}{{259}{39}{The simulated constant}{equation.259}{}}
-\newlabel{eq:hit-Ceps2-beta}{{260}{39}{The simulated constant}{equation.260}{}}
-\newlabel{eq:hit-betaU-Ceps2}{{261}{39}{The simulated constant}{equation.261}{}}
-\newlabel{eq:hit-Ceps2-n}{{262}{39}{The simulated constant}{equation.262}{}}
-\newlabel{eq:hit-Ceps2c-n}{{263}{39}{The simulated constant}{equation.263}{}}
-\newlabel{eq:hit-nut-change}{{264}{39}{The simulated constant}{equation.264}{}}
-\newlabel{eq:hit-eps-rate-model-true}{{265}{39}{The simulated constant}{equation.265}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}The turbulent puff}{39}{section.8}\protected@file@percent }
-\newlabel{sec:puff}{{8}{39}{The turbulent puff}{section.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{40}{section*.51}\protected@file@percent }
-\newlabel{eq:puff-n0}{{266}{40}{Notation and assumptions}{equation.266}{}}
-\newlabel{eq:puff-rates}{{267}{40}{Notation and assumptions}{equation.267}{}}
-\@writefile{toc}{\contentsline {paragraph}{Local decay exponents.}{40}{section*.52}\protected@file@percent }
-\newlabel{eq:puff-gamma}{{268}{40}{Local decay exponents}{equation.268}{}}
-\newlabel{eq:puff-nm}{{269}{40}{Local decay exponents}{equation.269}{}}
-\newlabel{eq:puff-rescaling-nm}{{270}{40}{Local decay exponents}{equation.270}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Budgets at radius $r$}{40}{subsection.8.1}\protected@file@percent }
-\newlabel{ssec:puff-budgets}{{8.1}{40}{Budgets at radius \texorpdfstring {$r$}{r}}{subsection.8.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Kinetic energy.}{40}{section*.53}\protected@file@percent }
-\newlabel{eq:puff-k-r}{{271}{40}{Kinetic energy}{equation.271}{}}
-\newlabel{eq:puff-tk}{{272}{40}{Kinetic energy}{equation.272}{}}
-\newlabel{eq:puff-ctau-k}{{273}{41}{Kinetic energy}{equation.273}{}}
-\@writefile{toc}{\contentsline {paragraph}{Dissipation.}{41}{section*.54}\protected@file@percent }
-\newlabel{eq:puff-teps}{{274}{41}{Dissipation}{equation.274}{}}
-\newlabel{eq:puff-eps-r}{{275}{41}{Dissipation}{equation.275}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}The simulated constants}{41}{subsection.8.2}\protected@file@percent }
-\newlabel{ssec:puff-constants}{{8.2}{41}{The simulated constants}{subsection.8.2}{}}
-\newlabel{eq:puff-constants}{{276}{41}{The simulated constants}{equation.276}{}}
-\newlabel{eq:puff-constants-sum}{{277}{42}{The simulated constants}{equation.277}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}The true constant}{42}{subsection.8.3}\protected@file@percent }
-\newlabel{ssec:puff-ceps2c}{{8.3}{42}{The true constant}{subsection.8.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{The simulated flow.}{42}{section*.55}\protected@file@percent }
-\newlabel{eq:puff-eps-sim-dim}{{278}{42}{The simulated flow}{equation.278}{}}
-\@writefile{toc}{\contentsline {paragraph}{The true flow.}{42}{section*.56}\protected@file@percent }
-\newlabel{eq:puff-eps-true-dim}{{279}{42}{The true flow}{equation.279}{}}
-\@writefile{toc}{\contentsline {paragraph}{The comparison.}{43}{section*.57}\protected@file@percent }
-\newlabel{eq:puff-true-equal}{{280}{43}{The comparison}{equation.280}{}}
-\newlabel{eq:puff-Ceps2c-relation}{{281}{43}{The comparison}{equation.281}{}}
-\newlabel{eq:puff-Ceps2c}{{282}{43}{The comparison}{equation.282}{}}
-\newlabel{eq:puff-m-minus-n}{{283}{43}{The comparison}{equation.283}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}At the origin}{43}{subsection.8.4}\protected@file@percent }
-\newlabel{ssec:puff-origin}{{8.4}{43}{At the origin}{subsection.8.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Budgets.}{43}{section*.58}\protected@file@percent }
-\newlabel{eq:ns-pp-k-origin}{{284}{43}{Budgets}{equation.284}{}}
-\newlabel{eq:puff-t-origin}{{285}{43}{Budgets}{equation.285}{}}
+\newlabel{eq:hit-eps-sigmaU}{{264}{41}{The simulated constant}{equation.264}{}}
+\newlabel{eq:hit-sigmaU-ode}{{265}{41}{The simulated constant}{equation.265}{}}
+\newlabel{eq:hit-Ceps2-local}{{266}{41}{The simulated constant}{equation.266}{}}
+\newlabel{eq:hit-Ceps2-beta}{{267}{41}{The simulated constant}{equation.267}{}}
+\newlabel{eq:hit-betaU-Ceps2}{{268}{41}{The simulated constant}{equation.268}{}}
+\newlabel{eq:hit-Ceps2-n}{{269}{41}{The simulated constant}{equation.269}{}}
+\newlabel{eq:hit-Ceps2c-n}{{270}{41}{The simulated constant}{equation.270}{}}
+\newlabel{eq:hit-nut-change}{{271}{41}{The simulated constant}{equation.271}{}}
+\newlabel{eq:hit-eps-rate-model-true}{{272}{41}{The simulated constant}{equation.272}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}The turbulent puff}{41}{section.8}\protected@file@percent }
+\newlabel{sec:puff}{{8}{41}{The turbulent puff}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Notation and assumptions.}{42}{section*.53}\protected@file@percent }
+\newlabel{eq:puff-n0}{{273}{42}{Notation and assumptions}{equation.273}{}}
+\newlabel{eq:puff-rates}{{274}{42}{Notation and assumptions}{equation.274}{}}
+\@writefile{toc}{\contentsline {paragraph}{Local decay exponents.}{42}{section*.54}\protected@file@percent }
+\newlabel{eq:puff-gamma}{{275}{42}{Local decay exponents}{equation.275}{}}
+\newlabel{eq:puff-nm}{{276}{42}{Local decay exponents}{equation.276}{}}
+\newlabel{eq:puff-rescaling-nm}{{277}{42}{Local decay exponents}{equation.277}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Budgets at radius $r$}{42}{subsection.8.1}\protected@file@percent }
+\newlabel{ssec:puff-budgets}{{8.1}{42}{Budgets at radius \texorpdfstring {$r$}{r}}{subsection.8.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Kinetic energy.}{42}{section*.55}\protected@file@percent }
+\newlabel{eq:puff-k-r}{{278}{42}{Kinetic energy}{equation.278}{}}
+\newlabel{eq:puff-tk}{{279}{42}{Kinetic energy}{equation.279}{}}
+\newlabel{eq:puff-ctau-k}{{280}{43}{Kinetic energy}{equation.280}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dissipation.}{43}{section*.56}\protected@file@percent }
+\newlabel{eq:puff-teps}{{281}{43}{Dissipation}{equation.281}{}}
+\newlabel{eq:puff-eps-r}{{282}{43}{Dissipation}{equation.282}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}The simulated constants}{43}{subsection.8.2}\protected@file@percent }
+\newlabel{ssec:puff-constants}{{8.2}{43}{The simulated constants}{subsection.8.2}{}}
+\newlabel{eq:puff-constants}{{283}{43}{The simulated constants}{equation.283}{}}
+\newlabel{eq:puff-constants-sum}{{284}{44}{The simulated constants}{equation.284}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}The true constant}{44}{subsection.8.3}\protected@file@percent }
+\newlabel{ssec:puff-ceps2c}{{8.3}{44}{The true constant}{subsection.8.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{The simulated flow.}{44}{section*.57}\protected@file@percent }
+\newlabel{eq:puff-eps-sim-dim}{{285}{44}{The simulated flow}{equation.285}{}}
+\@writefile{toc}{\contentsline {paragraph}{The true flow.}{44}{section*.58}\protected@file@percent }
+\newlabel{eq:puff-eps-true-dim}{{286}{44}{The true flow}{equation.286}{}}
+\@writefile{toc}{\contentsline {paragraph}{The comparison.}{45}{section*.59}\protected@file@percent }
+\newlabel{eq:puff-true-equal}{{287}{45}{The comparison}{equation.287}{}}
+\newlabel{eq:puff-Ceps2c-relation}{{288}{45}{The comparison}{equation.288}{}}
+\newlabel{eq:puff-Ceps2c}{{289}{45}{The comparison}{equation.289}{}}
+\newlabel{eq:puff-m-minus-n}{{290}{45}{The comparison}{equation.290}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}At the origin}{45}{subsection.8.4}\protected@file@percent }
+\newlabel{ssec:puff-origin}{{8.4}{45}{At the origin}{subsection.8.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Budgets.}{45}{section*.60}\protected@file@percent }
+\newlabel{eq:ns-pp-k-origin}{{291}{45}{Budgets}{equation.291}{}}
+\newlabel{eq:puff-t-origin}{{292}{45}{Budgets}{equation.292}{}}
 \citation{pope2000turbulent}
 \citation{pope2000turbulent}
-\newlabel{eq:puff-ctau-k-origin}{{286}{44}{Budgets}{equation.286}{}}
-\newlabel{eq:puff-eps-origin-ctau}{{287}{44}{Budgets}{equation.287}{}}
-\@writefile{toc}{\contentsline {paragraph}{Constants.}{44}{section*.59}\protected@file@percent }
-\newlabel{eq:puff-constants-origin}{{288}{44}{Constants}{equation.288}{}}
-\newlabel{eq:puff-Ceps2c-origin}{{289}{44}{Constants}{equation.289}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Navier--Stokes results}{44}{section.9}\protected@file@percent }
-\newlabel{sec:ns-results}{{9}{44}{Navier--Stokes results}{section.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Reynolds stress budget}{44}{subsection.9.1}\protected@file@percent }
-\newlabel{ssec:ns-pp-rs-budget}{{9.1}{44}{Reynolds stress budget}{subsection.9.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{44}{section*.60}\protected@file@percent }
-\newlabel{eq:ns-pp-rs-rate}{{290}{44}{Dimensional budget}{equation.290}{}}
-\newlabel{eq:ns-pp-rs-terms}{{291}{44}{Dimensional budget}{equation.291}{}}
-\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{45}{section*.61}\protected@file@percent }
-\newlabel{eq:ns-pp-rs-rate-nondim}{{292}{45}{Self-similar frame}{equation.292}{}}
-\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{45}{section*.62}\protected@file@percent }
-\newlabel{eq:ns-pp-rs-isotropic}{{293}{45}{Isotropic form}{equation.293}{}}
-\newlabel{eq:ns-pp-rs-projections}{{294}{45}{Isotropic form}{equation.294}{}}
-\newlabel{eq:ns-pp-rs-diffusion}{{295}{45}{Isotropic form}{equation.295}{}}
-\newlabel{eq:ns-pp-rs-radial}{{296}{45}{Isotropic form}{equation.296}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Navier--Stokes numerical details}{45}{appendix.A}\protected@file@percent }
-\newlabel{app:ns-numerics}{{A}{45}{Navier--Stokes numerical details}{appendix.A}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Initial condition}{45}{subsection.A.1}\protected@file@percent }
-\newlabel{ssec:ns-ic}{{A.1}{45}{Initial condition}{subsection.A.1}{}}
-\newlabel{eq:ns-ic-curl}{{297}{45}{Initial condition}{equation.297}{}}
-\newlabel{eq:ns-ic-filter}{{298}{46}{Initial condition}{equation.298}{}}
-\newlabel{eq:ns-ic-window}{{299}{46}{Initial condition}{equation.299}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Spectral interpolation in three dimensions}{46}{subsection.A.2}\protected@file@percent }
-\newlabel{ssec:ns-interpolation}{{A.2}{46}{Spectral interpolation in three dimensions}{subsection.A.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{The sum on the real transform.}{46}{section*.63}\protected@file@percent }
-\newlabel{eq:ns-interp-multiplicity}{{300}{46}{The sum on the real transform}{equation.300}{}}
-\newlabel{eq:ns-interp}{{301}{46}{The sum on the real transform}{equation.301}{}}
-\@writefile{toc}{\contentsline {paragraph}{Separable evaluation.}{46}{section*.64}\protected@file@percent }
-\newlabel{eq:ns-interp-matrices}{{302}{46}{Separable evaluation}{equation.302}{}}
-\newlabel{eq:ns-interp-contractions}{{303}{46}{Separable evaluation}{equation.303}{}}
-\@writefile{toc}{\contentsline {paragraph}{The Nyquist bin.}{47}{section*.65}\protected@file@percent }
-\newlabel{eq:ns-interp-nyquist}{{304}{47}{The Nyquist bin}{equation.304}{}}
-\@writefile{toc}{\contentsline {paragraph}{The out-of-box cutoff.}{47}{section*.66}\protected@file@percent }
-\newlabel{eq:ns-interp-cutoff}{{305}{47}{The out-of-box cutoff}{equation.305}{}}
-\@writefile{toc}{\contentsline {paragraph}{Loss of solenoidality and the Leray projection.}{47}{section*.67}\protected@file@percent }
-\newlabel{eq:ns-leray-scale}{{306}{47}{Loss of solenoidality and the Leray projection}{equation.306}{}}
-\@writefile{toc}{\contentsline {paragraph}{Interaction with dealiasing.}{47}{section*.68}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}Radial profiles from the spectral fields}{48}{appendix.B}\protected@file@percent }
-\newlabel{app:radial}{{B}{48}{Radial profiles from the spectral fields}{appendix.B}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}The spherical mean of a band-limited field}{48}{subsection.B.1}\protected@file@percent }
-\newlabel{ssec:radial-mean}{{B.1}{48}{The spherical mean of a band-limited field}{subsection.B.1}{}}
-\newlabel{eq:radial-dft}{{307}{48}{The spherical mean of a band-limited field}{equation.307}{}}
-\newlabel{eq:radial-interpolant}{{308}{48}{The spherical mean of a band-limited field}{equation.308}{}}
-\newlabel{eq:radial-mode-mean}{{309}{48}{The spherical mean of a band-limited field}{equation.309}{}}
-\newlabel{eq:radial-mean-modes}{{310}{48}{The spherical mean of a band-limited field}{equation.310}{}}
-\newlabel{eq:radial-group}{{311}{48}{The spherical mean of a band-limited field}{equation.311}{}}
-\newlabel{eq:radial-derivative}{{312}{48}{The spherical mean of a band-limited field}{equation.312}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Radial projections of tensor fields}{49}{subsection.B.2}\protected@file@percent }
-\newlabel{ssec:radial-tensor}{{B.2}{49}{Radial projections of tensor fields}{subsection.B.2}{}}
-\newlabel{eq:radial-tensor}{{313}{49}{Radial projections of tensor fields}{equation.313}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}The radii}{49}{subsection.B.3}\protected@file@percent }
-\newlabel{ssec:radial-radii}{{B.3}{49}{The radii}{subsection.B.3}{}}
-\newlabel{eq:radial-radii}{{314}{49}{The radii}{equation.314}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}The pressure}{49}{subsection.B.4}\protected@file@percent }
-\newlabel{ssec:radial-pressure}{{B.4}{49}{The pressure}{subsection.B.4}{}}
-\newlabel{eq:radial-pressure}{{315}{49}{The pressure}{equation.315}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.5}The integrands}{49}{subsection.B.5}\protected@file@percent }
-\newlabel{ssec:radial-integrands}{{B.5}{49}{The integrands}{subsection.B.5}{}}
+\newlabel{eq:puff-ctau-k-origin}{{293}{46}{Budgets}{equation.293}{}}
+\newlabel{eq:puff-eps-origin-ctau}{{294}{46}{Budgets}{equation.294}{}}
+\@writefile{toc}{\contentsline {paragraph}{Constants.}{46}{section*.61}\protected@file@percent }
+\newlabel{eq:puff-constants-origin}{{295}{46}{Constants}{equation.295}{}}
+\newlabel{eq:puff-Ceps2c-origin}{{296}{46}{Constants}{equation.296}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Navier--Stokes results}{46}{section.9}\protected@file@percent }
+\newlabel{sec:ns-results}{{9}{46}{Navier--Stokes results}{section.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Reynolds stress budget}{46}{subsection.9.1}\protected@file@percent }
+\newlabel{ssec:ns-pp-rs-budget}{{9.1}{46}{Reynolds stress budget}{subsection.9.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Dimensional budget.}{46}{section*.62}\protected@file@percent }
+\newlabel{eq:ns-pp-rs-rate}{{297}{46}{Dimensional budget}{equation.297}{}}
+\newlabel{eq:ns-pp-rs-terms}{{298}{46}{Dimensional budget}{equation.298}{}}
+\@writefile{toc}{\contentsline {paragraph}{Self-similar frame.}{47}{section*.63}\protected@file@percent }
+\newlabel{eq:ns-pp-rs-rate-nondim}{{299}{47}{Self-similar frame}{equation.299}{}}
+\@writefile{toc}{\contentsline {paragraph}{Isotropic form.}{47}{section*.64}\protected@file@percent }
+\newlabel{eq:ns-pp-rs-isotropic}{{300}{47}{Isotropic form}{equation.300}{}}
+\newlabel{eq:ns-pp-rs-projections}{{301}{47}{Isotropic form}{equation.301}{}}
+\newlabel{eq:ns-pp-rs-diffusion}{{302}{47}{Isotropic form}{equation.302}{}}
+\newlabel{eq:ns-pp-rs-radial}{{303}{47}{Isotropic form}{equation.303}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Navier--Stokes numerical details}{47}{appendix.A}\protected@file@percent }
+\newlabel{app:ns-numerics}{{A}{47}{Navier--Stokes numerical details}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Initial condition}{47}{subsection.A.1}\protected@file@percent }
+\newlabel{ssec:ns-ic}{{A.1}{47}{Initial condition}{subsection.A.1}{}}
+\newlabel{eq:ns-ic-curl}{{304}{47}{Initial condition}{equation.304}{}}
+\newlabel{eq:ns-ic-filter}{{305}{48}{Initial condition}{equation.305}{}}
+\newlabel{eq:ns-ic-window}{{306}{48}{Initial condition}{equation.306}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Spectral interpolation in three dimensions}{48}{subsection.A.2}\protected@file@percent }
+\newlabel{ssec:ns-interpolation}{{A.2}{48}{Spectral interpolation in three dimensions}{subsection.A.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{The sum on the real transform.}{48}{section*.65}\protected@file@percent }
+\newlabel{eq:ns-interp-multiplicity}{{307}{48}{The sum on the real transform}{equation.307}{}}
+\newlabel{eq:ns-interp}{{308}{48}{The sum on the real transform}{equation.308}{}}
+\@writefile{toc}{\contentsline {paragraph}{Separable evaluation.}{49}{section*.66}\protected@file@percent }
+\newlabel{eq:ns-interp-matrices}{{309}{49}{Separable evaluation}{equation.309}{}}
+\newlabel{eq:ns-interp-contractions}{{310}{49}{Separable evaluation}{equation.310}{}}
+\@writefile{toc}{\contentsline {paragraph}{The Nyquist bin.}{49}{section*.67}\protected@file@percent }
+\newlabel{eq:ns-interp-nyquist}{{311}{49}{The Nyquist bin}{equation.311}{}}
+\@writefile{toc}{\contentsline {paragraph}{The out-of-box cutoff.}{49}{section*.68}\protected@file@percent }
+\newlabel{eq:ns-interp-cutoff}{{312}{49}{The out-of-box cutoff}{equation.312}{}}
+\@writefile{toc}{\contentsline {paragraph}{Loss of solenoidality and the Leray projection.}{49}{section*.69}\protected@file@percent }
+\newlabel{eq:ns-leray-scale}{{313}{49}{Loss of solenoidality and the Leray projection}{equation.313}{}}
+\@writefile{toc}{\contentsline {paragraph}{Interaction with dealiasing.}{50}{section*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Radial profiles from the spectral fields}{50}{appendix.B}\protected@file@percent }
+\newlabel{app:radial}{{B}{50}{Radial profiles from the spectral fields}{appendix.B}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}The spherical mean of a band-limited field}{50}{subsection.B.1}\protected@file@percent }
+\newlabel{ssec:radial-mean}{{B.1}{50}{The spherical mean of a band-limited field}{subsection.B.1}{}}
+\newlabel{eq:radial-dft}{{314}{50}{The spherical mean of a band-limited field}{equation.314}{}}
+\newlabel{eq:radial-interpolant}{{315}{50}{The spherical mean of a band-limited field}{equation.315}{}}
+\newlabel{eq:radial-mode-mean}{{316}{50}{The spherical mean of a band-limited field}{equation.316}{}}
+\newlabel{eq:radial-mean-modes}{{317}{50}{The spherical mean of a band-limited field}{equation.317}{}}
+\newlabel{eq:radial-group}{{318}{51}{The spherical mean of a band-limited field}{equation.318}{}}
+\newlabel{eq:radial-derivative}{{319}{51}{The spherical mean of a band-limited field}{equation.319}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Radial projections of tensor fields}{51}{subsection.B.2}\protected@file@percent }
+\newlabel{ssec:radial-tensor}{{B.2}{51}{Radial projections of tensor fields}{subsection.B.2}{}}
+\newlabel{eq:radial-tensor}{{320}{51}{Radial projections of tensor fields}{equation.320}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}The radii}{51}{subsection.B.3}\protected@file@percent }
+\newlabel{ssec:radial-radii}{{B.3}{51}{The radii}{subsection.B.3}{}}
+\newlabel{eq:radial-radii}{{321}{51}{The radii}{equation.321}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}The pressure}{51}{subsection.B.4}\protected@file@percent }
+\newlabel{ssec:radial-pressure}{{B.4}{51}{The pressure}{subsection.B.4}{}}
+\newlabel{eq:radial-pressure}{{322}{51}{The pressure}{equation.322}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.5}The integrands}{52}{subsection.B.5}\protected@file@percent }
+\newlabel{ssec:radial-integrands}{{B.5}{52}{The integrands}{subsection.B.5}{}}
+\newlabel{eq:radial-smag-pointwise}{{323}{52}{The integrands}{equation.323}{}}
 \citation{shirian2023convergence}
-\newlabel{eq:radial-smag-pointwise}{{316}{50}{The integrands}{equation.316}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B.6}Sampling in time}{50}{subsection.B.6}\protected@file@percent }
-\newlabel{ssec:radial-sampling}{{B.6}{50}{Sampling in time}{subsection.B.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Statistical error of time averages}{50}{appendix.C}\protected@file@percent }
-\newlabel{app:stat-error}{{C}{50}{Statistical error of time averages}{appendix.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.6}Sampling in time}{53}{subsection.B.6}\protected@file@percent }
+\newlabel{ssec:radial-sampling}{{B.6}{53}{Sampling in time}{subsection.B.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Statistical error of time averages}{53}{appendix.C}\protected@file@percent }
+\newlabel{app:stat-error}{{C}{53}{Statistical error of time averages}{appendix.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Batch means}{53}{subsection.C.1}\protected@file@percent }
+\newlabel{ssec:stat-batch-means}{{C.1}{53}{Batch means}{subsection.C.1}{}}
+\newlabel{eq:stat-window-mean}{{324}{53}{Batch means}{equation.324}{}}
+\newlabel{eq:stat-sem}{{325}{53}{Batch means}{equation.325}{}}
 \citation{shirian2023convergence}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Batch means}{51}{subsection.C.1}\protected@file@percent }
-\newlabel{ssec:stat-batch-means}{{C.1}{51}{Batch means}{subsection.C.1}{}}
-\newlabel{eq:stat-window-mean}{{317}{51}{Batch means}{equation.317}{}}
-\newlabel{eq:stat-sem}{{318}{51}{Batch means}{equation.318}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Choosing the window length}{51}{subsection.C.2}\protected@file@percent }
-\newlabel{ssec:stat-window}{{C.2}{51}{Choosing the window length}{subsection.C.2}{}}
-\newlabel{eq:stat-tau-corr}{{319}{51}{Choosing the window length}{equation.319}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Pooling an ensemble of runs}{52}{subsection.C.3}\protected@file@percent }
-\newlabel{ssec:stat-ensemble}{{C.3}{52}{Pooling an ensemble of runs}{subsection.C.3}{}}
-\newlabel{eq:stat-ensemble-mean}{{320}{52}{Pooling an ensemble of runs}{equation.320}{}}
-\newlabel{eq:stat-ensemble-within}{{321}{52}{Pooling an ensemble of runs}{equation.321}{}}
-\newlabel{eq:stat-ensemble-F}{{322}{52}{Pooling an ensemble of runs}{equation.322}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Exponential decay of homogeneous turbulence}{52}{appendix.D}\protected@file@percent }
-\newlabel{app:hit-exp}{{D}{52}{Exponential decay of homogeneous turbulence}{appendix.D}{}}
-\newlabel{eq:exp-ansatz}{{323}{52}{Exponential decay of homogeneous turbulence}{equation.323}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}The scaling rate and the clock}{53}{subsection.D.1}\protected@file@percent }
-\newlabel{ssec:exp-sigma}{{D.1}{53}{The scaling rate and the clock}{subsection.D.1}{}}
-\newlabel{eq:exp-sigmaU-tstar}{{324}{53}{The scaling rate and the clock}{equation.324}{}}
-\newlabel{eq:exp-t-of-tstar}{{326}{53}{The scaling rate and the clock}{equation.326}{}}
-\newlabel{eq:exp-U-of-t}{{327}{53}{The scaling rate and the clock}{equation.327}{}}
-\newlabel{eq:exp-sigmaU-t}{{328}{53}{The scaling rate and the clock}{equation.328}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Dissipation and resolution}{53}{subsection.D.2}\protected@file@percent }
-\newlabel{ssec:exp-eps}{{D.2}{53}{Dissipation and resolution}{subsection.D.2}{}}
-\newlabel{eq:exp-eps}{{329}{53}{Dissipation and resolution}{equation.329}{}}
-\newlabel{eq:exp-eps-dim}{{330}{53}{Dissipation and resolution}{equation.330}{}}
-\newlabel{eq:exp-eta}{{331}{53}{Dissipation and resolution}{equation.331}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Choosing the window length}{54}{subsection.C.2}\protected@file@percent }
+\newlabel{ssec:stat-window}{{C.2}{54}{Choosing the window length}{subsection.C.2}{}}
+\newlabel{eq:stat-tau-corr}{{326}{54}{Choosing the window length}{equation.326}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Pooling an ensemble of runs}{54}{subsection.C.3}\protected@file@percent }
+\newlabel{ssec:stat-ensemble}{{C.3}{54}{Pooling an ensemble of runs}{subsection.C.3}{}}
+\newlabel{eq:stat-ensemble-mean}{{327}{54}{Pooling an ensemble of runs}{equation.327}{}}
+\newlabel{eq:stat-ensemble-within}{{328}{54}{Pooling an ensemble of runs}{equation.328}{}}
+\newlabel{eq:stat-ensemble-F}{{329}{54}{Pooling an ensemble of runs}{equation.329}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Exponential decay of homogeneous turbulence}{55}{appendix.D}\protected@file@percent }
+\newlabel{app:hit-exp}{{D}{55}{Exponential decay of homogeneous turbulence}{appendix.D}{}}
+\newlabel{eq:exp-ansatz}{{330}{55}{Exponential decay of homogeneous turbulence}{equation.330}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}The scaling rate and the clock}{55}{subsection.D.1}\protected@file@percent }
+\newlabel{ssec:exp-sigma}{{D.1}{55}{The scaling rate and the clock}{subsection.D.1}{}}
+\newlabel{eq:exp-sigmaU-tstar}{{331}{55}{The scaling rate and the clock}{equation.331}{}}
+\newlabel{eq:exp-t-of-tstar}{{333}{55}{The scaling rate and the clock}{equation.333}{}}
+\newlabel{eq:exp-U-of-t}{{334}{55}{The scaling rate and the clock}{equation.334}{}}
+\newlabel{eq:exp-sigmaU-t}{{335}{55}{The scaling rate and the clock}{equation.335}{}}
 \citation{pope2000turbulent}
 \bibstyle{osajnl2}
 \bibdata{references}
 \bibcite{nordstrom1999fringe}{1}
-\newlabel{eq:exp-breakdown}{{332}{54}{Dissipation and resolution}{equation.332}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}The constants}{54}{subsection.D.3}\protected@file@percent }
-\newlabel{ssec:exp-constants}{{D.3}{54}{The constants}{subsection.D.3}{}}
-\newlabel{eq:exp-Ceps2}{{333}{54}{The constants}{equation.333}{}}
-\newlabel{eq:exp-Ceps2c}{{334}{54}{The constants}{equation.334}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Comparison}{54}{subsection.D.4}\protected@file@percent }
-\newlabel{ssec:exp-summary}{{D.4}{54}{Comparison}{subsection.D.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Homogeneous decay at constant $L$ under the power law and the exponential law.}}{54}{table.1}\protected@file@percent }
-\newlabel{tab:exp-vs-power}{{1}{54}{Homogeneous decay at constant $L$ under the power law and the exponential law}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Dissipation and resolution}{56}{subsection.D.2}\protected@file@percent }
+\newlabel{ssec:exp-eps}{{D.2}{56}{Dissipation and resolution}{subsection.D.2}{}}
+\newlabel{eq:exp-eps}{{336}{56}{Dissipation and resolution}{equation.336}{}}
+\newlabel{eq:exp-eps-dim}{{337}{56}{Dissipation and resolution}{equation.337}{}}
+\newlabel{eq:exp-eta}{{338}{56}{Dissipation and resolution}{equation.338}{}}
+\newlabel{eq:exp-breakdown}{{339}{56}{Dissipation and resolution}{equation.339}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}The constants}{56}{subsection.D.3}\protected@file@percent }
+\newlabel{ssec:exp-constants}{{D.3}{56}{The constants}{subsection.D.3}{}}
+\newlabel{eq:exp-Ceps2}{{340}{56}{The constants}{equation.340}{}}
+\newlabel{eq:exp-Ceps2c}{{341}{56}{The constants}{equation.341}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Comparison}{56}{subsection.D.4}\protected@file@percent }
+\newlabel{ssec:exp-summary}{{D.4}{56}{Comparison}{subsection.D.4}{}}
 \bibcite{pope2000turbulent}{2}
 \bibcite{mansour1987reynolds}{3}
 \bibcite{shirian2023convergence}{4}
-\gdef \@abspage@last{55}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Homogeneous decay at constant $L$ under the power law and the exponential law.}}{57}{table.1}\protected@file@percent }
+\newlabel{tab:exp-vs-power}{{1}{57}{Homogeneous decay at constant $L$ under the power law and the exponential law}{table.1}{}}
+\gdef \@abspage@last{57}

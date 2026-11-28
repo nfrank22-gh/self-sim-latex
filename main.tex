@@ -429,8 +429,9 @@ $\mathit{scheme} \in \{\textsc{LieTrotter}, \textsc{Strang}\}$
 (\S\ref{ssec:alg-lie-trotter}, \S\ref{ssec:alg-strang}), for equations that
 define one, the switch $\mathit{project}$ of the optional projection inside
 \textsc{Scale} (\S\ref{ssec:alg-substeps}), for equations that use it (here
-only Navier--Stokes), the gain $\gamma > 0$ and initial rates
-$\sigma_{U,\mathrm{init}}, \sigma_{L,\mathrm{init}}$ of the scale relaxation
+only Navier--Stokes), the gain $\gamma > 0$, the initial rates
+$\sigma_{U,\mathrm{init}}, \sigma_{L,\mathrm{init}}$ and the warmup
+$t_{\mathrm{warm}} \geq 0$ of the scale relaxation
 (\S\ref{ssec:ns-scale-relaxation}; $\gamma = \varnothing$ for none), the
 switch $\mathit{fixL}$ that holds the length scale fixed
 (\S\ref{ssec:alg-fixed-L}), and initial guesses
@@ -445,14 +446,26 @@ root-find for $\beta_U, \beta_L$ (\S\ref{ssec:alg-beta-estimation}). From these:
   \begin{equation}\label{eq:alg-targets}
     F_1 = F_1[u_0], \qquad F_2 = F_2[u_0].
   \end{equation}
+  Optionally the second target is prescribed instead, $F_2 = F_2^{\mathrm{p}}$,
+  for an initial condition that cannot be built with the wanted width
+  inside the box (\S\ref{ssec:ns-ic}); $u_0$ then starts off it.
   \item The flag $\beta_{\mathrm{ok}}$, which records whether the current
   $\beta_U, \beta_L$ are usable by \textsc{Strang}, starts as
   $\beta_{\mathrm{ok}} = \text{false}$.
   \item The misses \eqref{eq:ns-sr-miss-def} of $u_0$ are
-  $\mu_{U,0} = \mu_{L,0} = 0$ by \eqref{eq:alg-targets}. Under scale
-  relaxation the integrated misses start at
-  $I_{X,-1} = T_\mu \sigma_{X,\mathrm{init}}/\gamma$, $X \in \{U, L\}$, so that
-  the scales start out at the rates $\sigma_{X,\mathrm{init}}$
+  $\mu_{U,0} = \mu_{L,0} = 0$ by \eqref{eq:alg-targets}, and nonzero only
+  under a prescribed $F_2^{\mathrm{p}}$.
+  \item Under scale relaxation, the steps before the first relaxed step
+  \begin{equation}\label{eq:alg-relax-start}
+    k_{\mathrm{r}} = \max\left(1, \left\lceil t_{\mathrm{warm}} / \Delta t \right\rceil\right)
+  \end{equation}
+  are taken with the plain constrained ratios: always step $0$, which puts
+  the field on the targets so that a miss of $u_0$ is removed at once rather
+  than integrated into $I_X$, and with $t_{\mathrm{warm}} > 0$ every step
+  with $t_k < t_{\mathrm{warm}}$. At $k_{\mathrm{r}}$ the integrated misses
+  are loaded by \eqref{eq:ns-sr-seed}, at the rates
+  $\sigma_{X,\mathrm{init}}$ for $t_{\mathrm{warm}} = 0$ and at the rates
+  fitted over the warmup \eqref{eq:ns-sr-warmup} otherwise
   (\S\ref{ssec:ns-scale-relaxation}).
 \end{itemize}
 
@@ -495,21 +508,25 @@ reaching each time, never by shortening a step.
 \begin{algorithm}[H]
 \caption{Top-level integrator}
 \begin{algorithmic}[1]
-\Require $u_0$, $H$, $N$, $\Delta t$, $T_{\mathrm{end}}$, $\mathit{scheme}$, $\gamma$, $\sigma_{U,\mathrm{init}}$, $\sigma_{L,\mathrm{init}}$, $\beta_U^{(0)}$, $\beta_L^{(0)}$
+\Require $u_0$, $H$, $N$, $\Delta t$, $T_{\mathrm{end}}$, $\mathit{scheme}$, $\gamma$, $\sigma_{U,\mathrm{init}}$, $\sigma_{L,\mathrm{init}}$, $t_{\mathrm{warm}}$, $\beta_U^{(0)}$, $\beta_L^{(0)}$
 \State $t_0 \gets 0$, $k \gets 0$
 \State $\ln U_0 \gets 0$, $\ln L_0 \gets 0$
 \State $\ln \tau_0 \gets \ln \tau(\ln U_0, \ln L_0)$ \Comment{\eqref{eq:1d-ln-clock}, \eqref{eq:ns-ln-clock}}
 \State Compute constraint targets $F_1, F_2$ from $u_0$ via \eqref{eq:alg-targets}
 \State $\beta_U \gets \beta_U^{(0)}$, $\beta_L \gets \beta_L^{(0)}$, $\beta_{\mathrm{ok}} \gets \text{false}$
-\State $\mu_{U,0} \gets 0$, $\mu_{L,0} \gets 0$ \Comment{\eqref{eq:ns-sr-miss-def}}
-\State $I_{X,-1} \gets T_\mu \sigma_{X,\mathrm{init}}/\gamma$, $X \in \{U, L\}$ \Comment{under scale relaxation, \S\ref{ssec:ns-scale-relaxation}}
+\State $\mu_{X,0} \gets \mu_X[u_0]$, $X \in \{U, L\}$ \Comment{\eqref{eq:ns-sr-miss-def}; $0$ unless $F_2 = F_2^{\mathrm{p}}$}
+\State $k_{\mathrm{r}} \gets \max(1, \lceil t_{\mathrm{warm}}/\Delta t \rceil)$ \Comment{under scale relaxation, \eqref{eq:alg-relax-start}}
 \State Store $(u_0, \ln U_0, \ln L_0, \ln \tau_0, \beta_U, \beta_L, \beta_{\mathrm{ok}}, \mu_{U,0}, \mu_{L,0})$
 \While{$t_k < T_{\mathrm{end}}$}
-  \If{$\gamma \neq \varnothing$}
+  \If{$\gamma \neq \varnothing$ \textbf{and} $k \geq k_{\mathrm{r}}$}
+    \If{$k = k_{\mathrm{r}}$}
+      \State $\sigma_X \gets \sigma_{X,\mathrm{init}}$ if $t_{\mathrm{warm}} = 0$, else $\hat\sigma_X$ \Comment{\eqref{eq:ns-sr-warmup}}
+      \State $I_{X,k-1} \gets I^{*}(\sigma_X)$, $X \in \{U, L\}$ \Comment{\eqref{eq:ns-sr-seed}}
+    \EndIf
     \State $I_{X,k} \gets I_{X,k-1} + \mu_{X,k}\, \Delta t$, $X \in \{U, L\}$ \Comment{\eqref{eq:ns-sr-integral}}
     \State $C \gets (I_{U,k}, I_{L,k})$ \Comment{\S\ref{ssec:ns-scale-relaxation}}
   \Else
-    \State $C \gets \varnothing$
+    \State $C \gets \varnothing$ \Comment{plain constrained step: step $0$ and the warmup}
   \EndIf
   \If{$\mathit{scheme} = \textsc{Strang}$ \textbf{and} $\beta_{\mathrm{ok}}$}
     \State $(u_{k+1}, \ln U_{k+1}, \ln L_{k+1}) \gets \Call{Strang}{u_k, \ln U_k, \ln L_k, \ln \tau_{k-2:k}, \Delta t, \beta_U, \beta_L, C}$ \Comment{\S\ref{ssec:alg-strang}}
@@ -1304,6 +1321,60 @@ which changes with $UL$ as the flow evolves, $Re_{\mathrm{t}}$ is fixed for the
 run, while in physical variables, where $\Delta^* = L\Delta$ grows with the
 flow, $\nu_{\mathrm{t}}^*$ follows the product $UL$.
 
+\paragraph{Governing parameters.}
+Although the momentum equation \eqref{eq:ns-nondim-momentum} below is
+dimensionless, under this model it is invariant under the two-parameter
+family of rescalings
+\begin{equation}\label{eq:ns-frame-symmetry}
+  x_j \to a\, x_j, \quad
+  \tilde u_i \to b\, \tilde u_i, \quad
+  t \to \frac{a}{b}\, t, \quad
+  \tilde p \to b^2\, \tilde p, \quad
+  \sigma_X \to \frac{b}{a}\, \sigma_X, \quad
+  \Delta \to a\, \Delta, \quad
+  \nu_{\mathrm{t}} \to a b\, \nu_{\mathrm{t}},
+\end{equation}
+under which every term scales as $b^2/a$. Quantities in the self-similar frame
+can therefore be given pseudo-dimensions of a length $\ell$ and a velocity $v$,
+and the flow characterized by dimensional analysis within the frame. The
+parameters of the problem are the constraint targets $E_0, E_2$ of
+\eqref{eq:ns-functionals}, the filter width $\Delta$, and the coefficient
+$C_\nu$. By \eqref{eq:ns-functionals}, $E_0$ carries $v^2 \ell^3$ and $E_2$
+carries $\ell^2$; $\Delta$ carries $\ell$; and since
+$\nu_{\mathrm{t}} = C_\nu \Delta^{4/3}$ carries $v \ell$, $C_\nu$ carries
+$v\, \ell^{-1/3}$. The box size, the sponge (\S\ref{ssec:ns-sponge}), and the
+initial condition (\S\ref{ssec:ns-ic}) add further groups, whose effect we take
+to be negligible. The rates $\sigma_U, \sigma_L$ are not parameters: the
+constraints fix them, so they are outputs of the flow. The targets define the
+characteristic scales
+\begin{equation}\label{eq:ns-char-scales}
+  \ell_E = E_2^{1/2},
+  \qquad
+  v_E = \left( \frac{E_0}{\ell_E^{3}} \right)^{1/2} = E_0^{1/2} E_2^{-3/4},
+\end{equation}
+the rms radius of the resolved energy and the velocity of its amplitude. Four
+parameters in two pseudo-dimensions give two independent groups,
+\begin{equation}\label{eq:ns-groups}
+  \Pi_\nu = \frac{C_\nu\, \ell_E^{1/3}}{v_E} = C_\nu\, \frac{E_2^{11/12}}{E_0^{1/2}},
+  \qquad
+  \Pi_\Delta = \frac{\Delta}{\ell_E} = \frac{\Delta}{E_2^{1/2}} .
+\end{equation}
+$\Pi_\nu$ is the coefficient $C_\nu$ measured in the scales of the puff and
+does not involve $\Delta$, while $\Pi_\Delta$ is the filter width relative to
+the size of the puff. Together they give the Reynolds number built from the
+characteristic scales,
+\begin{equation}\label{eq:ns-re-char}
+  Re_E = \frac{v_E\, \ell_E}{\nu_{\mathrm{t}}}
+  = v_E\, \ell_E\, Re_{\mathrm{t}}
+  = \frac{1}{\Pi_\nu\, \Pi_\Delta^{4/3}},
+\end{equation}
+which differs from $Re_{\mathrm{t}}$ only in measuring the flow with $v_E,
+\ell_E$ rather than with the unit scales of the frame. Because the algorithm
+holds $E_0$ and $E_2$ fixed, $\Pi_\nu$, $\Pi_\Delta$, and $Re_E$ are constant
+for a run (on average under scale relaxation, which holds the moments only
+up to the misses of \S\ref{ssec:ns-scale-relaxation}), and with $\Delta = \Delta x = H/N$ and $\ell_E$ a fixed fraction of
+$H$, $\Pi_\Delta \propto 1/N$.
+
 \subsubsection*{The momentum equation}
 In the limit of infinite Reynolds number, $1/Re = 0$, and with either model the
 momentum equation \eqref{eq:ns-nondim-momentum-base} becomes
@@ -1792,13 +1863,9 @@ stored field at the start of each step,
   \qquad
   \mu_{X,k} = \mu_X[u_k],
 \end{equation}
-starting from $I_{X,-1} = T_\mu \sigma_{X,\mathrm{init}} / \gamma$, with the
-initial rates $\sigma_{U,\mathrm{init}}, \sigma_{L,\mathrm{init}}$ run
-parameters. Since $\mu_{X,0} = 0$ (\S\ref{ssec:alg-init}), the scales start
-out at the rates $\gamma (\mu_{X,0} + I_{X,0}/T_\mu) = \sigma_{X,\mathrm{init}}$:
-zero initial rates start them from rest, and
-$\sigma_{L,\mathrm{init}} - \sigma_{U,\mathrm{init}}$ is the initial clock
-rate. \par
+for $k \geq k_{\mathrm{r}}$, the first relaxed step
+\eqref{eq:alg-relax-start}, from the value $I_{X,k_{\mathrm{r}}-1}$ loaded
+at the start of the relaxation (below). \par
 Within step $k$, \textsc{ConstrainedScale} receives the evolved field
 $\tilde u^{(\mathrm{P})}$ at the log-scales
 $\mathcal{X}_k + \ln \lambda_X^{\mathrm{pred}}$, where
@@ -1829,6 +1896,73 @@ constrained ratios $\mu_X^{\mathrm{P}}$ of the uncontrolled step. As with the
 projection inside \textsc{Scale}, the next step measures the misses afresh,
 so whatever the rescaled field misses is carried forward through
 $\mu_{X,k+1}$ and not lost.
+
+\paragraph{The start.}
+The relaxation starts from a field on its targets. The steps
+$k < k_{\mathrm{r}}$ of \eqref{eq:alg-relax-start} are plain constrained
+steps: always step $0$, and with $t_{\mathrm{warm}} > 0$ every step with
+$t_k < t_{\mathrm{warm}}$. Each leaves the field on the targets up to what
+the projection removes, so $\mu_{X,k_{\mathrm{r}}} \approx 0$.
+\par
+Step $0$ is plain because $u_0$ may miss the targets (a prescribed
+$F_2^{\mathrm{p}}$, \S\ref{ssec:alg-init}). Integrated, an initial miss
+$\mu_{X,0}$ is a free response of \eqref{eq:ns-sr-miss},
+$\mu_X = \mu_{X,0} (1 - \gamma t/2)\, e^{-\gamma t/2}$, which crosses zero at
+$t = 2/\gamma$ and overshoots to $-e^{-2} \mu_{X,0} \approx -0.14\, \mu_{X,0}$
+at $t = 4/\gamma$. Removed by the plain step, it never enters $I_X$.
+\par
+At $k_{\mathrm{r}}$ the integral is loaded so that the loop, on the targets,
+moves the scale at a prescribed rate $\sigma_X$ and stays on them. With the
+physics advancing $\mathcal{X}^{\mathrm{con}}$ by $\sigma_X \Delta t$ a
+step, $\mu_X^{\mathrm{P}} = \sigma_X \Delta t$ (less
+$\ln \lambda_X^{\mathrm{pred}}$, which cancels), and
+\eqref{eq:ns-sr-ratios} applies exactly $\sigma_X \Delta t$, leaving
+$\mu_{X,k+1} = 0$, if and only if $I_{X,k}$ equals
+\begin{equation}\label{eq:ns-sr-seed}
+  I^{*}(\sigma_X) = \frac{T_\mu\, \sigma_X\, \Delta t}{e^{\gamma \Delta t} - 1}
+  = \frac{T_\mu\, \sigma_X}{\gamma} \left( 1 - \frac{\gamma \Delta t}{2} + O\!\left( (\gamma \Delta t)^2 \right) \right),
+\end{equation}
+so we set $I_{X,k_{\mathrm{r}}-1} = I^{*}(\sigma_X)$, to which
+\eqref{eq:ns-sr-integral} then adds $\mu_{X,k_{\mathrm{r}}} \Delta t \approx 0$.
+The limit $T_\mu \sigma_X/\gamma$ is the equilibrium of the continuous
+relaxation \eqref{eq:ns-sr-ode}; loaded in place of $I^{*}$ it is off by
+$O(\gamma \Delta t)$ and starts a small transient.
+\par
+Without a warmup ($t_{\mathrm{warm}} = 0$, $k_{\mathrm{r}} = 1$) the rates
+are the run parameters, $\sigma_X = \sigma_{X,\mathrm{init}}$: zero starts
+the scales from rest, and $\sigma_{L,\mathrm{init}} - \sigma_{U,\mathrm{init}}$
+is the initial clock rate. A wrong guess costs a transient of
+\eqref{eq:ns-sr-miss} whose size grows with the mismatch over $\gamma$, and
+it comes on top of the start-up of the flow itself, where
+$\dot\sigma_X^{\mathrm{phys}}$, the only forcing of \eqref{eq:ns-sr-miss},
+is largest. With a warmup the plain steps hold the moments exactly through
+that start-up, and the rates are measured instead of guessed. During the
+warmup $\mathcal{X}_j = \mathcal{X}^{\mathrm{con}}_j$, so the least-squares
+slope of the log-scale over the last half of the warmup,
+\begin{equation}\label{eq:ns-sr-warmup}
+  \hat\sigma_X = \frac{\sum_{j \in W} (t_j - \bar t)(\mathcal{X}_j - \bar{\mathcal{X}})}
+                      {\sum_{j \in W} (t_j - \bar t)^2},
+  \qquad
+  W = \left\{ \max\left(1, \lceil k_{\mathrm{r}}/2 \rceil\right), \dots, k_{\mathrm{r}} \right\},
+\end{equation}
+with $\bar t, \bar{\mathcal{X}}$ the means over $W$, estimates the
+physics' rate $\sigma_X^{\mathrm{phys}}$ there, and $\sigma_X = \hat\sigma_X$.
+The fit, rather than the last increment, averages out the step-to-step
+fluctuation of the constrained scales that the relaxation exists to filter;
+$j = 0$ is left out because step $0$ may also remove a miss of $u_0$. The
+window needs two states, $k_{\mathrm{r}} \geq 2$, i.e.\
+$t_{\mathrm{warm}} \geq 2 \Delta t$, and $\sigma_{X,\mathrm{init}}$ is not
+used. When the physics' rate is constant the switch is then exact: the
+misses stay at what the plain steps leave. When it still drifts at
+$k_{\mathrm{r}}$, the fit lags it by about half the window and the residual
+mismatch drives a transient much smaller than a start from a guess. The
+warmup belongs to the transient discarded from the statistics, so
+$t_{\mathrm{warm}} \leq t_{\mathrm{discard}}$ (Appendix~\ref{app:stat-error}),
+and long enough for the start-up of the flow to have passed, so that
+$\hat\sigma_X$ has settled; $\gamma$ does not set it, since it only sets
+how fast the relaxation responds once on. A fitted rate that still moves
+with $t_{\mathrm{warm}}$ says the warmup is too short. Under
+$\mathit{fixL}$, $\hat\sigma_L = 0$.
 
 \paragraph{Stability of the discrete loop.}
 The update \eqref{eq:ns-sr-update} is exact for any $\gamma \Delta t$, but
@@ -3874,10 +4008,13 @@ by a rescaling.
   \end{equation}
   \item \emph{Window.} The potential is localized in physical space,
   \begin{equation}\label{eq:ns-ic-window}
-    A_k \gets A_k\, e^{-r^2/2\sigma^2},
+    A_k \gets A_k\, e^{-(r/\sigma)^n/2},
   \end{equation}
   with $r$ the same distance from the centre of the domain that $E_2$ uses in
-  \eqref{eq:ns-functionals}.
+  \eqref{eq:ns-functionals}. The energy density then follows the envelope
+  $e^{-(r/\sigma)^n}$. We take $n = 4$ rather than the Gaussian $n = 2$: the flatter
+  core and sharper edge fit a larger $E_2$ inside the box, and the settled
+  puff's own profile is closer to it (see below).
   \item \emph{Curl.} The velocity is the curl \eqref{eq:ns-ic-curl} of the
   windowed potential, formed spectrally, with the derivative wavenumber of
   the Nyquist bin of each axis set to zero. The result is solenoidal to
@@ -3887,6 +4024,27 @@ by a rescaling.
   with $F_1$ evaluated as the Riemann sum \eqref{eq:alg-riemann}, so that the
   field delivered to the integrator carries a prescribed $E_0$.
 \end{enumerate}
+The puff may instead be specified by its second moment $E_2^{\mathrm{p}}$.
+The window width $\sigma$ is then solved for, on the run's grid, such that
+$E_2[\tilde u] = E_2^{\mathrm{p}}$; since
+$E_2 \approx \sigma^2\, \Gamma(5/n)/\Gamma(3/n)$ ($3\sigma^2/2$ at $n = 2$,
+$0.74\,\sigma^2$ at $n = 4$) plus a roughly constant contribution of the
+eddies, $E_2$ is close to affine in $\sigma^2$ and regula falsi in
+$\sigma^2$ converges in a few builds.
+The width is capped at the widest puff whose fraction of $E_0$ beyond
+$0.7\, H/2$ stays below the localization tolerance of
+\S\ref{ssec:1d-boundary}: $\sigma \approx 0.22\, H$, $\sqrt{E_2} \approx 0.19\, H$
+at $n = 4$, against $\sigma \approx 0.12\, H$, $\sqrt{E_2} \approx 0.15\, H$ for the
+Gaussian. The settled self-similar puff is itself more compact than a
+Gaussian: the radius enclosing all but $10^{-3}$ of its energy is
+$1.8$--$2.0\,\sqrt{E_2}$, against $1.84\,\sqrt{E_2}$ for the $n = 4$
+envelope and $2.33\,\sqrt{E_2}$ for the Gaussian, so it too holds
+$\sqrt{E_2} \lesssim 0.19\, H$ inside the tolerance. The sharper edge must be
+resolved, $\sigma \gtrsim 10\,\Delta x$, which the widest puff is at any
+$N \ge 64$. A larger
+$E_2^{\mathrm{p}}$ is kept as the prescribed target $F_2^{\mathrm{p}}$ of
+\S\ref{ssec:alg-init}, and the plain constrained first step dilates the
+puff onto it.
 \subsection{Spectral interpolation in three dimensions}\label{ssec:ns-interpolation}
 
 The scaling operator \eqref{eq:fw-scale-step} needs the same band-limited
