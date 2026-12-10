@@ -4,9 +4,9 @@
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{csquotes}
-\usepackage{hyperref}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{hyperref}
 
 \title{Self-similar simulation of diffusion and turbulent puffs}
 \author{}
@@ -1327,58 +1327,30 @@ run, while in physical variables, where $\Delta^* = L\Delta$ grows with the
 flow, $\nu_{\mathrm{t}}^*$ follows the product $UL$.
 
 \paragraph{Governing parameters.}
-Although the momentum equation \eqref{eq:ns-nondim-momentum} below is
-dimensionless, under this model it is invariant under the two-parameter
-family of rescalings
-\begin{equation}\label{eq:ns-frame-symmetry}
-  x_j \to a\, x_j, \quad
-  \tilde u_i \to b\, \tilde u_i, \quad
-  t \to \frac{a}{b}\, t, \quad
-  \tilde p \to b^2\, \tilde p, \quad
-  \sigma_X \to \frac{b}{a}\, \sigma_X, \quad
-  \Delta \to a\, \Delta, \quad
-  \nu_{\mathrm{t}} \to a b\, \nu_{\mathrm{t}},
+Under this model \eqref{eq:ns-nondim-momentum} is invariant under
+$x_j \to a\, x_j$, $\tilde u_i \to b\, \tilde u_i$ (with $t$, $\tilde p$,
+$\sigma_X$, $\Delta$, $\nu_{\mathrm{t}}$ scaled to match), so quantities in the
+self-similar frame carry pseudo-dimensions of a length $\ell$ and a velocity
+$v$. The inputs and their dimensions are
+\begin{equation}\label{eq:ns-input-dims}
+  [E_0] = v^2 \ell^3, \qquad
+  [E_2] = \ell^2, \qquad
+  [\Delta] = \ell, \qquad
+  [C_\nu] = v\, \ell^{-1/3},
 \end{equation}
-under which every term scales as $b^2/a$. Quantities in the self-similar frame
-can therefore be given pseudo-dimensions of a length $\ell$ and a velocity $v$,
-and the flow characterized by dimensional analysis within the frame. The
-parameters of the problem are the constraint targets $E_0, E_2$ of
-\eqref{eq:ns-functionals}, the filter width $\Delta$, and the coefficient
-$C_\nu$. By \eqref{eq:ns-functionals}, $E_0$ carries $v^2 \ell^3$ and $E_2$
-carries $\ell^2$; $\Delta$ carries $\ell$; and since
-$\nu_{\mathrm{t}} = C_\nu \Delta^{4/3}$ carries $v \ell$, $C_\nu$ carries
-$v\, \ell^{-1/3}$. The box size, the sponge (\S\ref{ssec:ns-sponge}), and the
-initial condition (\S\ref{ssec:ns-ic}) add further groups, whose effect we take
-to be negligible. The rates $\sigma_U, \sigma_L$ are not parameters: the
-constraints fix them, so they are outputs of the flow. The targets define the
-characteristic scales
-\begin{equation}\label{eq:ns-char-scales}
-  \ell_E = E_2^{1/2},
-  \qquad
-  v_E = \left( \frac{E_0}{\ell_E^{3}} \right)^{1/2} = E_0^{1/2} E_2^{-3/4},
-\end{equation}
-the rms radius of the resolved energy and the velocity of its amplitude. Four
-parameters in two pseudo-dimensions give two independent groups,
+the last because $\nu_{\mathrm{t}} = C_\nu \Delta^{4/3}$ carries $v\ell$. The rates
+$\sigma_U, \sigma_L$ are outputs, and the box, sponge, and initial condition are
+taken to have negligible effect. With the scales
+$\ell_E = E_2^{1/2}$ and $v_E = E_0^{1/2} E_2^{-3/4}$
+the four inputs form two independent groups, which combine into a Reynolds number,
 \begin{equation}\label{eq:ns-groups}
+  \Pi_\Delta = \frac{\Delta}{\ell_E} = \frac{\Delta}{E_2^{1/2}},
+  \qquad
   \Pi_\nu = \frac{C_\nu\, \ell_E^{1/3}}{v_E} = C_\nu\, \frac{E_2^{11/12}}{E_0^{1/2}},
   \qquad
-  \Pi_\Delta = \frac{\Delta}{\ell_E} = \frac{\Delta}{E_2^{1/2}} .
+  Re_E = \frac{v_E\, \ell_E}{\nu_{\mathrm{t}}} = \frac{1}{\Pi_\nu\, \Pi_\Delta^{4/3}}.
 \end{equation}
-$\Pi_\nu$ is the coefficient $C_\nu$ measured in the scales of the puff and
-does not involve $\Delta$, while $\Pi_\Delta$ is the filter width relative to
-the size of the puff. Together they give the Reynolds number built from the
-characteristic scales,
-\begin{equation}\label{eq:ns-re-char}
-  Re_E = \frac{v_E\, \ell_E}{\nu_{\mathrm{t}}}
-  = v_E\, \ell_E\, Re_{\mathrm{t}}
-  = \frac{1}{\Pi_\nu\, \Pi_\Delta^{4/3}},
-\end{equation}
-which differs from $Re_{\mathrm{t}}$ only in measuring the flow with $v_E,
-\ell_E$ rather than with the unit scales of the frame. Because the algorithm
-holds $E_0$ and $E_2$ fixed, $\Pi_\nu$, $\Pi_\Delta$, and $Re_E$ are constant
-for a run (on average under scale relaxation, which holds the moments only
-up to the misses of \S\ref{ssec:ns-scale-relaxation}), and with $\Delta = \Delta x = H/N$ and $\ell_E$ a fixed fraction of
-$H$, $\Pi_\Delta \propto 1/N$.
+All are fixed for a run, and $\Pi_\Delta \propto 1/N$.
 
 \subsubsection*{The momentum equation}
 In the limit of infinite Reynolds number, $1/Re = 0$, and with either model the
@@ -2285,6 +2257,67 @@ budgets is estimated independently, so their residuals measure the
 statistical and discretization error of the profiles.
 
 \subsection{Kinetic energy budget}\label{ssec:ns-pp-k-budget}
+\subsubsection{Drift of the kinetic energy centroid}\label{sssec:ns-pp-k-centroid}
+The budgets below assume that the statistics are isotropic about the origin
+(\S\ref{sssec:ns-pp-scaling}). Whether the energy of a single puff stays
+centred follows from its instantaneous budget, before any average. Consider
+one puff in physical coordinates, in an infinite domain, with
+$u_i^* \to 0$ as $|\mathbf{x}^*| \to \infty$ fast enough that every surface
+term below vanishes. Contracting \eqref{eq:ns-pp-rs-momentum} with $u_i^*$,
+with $\nu_{\mathrm{t}}^*$ uniform in space, gives
+\begin{equation}\label{eq:ns-pp-k-member}
+  \frac{\partial k^*}{\partial t^*}
+  = - \frac{\partial}{\partial x_j^*}\left( u_j^* k^* \right)
+  - \frac{1}{\rho} \frac{\partial}{\partial x_j^*}\left( u_j^* p^* \right)
+  + \nu_{\mathrm{t}}^* \frac{\partial^2 k^*}{\partial x_j^* \partial x_j^*}
+  - \epsilon^* ,
+\end{equation}
+with $\epsilon^*$ the pointwise dissipation \eqref{eq:ns-pp-eps-def}. With
+the energy and its first moment
+\begin{equation}\label{eq:ns-pp-k-moments}
+  K^*(t^*) = \int k^*\, \mathrm{d}\mathbf{x}^* ,
+  \qquad
+  M_i^*(t^*) = \int x_i^*\, k^*\, \mathrm{d}\mathbf{x}^* ,
+\end{equation}
+the centroid of the kinetic energy is $X_i^* = M_i^* / K^*$. Integrated over
+the domain, the transport and diffusion terms of \eqref{eq:ns-pp-k-member}
+are divergences and vanish, so
+\begin{equation}\label{eq:ns-pp-k-K}
+  \frac{\mathrm{d} K^*}{\mathrm{d} t^*}
+  = - \int \epsilon^*\, \mathrm{d}\mathbf{x}^* .
+\end{equation}
+Multiplying \eqref{eq:ns-pp-k-member} by $x_i^*$ and integrating by parts,
+each transport term returns its flux,
+$-\int x_i^*\, \partial F_j/\partial x_j^* \, \mathrm{d}\mathbf{x}^* = \int F_i \, \mathrm{d}\mathbf{x}^*$,
+and the diffusion still vanishes, since
+$\partial^2 x_i^*/\partial x_j^* \partial x_j^* = 0$:
+\begin{equation}\label{eq:ns-pp-k-M}
+  \frac{\mathrm{d} M_i^*}{\mathrm{d} t^*}
+  = J_i^*
+  - \int x_i^*\, \epsilon^*\, \mathrm{d}\mathbf{x}^* ,
+  \qquad
+  J_i^* = \int u_i^* \left( k^* + \frac{p^*}{\rho} \right) \mathrm{d}\mathbf{x}^* .
+\end{equation}
+$J_i^*$ is the net flux of kinetic energy and pressure work. It does not
+depend on the constant in $p^*$, since
+$\int u_i^* \, \mathrm{d}\mathbf{x}^*
+= -\int x_i^*\, \partial u_j^*/\partial x_j^* \, \mathrm{d}\mathbf{x}^* = 0$.
+Dividing by $K^*$ and using \eqref{eq:ns-pp-k-K}, the centroid obeys
+\begin{equation}\label{eq:ns-pp-k-centroid}
+  \frac{\mathrm{d} X_i^*}{\mathrm{d} t^*}
+  = \frac{1}{K^*} \left[ J_i^*
+  - \int \left( x_i^* - X_i^* \right) \epsilon^*\, \mathrm{d}\mathbf{x}^* \right] .
+\end{equation}
+Two mechanisms move the centroid: the net flux $J_i^*$ carries energy in one
+direction, and dissipation concentrated on one side of $X_i^*$ removes energy
+there and shifts the centroid away from that side. Diffusion with uniform
+$\nu_{\mathrm{t}}^*$ cannot move it. Nothing in \eqref{eq:ns-pp-k-centroid}
+restores the centroid to its initial position: in physical coordinates it
+moves wherever the bracket carries it. By isotropy the ensemble average of the
+bracket vanishes, so the mean centroid stays fixed, but in a single puff the
+fluctuations of the bracket displace it, and the puff stays centred in the
+self-similar frame only if this displacement grows more slowly than $L$.
+
 \subsubsection{Exact budget}\label{sssec:ns-pp-k-exact}
 The dimensional kinetic energy budget is
 \begin{equation}\label{eq:ns-pp-k-rate}
