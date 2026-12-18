@@ -1100,7 +1100,10 @@ $|\mathbf{x}| > 0.7\, H/2$ from the centre, and the largest value of the
 integrand of $F_1$ at $|\mathbf{x}| \ge H/2 - 1.5\, \Delta x$ relative to its
 largest value anywhere; the second responds to a thin filament that reaches
 the edge carrying too little of $F_1$ to move the first. The run warns the first time the fraction exceeds a
-tolerance, $10^{-3}$ by default.
+tolerance, $10^{-3}$ by default. For Navier--Stokes both measures read the
+plain energy density $\tilde u_i \tilde u_i$, not the weighted integrand
+$e_{\mathrm{w}}$ of $F_1$ (\S\ref{ssec:ns-constraints}), since what matters
+at the edge is the energy present, whichever way it moves.
 
 \section{The Navier--Stokes equations}\label{sec:ns}
 
@@ -1350,7 +1353,12 @@ the four inputs form two independent groups, which combine into a Reynolds numbe
   \qquad
   Re_E = \frac{v_E\, \ell_E}{\nu_{\mathrm{t}}} = \frac{1}{\Pi_\nu\, \Pi_\Delta^{4/3}}.
 \end{equation}
-All are fixed for a run, and $\Pi_\Delta \propto 1/N$.
+All are fixed for a run, and $\Pi_\Delta \propto 1/N$. $E_0$ and $E_2$ here
+are the targets of the constraints \eqref{eq:ns-functionals}, the moments of
+the weighted density \eqref{eq:ns-weighted-density}; at
+$\beta_{\mathrm{w}} \ne 0$ the plain energy of the puff is larger than $E_0$,
+by a factor of about $4/3$ at $\beta_{\mathrm{w}} = 1$ for isotropic directions, and the
+groups are formed at the weighted targets.
 
 \subsubsection*{The momentum equation}
 In the limit of infinite Reynolds number, $1/Re = 0$, and with either model the
@@ -1649,26 +1657,67 @@ constant of order one, gives
 \end{equation}
 with $k_{\mathrm{sgs}}^* = U^2 k_{\mathrm{sgs}}$.
 
+\paragraph{The weighted energy density.}
+Decaying puffs eject small vortex rings that travel radially outward much
+faster than the puff spreads. A ring cannot be self-similar with the puff,
+and the frame should follow the puff alone, letting the ring leave the bulk
+of the flow and be removed by the sponge (\S\ref{ssec:ns-sponge}). A ring
+carries little of the energy, but far from the centre, and a second moment
+weights it by the square of that distance, so a moment of the plain energy
+density $\tilde u_i \tilde u_i = 2 \tilde k$, twice the resolved kinetic
+energy per unit mass \eqref{eq:ns-kinetic-energy-nondim}, would let the
+ring drag the frame after it. The constraints are therefore built on the
+energy density weighted down where the flow moves radially outward,
+\begin{equation}\label{eq:ns-weighted-density}
+  e_{\mathrm{w}} = \tilde u_i \tilde u_i\, w,
+  \qquad
+  w = 1 - \beta_{\mathrm{w}} \max(0, \cos\theta),
+  \qquad
+  \cos\theta = \frac{\tilde u_i n_i}{|\tilde{\mathbf{u}}|},
+\end{equation}
+with $n_i = x_i / r$ the outward unit vector, $r = \sqrt{x_j x_j}$ the
+distance from the centre of the domain \eqref{eq:alg-grid}, and
+$w = 1$ where $r = 0$ or $\tilde{\mathbf{u}} = \mathbf{0}$ and the direction is
+undefined. The strength $0 \le \beta_{\mathrm{w}} \le 1$ is a fixed
+parameter of the run, $\beta_{\mathrm{w}} = 1$ by default, and
+$w \in [1 - \beta_{\mathrm{w}}, 1]$: energy moving straight out of the puff
+counts $1 - \beta_{\mathrm{w}}$, energy moving tangentially or inward counts
+fully. The energy of a ring lies mostly in the swirl around its core, but
+the ring as a whole moves outward, so its mean weight is lowered: the
+average of $\max(0, \cos\theta)$ is $1/4$ over isotropic directions and
+about $1/\pi$ over a ring's swirl, so at $\beta_{\mathrm{w}} = 1$ the mean
+weight falls from $3/4$ to about $0.68$. Whether that separation is large enough
+to keep a ring from moving the frame has not been checked; if it is not,
+$\cos\theta$ can be taken from a smoothed velocity instead.
+$\beta_{\mathrm{w}} = 0$ gives the plain energy density,
+$e_{\mathrm{w}} = \tilde u_i \tilde u_i$, which is what every
+Navier--Stokes run reported in this paper used.
+
 \paragraph{The functionals.}
 The length and velocity scales will be set such that the zeroth and normalized
-second radial moments of the resolved energy density
-$\tilde u_i \tilde u_i = 2 \tilde k$, twice the resolved kinetic energy per
-unit mass \eqref{eq:ns-kinetic-energy-nondim}, are constant. Mathematically,
-these moments are defined as
+second radial moments of the weighted energy density
+\eqref{eq:ns-weighted-density} are constant. Mathematically, these moments
+are defined as
 \begin{equation}\label{eq:ns-functionals}
-  F_1[\tilde u] = \int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x} \equiv E_0,
+  F_1[\tilde u] = \int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x} \equiv E_0,
   \qquad
-  F_2[\tilde u] = \frac{\int r^2\, \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}}{\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}} \equiv E_2,
+  F_2[\tilde u] = \frac{\int r^2\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}}{\int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}} \equiv E_2,
 \end{equation}
-where $r^2 = x_j x_j$ is the squared distance from the centre of the domain
-\eqref{eq:alg-grid}, and the denominator of $F_2$ is the energy of the field
-the functional is applied to. As in the 1D case, $E_0$ measures the
-amplitude of the field and $E_2$ its spread.
+where the denominator of $F_2$ is the weighted energy of the field the
+functional is applied to. As in the 1D case, $E_0$ measures the amplitude of
+the field and $E_2$ its spread. Because the weight has a kink where
+$\cos\theta = 0$, $e_{\mathrm{w}}$ is not band-limited, and both moments are
+evaluated as the plain Riemann sums \eqref{eq:alg-riemann}. Only the
+constraints use the weight: the resolved kinetic energy $K_{\mathrm{res}}$
+below, the localization monitor (\S\ref{ssec:1d-boundary}) and the radial
+energy profiles all read the plain density $\tilde u_i \tilde u_i$, since
+they measure what is actually in the field and what reaches the sponge.
 \par
 The functionals are built from the resolved field alone: the subgrid kinetic
 energy $k_{\mathrm{sgs}}$ of \eqref{eq:ns-kinetic-energy-split} is neglected,
-so $E_0$ is twice the resolved kinetic energy rather than that of the full
-field, and $E_2$ is the mean-square radius of the resolved energy. This is
+so $E_0$ is twice the (weighted) resolved kinetic energy rather than that of
+the full field, and $E_2$ is the mean-square radius of the resolved weighted
+energy. This is
 accurate to the extent that the resolved field carries most of the energy. We
 monitor the resolved fraction
 $K_{\mathrm{res}} / (K_{\mathrm{res}} + K_{\mathrm{sgs}})$, with
@@ -1678,20 +1727,27 @@ estimate \eqref{eq:ns-sgs-energy}, a posteriori against the criterion that a
 well-resolved LES carries at least $80\%$ of the kinetic energy in the
 resolved field \cite{pope2000turbulent}.
 \par
+The weight $w$ depends only on the directions of $\tilde{\mathbf{u}}$ and
+$\mathbf{x}$. The isotropic scaling step \eqref{eq:fw-scale-step} maps the
+field at $\mathbf{x}\, \lambda_L$ to $\mathbf{x}$ and multiplies it by the
+positive $1/\lambda_U$, and $\mathbf{x}\, \lambda_L$ has the same direction as
+$\mathbf{x}$, so it leaves $\cos\theta$, and hence $w$, unchanged: the scaled
+field has the weighted density $\lambda_U^{-2}\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)$.
 Writing $E_0^{\mathrm{in}}, E_2^{\mathrm{in}}$ for the moments of the field
 being scaled and substituting $\mathbf{y} = \mathbf{x}\, \lambda_L$ in each
 integral, with $d = 3$, the scaled field carries
 \begin{equation}\label{eq:ns-e0-homogeneity}
-  \int \frac{1}{\lambda_U^2}\, \tilde u_i \tilde u_i\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}
+  \int \frac{1}{\lambda_U^2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}
   = \frac{1}{\lambda_U^2 \lambda_L^{3}}\, E_0^{\mathrm{in}},
 \end{equation}
 \begin{equation}\label{eq:ns-e2-homogeneity}
-  \frac{\int r^2\, \lambda_U^{-2}\, \tilde u_i \tilde u_i\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
-       {\int \lambda_U^{-2}\, \tilde u_i \tilde u_i\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
+  \frac{\int r^2\, \lambda_U^{-2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
+       {\int \lambda_U^{-2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
   = \frac{\lambda_U^{-2} \lambda_L^{-5}}{\lambda_U^{-2} \lambda_L^{-3}}\, E_2^{\mathrm{in}}
   = \frac{1}{\lambda_L^{2}}\, E_2^{\mathrm{in}},
 \end{equation}
-so the homogeneity exponents of \eqref{eq:fw-homogeneity} are
+so the homogeneity exponents of \eqref{eq:fw-homogeneity} are, at any
+$\beta_{\mathrm{w}}$, those of the plain energy,
 \begin{equation}\label{eq:ns-exponents}
   (p_1, q_1) = (2, 3), \qquad (p_2, q_2) = (0, 2),
 \end{equation}
@@ -4181,17 +4237,24 @@ by a rescaling.
   roundoff once the spectrum has decayed by the Nyquist wavenumber, and its
   net momentum, the $\boldsymbol{\kappa} = \mathbf{0}$ mode of a curl, vanishes.
   \item \emph{Rescaling.} Finally $\tilde u_i \gets \tilde u_i \sqrt{E_0 / F_1[\tilde u]}$,
-  with $F_1$ evaluated as the Riemann sum \eqref{eq:alg-riemann}, so that the
-  field delivered to the integrator carries a prescribed $E_0$.
+  with $F_1$ the weighted functional \eqref{eq:ns-functionals} evaluated as
+  the Riemann sum \eqref{eq:alg-riemann}, so that the field delivered to the
+  integrator carries a prescribed $E_0$. The weight does not depend on the
+  amplitude, so one rescaling suffices. Its plain energy
+  $\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$ is then $E_0 / \langle w \rangle$,
+  with $\langle w \rangle$ the energy-weighted mean of $w$, about $4E_0/3$ at
+  $\beta_{\mathrm{w}} = 1$.
 \end{enumerate}
-The puff may instead be specified by its second moment $E_2^{\mathrm{p}}$.
+The puff may instead be specified by its second moment $E_2^{\mathrm{p}}$,
+of the weighted density like $E_2$ itself.
 The window width $\sigma$ is then solved for, on the run's grid, such that
 $E_2[\tilde u] = E_2^{\mathrm{p}}$; since
 $E_2 \approx \sigma^2\, \Gamma(5/n)/\Gamma(3/n)$ ($3\sigma^2/2$ at $n = 2$,
 $0.74\,\sigma^2$ at $n = 4$) plus a roughly constant contribution of the
 eddies, $E_2$ is close to affine in $\sigma^2$ and regula falsi in
 $\sigma^2$ converges in a few builds.
-The width is capped at the widest puff whose fraction of $E_0$ beyond
+The width is capped at the widest puff whose fraction of the plain energy
+$\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$ beyond
 $0.7\, H/2$ stays below the localization tolerance of
 \S\ref{ssec:1d-boundary}: $\sigma \approx 0.22\, H$, $\sqrt{E_2} \approx 0.19\, H$
 at $n = 4$, against $\sigma \approx 0.12\, H$, $\sqrt{E_2} \approx 0.15\, H$ for the
