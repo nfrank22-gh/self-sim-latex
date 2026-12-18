@@ -261,19 +261,19 @@ functional responds to amplitude and to length rescaling differently from the
 other, and is solved in closed form. Once $F_m^{\mathrm{in}}$ is evaluated, no
 further evaluation of the scaled field is needed to find the ratios.
 \par
-In both cases the second functional is a second moment, and we normalize it
-by the zeroth moment $F_1[u]$ of the same field. This gives $F_2$ the units of
-a squared length, a mean-square width that is independent of the amplitude:
-$(p_2, q_2) = (0, 2)$ in both cases. Relative to the raw second moment, the
-normalization subtracts the first row of \eqref{eq:fw-constraint-system} from
-the second, so it leaves the ratios the constraints produce unchanged, while
-making the system triangular: $\lambda_L$ is set by $F_2$ alone, and
-$\lambda_U$ by $F_1$ given $\lambda_L$.
+In both cases the second functional is a squared width that is independent
+of the amplitude: in one dimension the second moment normalized by the
+zeroth moment $F_1[u]$ of the same field, for Navier--Stokes the square of
+an energy quantile radius. Either way $(p_2, q_2) = (0, 2)$. For the second
+moment, the normalization subtracts the first row of
+\eqref{eq:fw-constraint-system} from the second, so it leaves the ratios the
+constraints produce unchanged; in both cases the system is triangular:
+$\lambda_L$ is set by $F_2$ alone, and $\lambda_U$ by $F_1$ given $\lambda_L$.
 The functionals themselves are equation-specific
 (\S\ref{ssec:1d-moments}, \S\ref{ssec:ns-constraints}); the substep that
 applies \eqref{eq:fw-constraint-system} is \textsc{ConstrainedScale}
 (\S\ref{ssec:alg-substeps}). For a field that fills the periodic box, the
-second moment measures the box rather than the field; the length scale is
+width measures the box rather than the field; the length scale is
 then held fixed and only the first constraint is imposed
 (\S\ref{ssec:alg-fixed-L}).
 
@@ -763,7 +763,7 @@ stay at $\beta_U^{(0)}, \beta_L^{(0)}$ and $\beta_{\mathrm{ok}}$ stays false.
 
 \subsection{Holding the length scale fixed}\label{ssec:alg-fixed-L}
 A statistically homogeneous field that fills the periodic box has no width
-of its own: the second moment $F_2$ about the centre of the domain measures
+of its own: the width $F_2$ about the centre of the domain measures
 the box. For such a field the switch $\mathit{fixL}$ of
 \S\ref{ssec:alg-init} holds $\ln L_k = 0$ and lets only $U$ move, which is
 the frame of the decaying homogeneous turbulence of \S\ref{sec:hit}. The
@@ -1101,9 +1101,8 @@ integrand of $F_1$ at $|\mathbf{x}| \ge H/2 - 1.5\, \Delta x$ relative to its
 largest value anywhere; the second responds to a thin filament that reaches
 the edge carrying too little of $F_1$ to move the first. The run warns the first time the fraction exceeds a
 tolerance, $10^{-3}$ by default. For Navier--Stokes both measures read the
-plain energy density $\tilde u_i \tilde u_i$, not the weighted integrand
-$e_{\mathrm{w}}$ of $F_1$ (\S\ref{ssec:ns-constraints}), since what matters
-at the edge is the energy present, whichever way it moves.
+energy density $\tilde u_i \tilde u_i$, the integrand of $F_1$
+(\S\ref{ssec:ns-constraints}).
 
 \section{The Navier--Stokes equations}\label{sec:ns}
 
@@ -1354,12 +1353,8 @@ the four inputs form two independent groups, which combine into a Reynolds numbe
   Re_E = \frac{v_E\, \ell_E}{\nu_{\mathrm{t}}} = \frac{1}{\Pi_\nu\, \Pi_\Delta^{4/3}}.
 \end{equation}
 All are fixed for a run, and $\Pi_\Delta \propto 1/N$. $E_0$ and $E_2$ here
-are the targets of the constraints \eqref{eq:ns-functionals}, the moments of
-the weighted density \eqref{eq:ns-weighted-density}; at
-$\beta_{\mathrm{w}} \ne 0$ the plain energy of the puff is larger than $E_0$,
-by the factor $1/\langle w \rangle$, about $1.1$ for isotropic directions at the
-default weight (\S\ref{ssec:ns-constraints}), and the groups are formed at the weighted
-targets (with the cap \eqref{eq:ns-cap-functionals}, its faded moments).
+are the targets of the constraints \eqref{eq:ns-functionals}, so
+$\ell_E = r_q$.
 
 \subsubsection*{The momentum equation}
 In the limit of infinite Reynolds number, $1/Re = 0$, and with either model the
@@ -1653,44 +1648,40 @@ $K_{\mathrm{res}} = \int \tilde k\, \mathrm{d}\mathbf{x}$,
 $K_{\mathrm{sgs}} = \int k_{\mathrm{sgs}}\, \mathrm{d}\mathbf{x}$, against
 Pope's $80\%$ criterion \cite{pope2000turbulent}.
 
-\paragraph{Weighted energy density.}
-\begin{equation}\label{eq:ns-weighted-density}
-  e_{\mathrm{w}} = \tilde u_i \tilde u_i\, w,
-  \qquad
-  w = 1 - \beta_{\mathrm{w}} \max(0, \cos\theta)^{n_{\mathrm{w}}},
-  \qquad
-  \cos\theta = \frac{\tilde u_i n_i}{|\tilde{\mathbf{u}}|},
-\end{equation}
-with $n_i = x_i/r$, $r = \sqrt{x_j x_j}$ from the centre of the domain
-\eqref{eq:alg-grid}, $w = 1$ where $r = 0$ or $\tilde{\mathbf{u}} = \mathbf{0}$,
-$0 \le \beta_{\mathrm{w}} \le 1$ and integer $n_{\mathrm{w}} \ge 1$; by default
-$\beta_{\mathrm{w}} = 1$, $n_{\mathrm{w}} = 4$. Energy moving straight outward
-counts $1 - \beta_{\mathrm{w}}$; $w \ge 0.94$ for $\cos\theta \le 1/2$; the
-isotropic mean is $\langle w \rangle = 1 - \beta_{\mathrm{w}} / (2(n_{\mathrm{w}} + 1)) = 0.9$.
-$\beta_{\mathrm{w}} = 0$ is the plain density $\tilde u_i \tilde u_i$, used by
-every Navier--Stokes run reported in this paper. Only the constraints use
-$w$; $K_{\mathrm{res}}$, the localization monitor (\S\ref{ssec:1d-boundary})
-and the radial profiles read $\tilde u_i \tilde u_i$.
-
 \paragraph{Functionals.}
 \begin{equation}\label{eq:ns-functionals}
-  F_1[\tilde u] = \int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x} \equiv E_0,
+  F_1[\tilde u] = \int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x} \equiv E_0,
   \qquad
-  F_2[\tilde u] = \frac{\int r^2\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}}{\int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}} \equiv E_2,
+  F_2[\tilde u] = r_q^2 \equiv E_2,
 \end{equation}
-evaluated as Riemann sums \eqref{eq:alg-riemann}, since $e_{\mathrm{w}}$ is not
-band-limited. $k_{\mathrm{sgs}}$ is neglected.
+\begin{equation}\label{eq:ns-quantile-radius}
+  \int_{|\mathbf{x}| < r_q} \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}
+  = q \int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x},
+\end{equation}
+with $|\mathbf{x}|$ the distance from the centre of the domain
+\eqref{eq:alg-grid} and $q = 1/2$ by default. Energy moved from inside $r_q$
+to anywhere beyond it moves $r_q$ by the same amount, so a structure ejected
+from the puff does not pull the frame in proportion to $r^2$, as the second
+moment $\int r^2 \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x} / E_0$ would; the
+Navier--Stokes runs reported in this paper used that second moment for $F_2$.
+$k_{\mathrm{sgs}}$ is neglected.
+
+\paragraph{Evaluation.}
+$F_1$ is the Riemann sum \eqref{eq:alg-riemann}. On the grid
+\eqref{eq:alg-grid}, $r^2 = s\, \Delta x^2$ with integer $s$; the energy
+of each shell $s$ is spread uniformly in $r^2$ between the midpoints to the
+neighbouring shells, which makes the enclosed energy continuous and
+piecewise linear in $r^2$, and \eqref{eq:ns-quantile-radius} is solved on it
+exactly. The lattice error is $O((\Delta x / r_q)^2)$.
 
 \paragraph{Solution.}
-The scaling step \eqref{eq:fw-scale-step} preserves directions, hence $w$.
-With $E_X^{\mathrm{in}}$ the moments of the field being scaled,
+With $E_X^{\mathrm{in}}$ the functionals of the field being scaled,
 \begin{equation}\label{eq:ns-e0-homogeneity}
-  \int \lambda_U^{-2}\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}
+  \int \lambda_U^{-2}\, \tilde u_i \tilde u_i(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}
   = \lambda_U^{-2} \lambda_L^{-3}\, E_0^{\mathrm{in}},
 \end{equation}
 \begin{equation}\label{eq:ns-e2-homogeneity}
-  \frac{\int r^2\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}}
-       {\int e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}}
+  E_2\!\left[ \lambda_U^{-1} \tilde u(\mathbf{x}\,\lambda_L) \right]
   = \lambda_L^{-2}\, E_2^{\mathrm{in}},
 \end{equation}
 \begin{equation}\label{eq:ns-exponents}
@@ -1703,58 +1694,10 @@ With $E_X^{\mathrm{in}}$ the moments of the field being scaled,
   \lambda_U = \sqrt{\frac{E_0^{\mathrm{in}}}{E_0\, \lambda_L^{3}}} .
 \end{equation}
 
-\paragraph{Capped, fading functionals.}
-Optionally, so that structures ejected from the puff stop pulling the frame
-before the sponge destroys them,
-\begin{equation}\label{eq:ns-cap-functionals}
-  F_1[\tilde u] = \int \varphi\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x} \equiv E_0,
-  \qquad
-  F_2[\tilde u] = \frac{\int h\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}}{\int \varphi\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}} \equiv E_2,
-\end{equation}
-\begin{equation}\label{eq:ns-cap-fade}
-  \varphi(r) =
-  \begin{cases}
-    1, & r \le r_c, \\
-    \tfrac12 \left( 1 + \cos \pi \dfrac{r - r_c}{r_f - r_c} \right), & r_c < r < r_f, \\
-    0, & r \ge r_f,
-  \end{cases}
-  \qquad
-  h(r) =
-  \begin{cases}
-    r^2, & r \le r_c, \\
-    r_c^2\, \varphi(r), & r > r_c,
-  \end{cases}
-\end{equation}
-with $r_c = 1.25\, r_{\mathrm{ball}}$ \eqref{eq:ns-ic-rball} and $r_f = r_0$
-\eqref{eq:ns-sponge-weight}.
-
-\paragraph{Solution under the cap.}
-With $e_{\mathrm{w}}$ of the field being scaled,
-\begin{equation}\label{eq:ns-cap-scaled}
-  F_1 = \frac{D(\lambda_L)}{\lambda_U^2 \lambda_L^3},
-  \quad
-  F_2 = \frac{N(\lambda_L)}{D(\lambda_L)},
-  \quad
-  D(\lambda) = \int \varphi\!\left(\tfrac{r}{\lambda}\right) e_{\mathrm{w}}\, \mathrm{d}\mathbf{y},
-  \quad
-  N(\lambda) = \int h\!\left(\tfrac{r}{\lambda}\right) e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}.
-\end{equation}
-$\lambda_L$ solves $N/D = E_2$ by a bracketed root-find in $\ln\lambda_L$
-about \eqref{eq:ns-length-ratio}; then
-$\lambda_U = \sqrt{D(\lambda_L) / (E_0 \lambda_L^3)}$. On the grid
-\eqref{eq:alg-grid}, $r^2 = s\,\Delta x^2$ with integer $s$, so $D$ and $N$ are
-exact sums over shell totals of $e_{\mathrm{w}}$. The root is unique while
-\begin{equation}\label{eq:ns-cap-unique}
-  2 \int_{r < \lambda r_c} \frac{r^2}{\lambda^2}\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}
-  > \left( r_c^2 - F_2 \right) \int \frac{r}{\lambda} \left| \varphi'\!\left(\tfrac{r}{\lambda}\right) \right| e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}.
-\end{equation}
-With no energy beyond $\lambda_L r_c$ this reduces to
-\eqref{eq:ns-length-ratio}--\eqref{eq:ns-velocity-ratio}.
-
 \subsection{Relaxation of the scales}\label{ssec:ns-scale-relaxation}
 The constrained ratios \eqref{eq:ns-length-ratio}, \eqref{eq:ns-velocity-ratio}
 fix $E_0, E_2$ exactly at every step, and so pass every fluctuation of the
-moments of the evolved field into $U$ and $L$. As a result, the velocity and length
+functionals of the evolved field into $U$ and $L$. As a result, the velocity and length
 scales don't exactly follow the assumed power law distribution. Instead for $X\in \{U, L\}$, we have
 \begin{equation}
   X = \overline{X} + X^\prime,
@@ -1771,7 +1714,7 @@ $L$ cannot be pulled out of the average to give
   \overline{Q^*} = U^{m_U} L^{m_L}\, \overline{Q}.
 \end{equation}
 Thus, to reduce $X^\prime$, we introduce scale relaxation, which lets
-the moments fluctuate in return for reduced fluctuations in the velocity and
+the functionals fluctuate in return for reduced fluctuations in the velocity and
 length scales. It reduces them but does not remove them, and what remains is
 correlated with the flow; the budgets of \S\ref{sec:budgets} therefore keep
 the scales inside the averages, where they enter through their rates
@@ -1793,7 +1736,7 @@ scaling step applies. The \emph{miss}
 \end{equation}
 is therefore the amount by which $\mathcal{X}$ would have to advance to put
 $\tilde u$ back on the targets with no physics in between. By \eqref{eq:ns-exponents}
-the moments of $\tilde u$ miss their targets by
+the functionals of $\tilde u$ miss their targets by
 \begin{equation}\label{eq:ns-sr-moments}
   \ln \frac{E_0[\tilde u]}{E_0} = 2 \mu_U + 3 \mu_L,
   \qquad
@@ -1809,7 +1752,7 @@ is the log-scale the frame would have after applying the constrained ratios,
 that is, if the field were put back on the targets at once. It is therefore
 unchanged by a scaling step: the step adds
 $\ln \lambda_X$ to $\mathcal{X}$ and removes it from $\mu_X$. A physics step
-leaves $\mathcal{X}$ unchanged but alters the moments of the field, and with
+leaves $\mathcal{X}$ unchanged but alters the functionals of the field, and with
 them $\mu_X$. Hence $\mathcal{X}^{\mathrm{con}}$ moves only with the physics,
 and the scaling step only decides how much of the gap
 $\mathcal{X}^{\mathrm{con}} - \mathcal{X} = \mu_X$ it closes. 
@@ -1959,7 +1902,7 @@ is the initial clock rate. A wrong guess costs a transient of
 \eqref{eq:ns-sr-miss} whose size grows with the mismatch over $\gamma$, and
 it comes on top of the start-up of the flow itself, where
 $\dot\sigma_X^{\mathrm{phys}}$, the only forcing of \eqref{eq:ns-sr-miss},
-is largest. With a warmup the plain steps hold the moments exactly through
+is largest. With a warmup the plain steps hold the functionals exactly through
 that start-up, and the rates are measured instead of guessed. During the
 warmup $\mathcal{X}_j = \mathcal{X}^{\mathrm{con}}_j$, so the least-squares
 slope of the log-scale over the last half of the warmup,
@@ -2170,7 +2113,7 @@ instantaneous rates fluctuate about \eqref{eq:ns-pp-rates},
 with $c_\tau$ and $\beta_X$ from the straight-line fit of
 \S\ref{ssec:pp-lines}, whose slopes are the mean rates. The relaxation keeps
 $\sigma_X^\prime$ small and slowly varying, but not zero, and $\sigma_X^\prime$
-is correlated with the flow, since it is the moments of the flow that set the
+is correlated with the flow, since it is the functionals of the flow that set the
 scales. A rate multiplying a statistic $Q$ therefore averages to
 \begin{equation}\label{eq:ns-pp-rate-covariance}
   \overline{\sigma_X Q} = c_\tau \beta_X\, \overline{Q}
@@ -4226,44 +4169,37 @@ by a rescaling.
   roundoff once the spectrum has decayed by the Nyquist wavenumber, and its
   net momentum, the $\boldsymbol{\kappa} = \mathbf{0}$ mode of a curl, vanishes.
   \item \emph{Rescaling.} Finally $\tilde u_i \gets \tilde u_i \sqrt{E_0 / F_1[\tilde u]}$,
-  with $F_1$ the weighted functional \eqref{eq:ns-functionals} (or its capped
-  form \eqref{eq:ns-cap-functionals}) evaluated as
+  with $F_1$ \eqref{eq:ns-functionals} evaluated as
   the Riemann sum \eqref{eq:alg-riemann}, so that the field delivered to the
-  integrator carries a prescribed $E_0$. Neither the weight nor the fade
-  depends on the amplitude, so one rescaling suffices. Its plain energy
-  $\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$ is then $E_0 / \langle w \rangle$,
-  with $\langle w \rangle$ the energy-weighted mean of $w$, $0.9$ for the
-  isotropic initial field at the default weight (\S\ref{ssec:ns-constraints}).
+  integrator carries a prescribed $E_0$.
 \end{enumerate}
-The puff may instead be specified by its second moment $E_2^{\mathrm{p}}$,
-of the weighted density like $E_2$ itself. We give it as the radius
-$r_{\mathrm{ball}}$ of the uniform ball with that second moment,
+The puff may instead be specified by its quantile radius,
+$E_2^{\mathrm{p}} = r_q^2$. We give it as the radius $r_{\mathrm{ball}}$ of
+the uniform ball with that $r_q$; the ball encloses the fraction
+$(r/r_{\mathrm{ball}})^3$ of its energy within $r$, so
 \begin{equation}\label{eq:ns-ic-rball}
-  E_2^{\mathrm{p}} = \frac{\int_{|\mathbf{x}| < r_{\mathrm{ball}}} r^2\, \mathrm{d}\mathbf{x}}
-                         {\int_{|\mathbf{x}| < r_{\mathrm{ball}}} \mathrm{d}\mathbf{x}}
-  = \frac{3}{5}\, r_{\mathrm{ball}}^2,
+  E_2^{\mathrm{p}} = q^{2/3}\, r_{\mathrm{ball}}^2,
 \end{equation}
-so that $r_{\mathrm{ball}} \approx 1.29 \sqrt{E_2^{\mathrm{p}}}$. The ball
+and $r_{\mathrm{ball}} \approx 1.26\, r_q$ at $q = 1/2$. The ball
 fixes the size of the puff independently of the measure of spread the
 constraint uses: another measure takes its value on the same ball. It is
 not the edge of the puff, whose energy extends to about
-$1.5\, r_{\mathrm{ball}}$ (below).
+$1.55\, r_{\mathrm{ball}}$ (below).
 The window width $\sigma$ is then solved for, on the run's grid, such that
-$E_2[\tilde u] = E_2^{\mathrm{p}}$; since
-$E_2 \approx \sigma^2\, \Gamma(5/n)/\Gamma(3/n)$ ($3\sigma^2/2$ at $n = 2$,
-$0.74\,\sigma^2$ at $n = 4$) plus a roughly constant contribution of the
-eddies, $E_2$ is close to affine in $\sigma^2$ and regula falsi in
-$\sigma^2$ converges in a few builds.
-The width is capped at the widest puff whose fraction of the plain energy
+$E_2[\tilde u] = E_2^{\mathrm{p}}$; since $r_q^2 \propto \sigma^2$ for the
+envelope ($1.18\,\sigma^2$ at $n = 2$, $0.67\,\sigma^2$ at $n = 4$, for
+$q = 1/2$) plus a contribution of the eddies, $E_2$ is close to affine in
+$\sigma^2$ and regula falsi in $\sigma^2$ converges in a few builds.
+The width is capped at the widest puff whose fraction of the energy
 $\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$ beyond
 $0.7\, H/2$ stays below the localization tolerance of
-\S\ref{ssec:1d-boundary}: $\sigma \approx 0.22\, H$, $\sqrt{E_2} \approx 0.19\, H$
-at $n = 4$, against $\sigma \approx 0.12\, H$, $\sqrt{E_2} \approx 0.15\, H$ for the
+\S\ref{ssec:1d-boundary}: $\sigma \approx 0.22\, H$, $r_q \approx 0.18\, H$
+at $n = 4$, against $\sigma \approx 0.12\, H$, $r_q \approx 0.135\, H$ for the
 Gaussian. The settled self-similar puff is itself more compact than a
-Gaussian: the radius enclosing all but $10^{-3}$ of its energy is
-$1.8$--$2.0\,\sqrt{E_2}$, against $1.84\,\sqrt{E_2}$ for the $n = 4$
-envelope and $2.33\,\sqrt{E_2}$ for the Gaussian, so it too holds
-$\sqrt{E_2} \lesssim 0.19\, H$ inside the tolerance. The sharper edge must be
+Gaussian: the radius enclosing all but $10^{-3}$ of its energy is about
+$1.95\, r_q$, against $1.93\, r_q$ for the $n = 4$
+envelope and $2.62\, r_q$ for the Gaussian, so it too holds
+$r_q \lesssim 0.18\, H$ inside the tolerance. The sharper edge must be
 resolved, $\sigma \gtrsim 10\,\Delta x$, which the widest puff is at any
 $N \ge 64$. A larger
 $E_2^{\mathrm{p}}$ is kept as the prescribed target $F_2^{\mathrm{p}}$ of
