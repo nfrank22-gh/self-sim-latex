@@ -1357,9 +1357,8 @@ All are fixed for a run, and $\Pi_\Delta \propto 1/N$. $E_0$ and $E_2$ here
 are the targets of the constraints \eqref{eq:ns-functionals}, the moments of
 the weighted density \eqref{eq:ns-weighted-density}; at
 $\beta_{\mathrm{w}} \ne 0$ the plain energy of the puff is larger than $E_0$,
-by the factor $1/\langle w \rangle$, about $4/3$ at $\beta_{\mathrm{w}} = 1$ for
-isotropic directions but $2.3$--$5$ for the settled puffs
-(\S\ref{ssec:ns-constraints}), and the groups are formed at the weighted
+by the factor $1/\langle w \rangle$, about $1.1$ for isotropic directions at the
+default weight (\S\ref{ssec:ns-constraints}), and the groups are formed at the weighted
 targets (with the cap \eqref{eq:ns-cap-functionals}, its faded moments).
 
 \subsubsection*{The momentum equation}
@@ -1627,116 +1626,91 @@ be chosen to satisfy them, and the run only checks the two fixed ones once,
 at its start.
 
 \subsection{Constraint functionals}\label{ssec:ns-constraints}
-The constraint functionals are built from the resolved kinetic energy, which
-we define first.
 
 \paragraph{Kinetic energy.}
-The resolved kinetic energy is
 \begin{equation}\label{eq:ns-kinetic-energy-nondim}
   \tilde k^* = U^2\, \tilde k,
   \qquad
-  \tilde k = \frac{1}{2} \tilde u_i \tilde u_i .
+  \tilde k = \frac{1}{2} \tilde u_i \tilde u_i ,
 \end{equation}
-Contracting \eqref{eq:ns-sgs-def} gives the filtered kinetic energy of the
-full field \cite{pope2000turbulent},
 \begin{equation}\label{eq:ns-kinetic-energy-split}
   \mathcal{G}_\Delta(k) = \tilde k + k_{\mathrm{sgs}},
   \qquad
-  k_{\mathrm{sgs}} = \frac{1}{2}\tau_{kk}.
+  k_{\mathrm{sgs}} = \frac{1}{2}\tau_{kk},
 \end{equation}
-The isotropic part of $\tau_{ij}$ is absorbed into the pressure, so the solver
-never computes $k_{\mathrm{sgs}}$ and we must estimate it. It enters neither
-the integration nor the constraints below; we use it
-only as a diagnostic of how much energy the resolved field misses. For both
-subgrid stress models we estimate it with the Smagorinsky eddy viscosity
-\eqref{eq:ns-eddy-viscosity-nondim}, so that the estimate is the same function
-of the resolved field in either case. Equating the production
-$\nu_{\mathrm{t}} |\tilde S|^2 = C_s^2 \Delta^2 |\tilde S|^3$ of subgrid
-kinetic energy to its sink $C_d k_{\mathrm{sgs}}^{3/2}/\Delta$, with $C_d$ a
-constant of order one, gives
+from contracting \eqref{eq:ns-sgs-def} \cite{pope2000turbulent}. The solver
+never computes $k_{\mathrm{sgs}}$; for both subgrid models it is estimated, as a
+diagnostic only, by equating the Smagorinsky production
+$C_s^2 \Delta^2 |\tilde S|^3$ to the sink $C_d k_{\mathrm{sgs}}^{3/2}/\Delta$,
 \begin{equation}\label{eq:ns-sgs-energy}
   k_{\mathrm{sgs}} = \left( \frac{C_s^2}{C_d} \right)^{2/3} \Delta^2 |\tilde S|^2,
+  \qquad
+  k_{\mathrm{sgs}}^* = U^2 k_{\mathrm{sgs}},
 \end{equation}
-with $k_{\mathrm{sgs}}^* = U^2 k_{\mathrm{sgs}}$.
+with $C_d = O(1)$. We report the resolved fraction
+$K_{\mathrm{res}} / (K_{\mathrm{res}} + K_{\mathrm{sgs}})$,
+$K_{\mathrm{res}} = \int \tilde k\, \mathrm{d}\mathbf{x}$,
+$K_{\mathrm{sgs}} = \int k_{\mathrm{sgs}}\, \mathrm{d}\mathbf{x}$, against
+Pope's $80\%$ criterion \cite{pope2000turbulent}.
 
-\paragraph{The weighted energy density.}
-Decaying puffs eject small vortex rings that travel radially outward much
-faster than the puff spreads. A ring cannot be self-similar with the puff,
-and the frame should follow the puff alone, letting the ring leave the bulk
-of the flow and be removed by the sponge (\S\ref{ssec:ns-sponge}). A ring
-carries little of the energy, but far from the centre, and a second moment
-weights it by the square of that distance, so a moment of the plain energy
-density $\tilde u_i \tilde u_i = 2 \tilde k$, twice the resolved kinetic
-energy per unit mass \eqref{eq:ns-kinetic-energy-nondim}, would let the
-ring drag the frame after it. The constraints are therefore built on the
-energy density weighted down where the flow moves radially outward,
+\paragraph{Weighted energy density.}
 \begin{equation}\label{eq:ns-weighted-density}
   e_{\mathrm{w}} = \tilde u_i \tilde u_i\, w,
   \qquad
-  w = 1 - \beta_{\mathrm{w}} \max(0, \cos\theta),
+  w = 1 - \beta_{\mathrm{w}} \max(0, \cos\theta)^{n_{\mathrm{w}}},
   \qquad
   \cos\theta = \frac{\tilde u_i n_i}{|\tilde{\mathbf{u}}|},
 \end{equation}
-with $n_i = x_i / r$ the outward unit vector, $r = \sqrt{x_j x_j}$ the
-distance from the centre of the domain \eqref{eq:alg-grid}, and
-$w = 1$ where $r = 0$ or $\tilde{\mathbf{u}} = \mathbf{0}$ and the direction is
-undefined. The strength $0 \le \beta_{\mathrm{w}} \le 1$ is a fixed
-parameter of the run, $\beta_{\mathrm{w}} = 1$ by default, and
-$w \in [1 - \beta_{\mathrm{w}}, 1]$: energy moving straight out of the puff
-counts $1 - \beta_{\mathrm{w}}$, energy moving tangentially or inward counts
-fully. Over isotropic directions the mean of $\max(0, \cos\theta)$ is
-$1/4$, so the mean weight would be $3/4$. The settled puff is far from
-isotropic in this respect: in two $N = 128$ fields, one run at
-$\beta_{\mathrm{w}} = 0$ and one at $\beta_{\mathrm{w}} = 1$, the
-energy-weighted mean of $\cos\theta$ is $0.72$ and $0.36$, the
-energy-weighted mean weight at $\beta_{\mathrm{w}} = 1$ is $0.19$ and
-$0.43$, and the weight lowers the puff's $E_2$ by $18\%$. Most of that
-outward-moving energy belongs to a single compact structure ejected from
-the puff, moving radially outward faster than any fluid in the core and
-carrying $35\%$ and $66\%$ of $\int r^2 \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$.
-A weight on the direction of the flow alone cannot separate such a
-structure from the puff's own outflow, and in a synthetic test it left a
-vortex ring as visible to $E_2$ as the plain density does, or more. What
-removes it is the radial cap and fade below \eqref{eq:ns-cap-functionals},
-which acts on where the energy is rather than on which way it moves.
-$\beta_{\mathrm{w}} = 0$ gives the plain energy density,
-$e_{\mathrm{w}} = \tilde u_i \tilde u_i$, which is what every
-Navier--Stokes run reported in this paper used, all of them without the
-cap.
+with $n_i = x_i/r$, $r = \sqrt{x_j x_j}$ from the centre of the domain
+\eqref{eq:alg-grid}, $w = 1$ where $r = 0$ or $\tilde{\mathbf{u}} = \mathbf{0}$,
+$0 \le \beta_{\mathrm{w}} \le 1$ and integer $n_{\mathrm{w}} \ge 1$; by default
+$\beta_{\mathrm{w}} = 1$, $n_{\mathrm{w}} = 4$. Energy moving straight outward
+counts $1 - \beta_{\mathrm{w}}$; $w \ge 0.94$ for $\cos\theta \le 1/2$; the
+isotropic mean is $\langle w \rangle = 1 - \beta_{\mathrm{w}} / (2(n_{\mathrm{w}} + 1)) = 0.9$.
+$\beta_{\mathrm{w}} = 0$ is the plain density $\tilde u_i \tilde u_i$, used by
+every Navier--Stokes run reported in this paper. Only the constraints use
+$w$; $K_{\mathrm{res}}$, the localization monitor (\S\ref{ssec:1d-boundary})
+and the radial profiles read $\tilde u_i \tilde u_i$.
 
-\paragraph{The functionals.}
-The length and velocity scales will be set such that the zeroth and normalized
-second radial moments of the weighted energy density
-\eqref{eq:ns-weighted-density} are constant. Mathematically, these moments
-are defined as
+\paragraph{Functionals.}
 \begin{equation}\label{eq:ns-functionals}
   F_1[\tilde u] = \int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x} \equiv E_0,
   \qquad
   F_2[\tilde u] = \frac{\int r^2\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}}{\int e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}} \equiv E_2,
 \end{equation}
-where the denominator of $F_2$ is the weighted energy of the field the
-functional is applied to. As in the 1D case, $E_0$ measures the amplitude of
-the field and $E_2$ its spread. Because the weight has a kink where
-$\cos\theta = 0$, $e_{\mathrm{w}}$ is not band-limited, and both moments are
-evaluated as the plain Riemann sums \eqref{eq:alg-riemann}. Only the
-constraints use the weight: the resolved kinetic energy $K_{\mathrm{res}}$
-below, the localization monitor (\S\ref{ssec:1d-boundary}) and the radial
-energy profiles all read the plain density $\tilde u_i \tilde u_i$, since
-they measure what is actually in the field and what reaches the sponge.
+evaluated as Riemann sums \eqref{eq:alg-riemann}, since $e_{\mathrm{w}}$ is not
+band-limited. $k_{\mathrm{sgs}}$ is neglected.
+
+\paragraph{Solution.}
+The scaling step \eqref{eq:fw-scale-step} preserves directions, hence $w$.
+With $E_X^{\mathrm{in}}$ the moments of the field being scaled,
+\begin{equation}\label{eq:ns-e0-homogeneity}
+  \int \lambda_U^{-2}\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}
+  = \lambda_U^{-2} \lambda_L^{-3}\, E_0^{\mathrm{in}},
+\end{equation}
+\begin{equation}\label{eq:ns-e2-homogeneity}
+  \frac{\int r^2\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}}
+       {\int e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)\, \mathrm{d}\mathbf{x}}
+  = \lambda_L^{-2}\, E_2^{\mathrm{in}},
+\end{equation}
+\begin{equation}\label{eq:ns-exponents}
+  (p_1, q_1) = (2, 3), \qquad (p_2, q_2) = (0, 2), \qquad p_1 q_2 - p_2 q_1 = 4,
+\end{equation}
+\begin{equation}\label{eq:ns-length-ratio}
+  \lambda_L = \sqrt{\frac{E_2^{\mathrm{in}}}{E_2}},
+\end{equation}
+\begin{equation}\label{eq:ns-velocity-ratio}
+  \lambda_U = \sqrt{\frac{E_0^{\mathrm{in}}}{E_0\, \lambda_L^{3}}} .
+\end{equation}
 
 \paragraph{Capped, fading functionals.}
-A structure ejected from the puff drags the frame after it: in the
-$\beta_{\mathrm{w}} = 1$ field above, the puff without the ejected
-structure has only $0.4$ of the target $E_2$, so the frame has squeezed the
-puff itself to about $0.65$ of its intended size to make room for it. The
-structure is then destroyed by the sponge, and the frame contracts. To let
-such energy go, the functionals may instead be taken as
+Optionally, so that structures ejected from the puff stop pulling the frame
+before the sponge destroys them,
 \begin{equation}\label{eq:ns-cap-functionals}
   F_1[\tilde u] = \int \varphi\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x} \equiv E_0,
   \qquad
   F_2[\tilde u] = \frac{\int h\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}}{\int \varphi\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{x}} \equiv E_2,
 \end{equation}
-with the fade $\varphi$ and the capped lever arm $h$
 \begin{equation}\label{eq:ns-cap-fade}
   \varphi(r) =
   \begin{cases}
@@ -1748,113 +1722,34 @@ with the fade $\varphi$ and the capped lever arm $h$
   h(r) =
   \begin{cases}
     r^2, & r \le r_c, \\
-    r_c^2\, \varphi(r), & r > r_c.
+    r_c^2\, \varphi(r), & r > r_c,
   \end{cases}
 \end{equation}
-Inside $r_c$ these are the functionals \eqref{eq:ns-functionals}. Beyond it,
-energy's pull on $E_2$ stops growing with $r$, and both its pull and its
-share of $E_0$ fade to nothing by $r_f$, so a structure that leaves the puff
-stops dragging the frame and is let go before the sponge destroys it,
-whose destruction then moves neither scale. We take
-$r_c = 1.25\, r_{\mathrm{ball}}$, with $r_{\mathrm{ball}}$ the radius of the
-uniform ball carrying the target $E_2$ \eqref{eq:ns-ic-rball}, beyond the
-puff's own tail (the settled puff, without ejected structures, holds all but
-$0.3\%$ of its energy within $1.25\, r_{\mathrm{ball}}$), and $r_f = r_0$,
-the inner edge of the sponge \eqref{eq:ns-sponge-weight}. The fade has to
-fit between the two, so the cap favours targets well inside the box.
-A pure cap, $h = \min(r^2, r_c^2)$ with $\varphi = 1$, would only bound the
-pull of an escaping structure, not remove it: one carrying a fraction $f$ of
-the energy beyond $r_c$ still adds about $f\,(r_c^2 - E_2)/E_2 \approx 1.6 f$
-to $E_2$. Truncating the integrals at a fixed radius instead removes it but
-leaves the target unreachable when the cut is near $r_{\mathrm{ball}}$, since
-a peaked profile cut there has less second moment than the uniform ball.
-\par
-The functionals are built from the resolved field alone: the subgrid kinetic
-energy $k_{\mathrm{sgs}}$ of \eqref{eq:ns-kinetic-energy-split} is neglected,
-so $E_0$ is twice the (weighted) resolved kinetic energy rather than that of
-the full field, and $E_2$ is the mean-square radius of the resolved weighted
-energy. This is
-accurate to the extent that the resolved field carries most of the energy. We
-monitor the resolved fraction
-$K_{\mathrm{res}} / (K_{\mathrm{res}} + K_{\mathrm{sgs}})$, with
-$K_{\mathrm{res}} = \int \tilde k\, \mathrm{d}\mathbf{x}$ and
-$K_{\mathrm{sgs}} = \int k_{\mathrm{sgs}}\, \mathrm{d}\mathbf{x}$ from the
-estimate \eqref{eq:ns-sgs-energy}, a posteriori against the criterion that a
-well-resolved LES carries at least $80\%$ of the kinetic energy in the
-resolved field \cite{pope2000turbulent}.
-\par
-The weight $w$ depends only on the directions of $\tilde{\mathbf{u}}$ and
-$\mathbf{x}$. The isotropic scaling step \eqref{eq:fw-scale-step} maps the
-field at $\mathbf{x}\, \lambda_L$ to $\mathbf{x}$ and multiplies it by the
-positive $1/\lambda_U$, and $\mathbf{x}\, \lambda_L$ has the same direction as
-$\mathbf{x}$, so it leaves $\cos\theta$, and hence $w$, unchanged: the scaled
-field has the weighted density $\lambda_U^{-2}\, e_{\mathrm{w}}(\mathbf{x}\,\lambda_L)$.
-Writing $E_0^{\mathrm{in}}, E_2^{\mathrm{in}}$ for the moments of the field
-being scaled and substituting $\mathbf{y} = \mathbf{x}\, \lambda_L$ in each
-integral, with $d = 3$, the scaled field carries
-\begin{equation}\label{eq:ns-e0-homogeneity}
-  \int \frac{1}{\lambda_U^2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}
-  = \frac{1}{\lambda_U^2 \lambda_L^{3}}\, E_0^{\mathrm{in}},
-\end{equation}
-\begin{equation}\label{eq:ns-e2-homogeneity}
-  \frac{\int r^2\, \lambda_U^{-2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
-       {\int \lambda_U^{-2}\, e_{\mathrm{w}}\!\left( \mathbf{x}\, \lambda_L \right) \mathrm{d}\mathbf{x}}
-  = \frac{\lambda_U^{-2} \lambda_L^{-5}}{\lambda_U^{-2} \lambda_L^{-3}}\, E_2^{\mathrm{in}}
-  = \frac{1}{\lambda_L^{2}}\, E_2^{\mathrm{in}},
-\end{equation}
-so the homogeneity exponents of \eqref{eq:fw-homogeneity} are, at any
-$\beta_{\mathrm{w}}$, those of the plain energy,
-\begin{equation}\label{eq:ns-exponents}
-  (p_1, q_1) = (2, 3), \qquad (p_2, q_2) = (0, 2),
-\end{equation}
-with $p_1 q_2 - p_2 q_1 = 4 \neq 0$, so the constraint system
-\eqref{eq:fw-constraint-system} is uniquely solvable. Solving it,
-\begin{equation}\label{eq:ns-length-ratio}
-  \lambda_L = \sqrt{\frac{E_2^{\mathrm{in}}}{E_2}},
-\end{equation}
-\begin{equation}\label{eq:ns-velocity-ratio}
-  \lambda_U = \sqrt{\frac{E_0^{\mathrm{in}}}{E_0\, \lambda_L^{3}}} ,
-\end{equation}
-where the length ratio is identical in form to its 1D counterpart
-\eqref{eq:1d-length-ratio}.
+with $r_c = 1.25\, r_{\mathrm{ball}}$ \eqref{eq:ns-ic-rball} and $r_f = r_0$
+\eqref{eq:ns-sponge-weight}.
 
 \paragraph{Solution under the cap.}
-The capped functionals \eqref{eq:ns-cap-functionals} contain the fixed
-lengths $r_c, r_f$, so they are not homogeneous and the closed form
-\eqref{eq:ns-length-ratio}--\eqref{eq:ns-velocity-ratio} no longer holds.
-The same substitution $\mathbf{y} = \mathbf{x}\, \lambda_L$ gives, for the scaled
-field,
+With $e_{\mathrm{w}}$ of the field being scaled,
 \begin{equation}\label{eq:ns-cap-scaled}
   F_1 = \frac{D(\lambda_L)}{\lambda_U^2 \lambda_L^3},
-  \qquad
+  \quad
   F_2 = \frac{N(\lambda_L)}{D(\lambda_L)},
-  \qquad
+  \quad
   D(\lambda) = \int \varphi\!\left(\tfrac{r}{\lambda}\right) e_{\mathrm{w}}\, \mathrm{d}\mathbf{y},
   \quad
-  N(\lambda) = \int h\!\left(\tfrac{r}{\lambda}\right) e_{\mathrm{w}}\, \mathrm{d}\mathbf{y},
+  N(\lambda) = \int h\!\left(\tfrac{r}{\lambda}\right) e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}.
 \end{equation}
-with $e_{\mathrm{w}}$ that of the field being scaled. The system is still
-triangular: $F_2 = E_2$ fixes $\lambda_L$ alone, by a root-find in
-$\ln \lambda_L$ bracketed about the closed-form value
-\eqref{eq:ns-length-ratio}, and $F_1 = E_0$ then gives
-$\lambda_U = \sqrt{D(\lambda_L) / (E_0 \lambda_L^3)}$. Both integrals are
-radial, and on the centred grid \eqref{eq:alg-grid} every point lies at
-$r^2 = s\, \Delta x^2$ with $s$ an integer, so the Riemann sums
-\eqref{eq:alg-riemann} reduce exactly to sums over the distinct shells $s$
-of the field's shell totals, formed once per evaluation; each trial
-$\lambda_L$ then costs a sum over the shells inside $\lambda_L r_f$. Inside
-$r_c$ the result is \eqref{eq:ns-length-ratio}--\eqref{eq:ns-velocity-ratio}
-exactly. $F_2$ falls monotonically with $\lambda_L$, so the root is unique,
-while
+$\lambda_L$ solves $N/D = E_2$ by a bracketed root-find in $\ln\lambda_L$
+about \eqref{eq:ns-length-ratio}; then
+$\lambda_U = \sqrt{D(\lambda_L) / (E_0 \lambda_L^3)}$. On the grid
+\eqref{eq:alg-grid}, $r^2 = s\,\Delta x^2$ with integer $s$, so $D$ and $N$ are
+exact sums over shell totals of $e_{\mathrm{w}}$. The root is unique while
 \begin{equation}\label{eq:ns-cap-unique}
   2 \int_{r < \lambda r_c} \frac{r^2}{\lambda^2}\, e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}
-  > \left( r_c^2 - F_2 \right) \int \frac{r}{\lambda} \left| \varphi'\!\left(\tfrac{r}{\lambda}\right) \right| e_{\mathrm{w}}\, \mathrm{d}\mathbf{y},
+  > \left( r_c^2 - F_2 \right) \int \frac{r}{\lambda} \left| \varphi'\!\left(\tfrac{r}{\lambda}\right) \right| e_{\mathrm{w}}\, \mathrm{d}\mathbf{y}.
 \end{equation}
-that is, while the energy inside the cap outweighs what sits on the fade;
-the solver warns if it fails. The misses $\mu_X$ of
-\S\ref{ssec:ns-scale-relaxation} are these log-ratios, and the relations
-\eqref{eq:ns-sr-moments} between them and the moments hold only for a field
-with no energy beyond $r_c$.
+With no energy beyond $\lambda_L r_c$ this reduces to
+\eqref{eq:ns-length-ratio}--\eqref{eq:ns-velocity-ratio}.
 
 \subsection{Relaxation of the scales}\label{ssec:ns-scale-relaxation}
 The constrained ratios \eqref{eq:ns-length-ratio}, \eqref{eq:ns-velocity-ratio}
@@ -4337,9 +4232,8 @@ by a rescaling.
   integrator carries a prescribed $E_0$. Neither the weight nor the fade
   depends on the amplitude, so one rescaling suffices. Its plain energy
   $\int \tilde u_i \tilde u_i\, \mathrm{d}\mathbf{x}$ is then $E_0 / \langle w \rangle$,
-  with $\langle w \rangle$ the energy-weighted mean of $w$, about $4E_0/3$ at
-  $\beta_{\mathrm{w}} = 1$ for the isotropic initial field (the settled
-  puff's is lower, \S\ref{ssec:ns-constraints}).
+  with $\langle w \rangle$ the energy-weighted mean of $w$, $0.9$ for the
+  isotropic initial field at the default weight (\S\ref{ssec:ns-constraints}).
 \end{enumerate}
 The puff may instead be specified by its second moment $E_2^{\mathrm{p}}$,
 of the weighted density like $E_2$ itself. We give it as the radius
